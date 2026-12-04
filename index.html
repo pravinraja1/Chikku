@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A.P. Amira's Baptism</title>
-<meta name="description" content="A.P. Amira's Baptism · Sunday 20 December 2026 · 9:30 AM · Kallikulam Church">
+<title>Amira A.P.'s Baptism</title>
+<meta name="description" content="Amira A.P.'s Baptism · Sunday 20 December 2026 · 9:30 AM · Kallikulam Church">
 <meta name="theme-color" content="#071a15">
-<meta property="og:title" content="A.P. Amira's Baptism · 20 December 2026">
+<meta property="og:title" content="Amira A.P.'s Baptism · 20 December 2026">
 <meta property="og:description" content="You are warmly invited · 9:30 AM · Kallikulam Church">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@ body.opened .gate{opacity:0;visibility:hidden;pointer-events:none}
 .greet{min-height:18px;font-family:var(--script);font-size:30px;line-height:1.1;color:var(--gold);margin-top:-6px}
 [lang=ta] .greet{font-family:var(--tamil);font-size:18px;line-height:1.7}
 
-.name .ap{display:block;font:600 .17em/1 var(--caps);letter-spacing:.34em;text-indent:.34em;font-style:normal;margin-bottom:.1em}[lang=ta] .name .ap{font-family:var(--tamil);letter-spacing:.2em}
+.name .ap{display:block;font:600 .17em/1 var(--caps);letter-spacing:.34em;text-indent:.34em;font-style:normal;margin:.15em 0 .45em}[lang=ta] .name .ap{font-family:var(--tamil);letter-spacing:.2em}
 .name{font-family:var(--script);font-size:clamp(84px,25vw,128px);line-height:1;padding:0 .12em .08em;margin:-6px 0 -14px;
   background:linear-gradient(100deg,#7d5818 0%,#b8893b 18%,#dcb866 32%,#ecd08a 40%,#c9a24e 52%,#8a6420 66%,#c9a24e 80%,#7d5818 100%);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 2px 2px rgba(92,62,12,.18));animation:foil 7s linear infinite}
@@ -203,9 +203,9 @@ body.opened{padding-bottom:128px}
 
 
 /* Christmas */
-.santa{position:fixed;top:112px;left:0;width:330px;pointer-events:none;z-index:26;cursor:pointer;display:none;transform:translateX(-260px);-webkit-tap-highlight-color:transparent}
+.santa{position:fixed;top:112px;left:0;width:330px;pointer-events:none;z-index:26;cursor:pointer;display:none;visibility:hidden;transform:translateX(-130%);-webkit-tap-highlight-color:transparent}
 body.opened .santa{display:block}
-.santa.go{animation:sfly 11s linear forwards}
+.santa.go{visibility:visible;animation:sfly 11s linear forwards}
 @keyframes sfly{0%{transform:translateX(-340px)}20%{transform:translateX(-10px)}100%{transform:translateX(calc(100vw + 40px))}}
 .santa svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .santa .leg{transform-box:fill-box;transform-origin:50% 0;animation:run .4s ease-in-out infinite alternate}
@@ -331,9 +331,9 @@ body.scene .chk-bub{bottom:calc(100% + 44px);max-width:150px}
 .chk.pray .bb-armL{transform-origin:31px 53px;transform:rotate(-62deg);transition:transform .5s}
 .chk.pray .bb-armR{transform-origin:49px 53px;transform:rotate(180deg);transition:transform .5s;animation:none}
 .chk.pray .blink{animation:none;transform:scaleY(.12)}
-.jes{--H:300px;position:fixed;z-index:29;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.jes{--H:300px;position:fixed;z-index:29;pointer-events:none;opacity:0;transition:opacity .9s ease}
 .jes.on{opacity:1}
-.jes .jf{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px rgba(255,234,180,.65));transform:translateY(10px) scale(.97);transition:transform 1.8s ease}
+.jes .jf{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform:translateY(10px) scale(.97);transition:transform 1.8s ease}
 .jes.on .jf{transform:none}
 .jes .jr{position:absolute;left:34%;top:50%;width:calc(var(--H)*1.8);height:calc(var(--H)*1.8);margin:calc(var(--H)*-.9) 0 0 calc(var(--H)*-.9);border-radius:50%;background:radial-gradient(circle,rgba(255,243,205,.62) 0,rgba(255,228,150,.27) 32%,rgba(255,220,130,.08) 55%,rgba(255,220,130,0) 70%)}
 .jes .jy{position:absolute;left:50%;top:15%;width:calc(var(--H)*.9);height:calc(var(--H)*.9);margin:calc(var(--H)*-.45) 0 0 calc(var(--H)*-.45);border-radius:50%;opacity:.55;background:repeating-conic-gradient(rgba(255,242,190,.55) 0 1deg,transparent 1deg 11deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:jspin 60s linear infinite}
@@ -386,35 +386,47 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <div class="santa" id="santa" aria-hidden="true"><div id="slg"></div></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="bdim" id="bdim"></div><div class="jes" id="jes" aria-hidden="true"><div class="jr"></div><div class="jy"></div><div class="chk-bub jb" id="jb"></div><svg class="jf" viewBox="0 0 150 240" aria-hidden="true"><defs>
-<linearGradient id="jrb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e9dcbd"/></linearGradient>
-<linearGradient id="jrd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b92c3a"/><stop offset="1" stop-color="#7c1420"/></linearGradient>
-<radialGradient id="jsk" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#f9dfc4"/><stop offset="1" stop-color="#dcae88"/></radialGradient>
-<linearGradient id="jhr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6644"/><stop offset="1" stop-color="#583823"/></linearGradient>
-<radialGradient id="jhl"><stop offset="0" stop-color="#fff8d6" stop-opacity=".95"/><stop offset=".7" stop-color="#f6dc8a" stop-opacity=".75"/><stop offset="1" stop-color="#e8c25a" stop-opacity=".25"/></radialGradient></defs>
-<circle cx="75" cy="34" r="27" fill="url(#jhl)" stroke="#f0d27a" stroke-width="1.4"/>
-<path d="M52 32C50 8 100 8 98 32C102 54 100 68 92 78L58 78C50 68 48 54 52 32Z" fill="url(#jhr)"/>
-<path d="M58 68C66 62 84 62 92 68L102 118L118 230C96 238 54 238 32 230L48 118Z" fill="url(#jrb)"/>
-<path d="M50 150Q75 162 104 150" fill="none" stroke="#c9a75e" stroke-width="2"/>
-<path d="M86 64L98 72L66 176L50 166Z" fill="url(#jrd)"/>
-<path d="M62 128C60 170 56 205 50 232M92 134C94 175 100 205 108 232M75 168C75 195 74 215 74 234" fill="none" stroke="#c9b88e" stroke-width="1.2" opacity=".55"/>
-<path d="M66 62L75 82L84 62" fill="#f3e9d0" stroke="#d9c9a2" stroke-width="1"/>
-<path d="M68 48h14v18l-7 6l-7-6z" fill="#d9a983"/>
-<path d="M62 72C48 74 32 82 22 94L10 106L26 114C40 106 54 98 68 92Z" fill="url(#jrb)" stroke="#d9c9a2" stroke-width="1"/>
-<ellipse cx="16" cy="110" rx="7.5" ry="5" fill="url(#jsk)"/>
-<path d="M10 112L7 123M14 114L12 126M19 114L18 126M23 112L24 122" stroke="#e3b995" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M88 72C102 80 110 100 112 124L98 130C94 112 90 98 84 90Z" fill="url(#jrb)" stroke="#d9c9a2" stroke-width="1"/>
-<ellipse cx="105" cy="132" rx="7" ry="5" fill="url(#jsk)"/>
-<path d="M100 135L98 145M104 136L103 147M109 136L110 146" stroke="#e3b995" stroke-width="3.2" stroke-linecap="round"/>
-<ellipse cx="75" cy="38" rx="14" ry="18" fill="url(#jsk)"/>
-<path d="M61 32C63 14 87 14 89 32C84 22 66 22 61 32Z" fill="url(#jhr)"/>
-<path d="M61 44C62 64 88 64 89 44C86 55 64 55 61 44Z" fill="#6a4a30"/>
-<path d="M68 53Q75 50 82 53" fill="none" stroke="#6a4a30" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M64 35q4 3 8 0M78 35q4 3 8 0" fill="none" stroke="#5a3b25" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M63 30q5-3 9-1M78 29q5-2 9 1" fill="none" stroke="#6a4a30" stroke-width="1.3" stroke-linecap="round"/>
-<path d="M75 37q-2 6 1 8" fill="none" stroke="#c99674" stroke-width="1.1" stroke-linecap="round"/>
-<path d="M71 56q4 2.5 8 0" fill="none" stroke="#9b5b53" stroke-width="1.3" stroke-linecap="round"/>
-<ellipse cx="66" cy="43" rx="3.4" ry="2.2" fill="#f2a08e" opacity=".35"/><ellipse cx="84" cy="43" rx="3.4" ry="2.2" fill="#f2a08e" opacity=".35"/>
-<ellipse cx="62" cy="233" rx="9" ry="3" fill="#d9a983"/><ellipse cx="88" cy="233" rx="9" ry="3" fill="#d9a983"/></svg></div>
+<linearGradient id="jrb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4d3ad"/><stop offset=".35" stop-color="#fffdf5"/><stop offset=".7" stop-color="#fbf2dc"/><stop offset="1" stop-color="#dcc8a0"/></linearGradient>
+<linearGradient id="jrd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d63c4b"/><stop offset=".5" stop-color="#a81c2c"/><stop offset="1" stop-color="#7a1220"/></linearGradient>
+<radialGradient id="jsk" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#fde9d4"/><stop offset=".7" stop-color="#f1caa5"/><stop offset="1" stop-color="#d9a47c"/></radialGradient>
+<linearGradient id="jhr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a07550"/><stop offset="1" stop-color="#6a4529"/></linearGradient>
+<radialGradient id="jhl"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#fbe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></radialGradient></defs>
+<circle cx="75" cy="36" r="46" fill="url(#jhl)"/>
+<circle cx="75" cy="36" r="27" fill="#fff8d8" fill-opacity=".6" stroke="#f0cb6c" stroke-width="1.6"/>
+<path d="M52 34C47 10 103 10 98 34C103 52 105 70 98 84C92 76 90 62 89 48L61 48C60 62 58 76 52 84C45 70 47 52 52 34Z" fill="url(#jhr)"/><path d="M54 30C52 46 54 62 56 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M58 28C56 46 57 62 60 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M96 30C98 46 96 62 94 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M92 28C94 46 93 62 90 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M66 20C61 26 60 34 61 42" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M84 20C89 26 90 34 89 42" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/>
+<path d="M56 70C64 62 86 62 94 70L103 118L120 230C98 238 52 238 30 230L47 118Z" fill="url(#jrb)" stroke="#e6d6b0" stroke-width=".8"/>
+<path d="M60 120C58 160 50 200 44 232L58 235C62 200 66 160 68 126Z" fill="#a08250" opacity=".16"/>
+<path d="M92 128C94 165 102 200 112 232L98 236C92 206 86 165 84 130Z" fill="#a08250" opacity=".2"/>
+<path d="M76 150C77 185 76 215 75 236" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+<path d="M30 230C54 238 98 238 120 230" fill="none" stroke="#d9b45e" stroke-width="2.4"/>
+<path d="M49 148Q75 160 103 148" fill="none" stroke="#d9b45e" stroke-width="2"/>
+<path d="M85 63L99 71L66 178L50 168Z" fill="url(#jrd)"/><path d="M88 66L95 70L63 170" fill="none" stroke="#ff9aa4" stroke-width="1" opacity=".55"/>
+<path d="M52 170l-3 11M56 172l-2 12M60 174l-1 12M64 176l0 11" stroke="#d9b45e" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M66 61h18v12l-9 4l-9-4z" fill="#e7b890"/>
+<path d="M63 63L75 85L87 63" fill="#e9bc95" stroke="#d9b45e" stroke-width="1.4" stroke-linejoin="round"/><path d="M67 54h16v14c-3 4-13 4-16 0z" fill="#e7b890"/>
+<g transform="translate(0 -8)"><path d="M60 79C46 81 32 88 21 101L7 116L25 125C39 117 53 109 67 101Z" fill="url(#jrb)" stroke="#e1cfa6" stroke-width=".8"/>
+<path d="M30 112L25 125L67 101C50 104 38 108 30 112Z" fill="#a08250" opacity=".18"/><path d="M7 116L25 125" stroke="#d9b45e" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="16.5" cy="124" rx="7" ry="5.5" fill="url(#jsk)"/>
+<path d="M11 127L8 140M15 129L13 143M19 129L19 143M23 127L25 139" stroke="#d3996f" stroke-width="4.4" stroke-linecap="round"/><path d="M11 127L8 140M15 129L13 143M19 129L19 143M23 127L25 139" stroke="#f6d3b3" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 122L28 128" stroke="#d3996f" stroke-width="4" stroke-linecap="round"/><path d="M22 122L28 128" stroke="#f6d3b3" stroke-width="2.7" stroke-linecap="round"/></g>
+<path d="M90 71C104 78 112 98 114 126L99 132C95 112 91 98 84 90Z" fill="url(#jrb)" stroke="#e1cfa6" stroke-width=".8"/><path d="M99 132L114 126" stroke="#d9b45e" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="106.5" cy="134" rx="7" ry="5" fill="url(#jsk)"/>
+<path d="M101 137L99 149M105 139L104 152M109 139L110 152M113 136L116 147" stroke="#d3996f" stroke-width="4.2" stroke-linecap="round"/><path d="M101 137L99 149M105 139L104 152M109 139L110 152M113 136L116 147" stroke="#f6d3b3" stroke-width="2.8" stroke-linecap="round"/>
+<ellipse cx="59.5" cy="40" rx="2.6" ry="4.5" fill="#e2b088"/><ellipse cx="90.5" cy="40" rx="2.6" ry="4.5" fill="#e2b088"/>
+<ellipse cx="75" cy="38" rx="15" ry="19" fill="url(#jsk)"/>
+<path d="M89 30C93 44 87 56 75 58C84 52 88 42 89 30Z" fill="#b97f58" opacity=".22"/><ellipse cx="72" cy="26" rx="6" ry="3" fill="#fff" opacity=".25"/>
+<ellipse cx="66" cy="44" rx="4" ry="2.6" fill="#f08f86" opacity=".3"/><ellipse cx="84" cy="44" rx="4" ry="2.6" fill="#f08f86" opacity=".3"/>
+<path d="M63.5 37.4q4.5-3.2 9 0q-4.5 2.6-9 0z" fill="#fff"/><path d="M77.5 37.4q4.5-3.2 9 0q-4.5 2.6-9 0z" fill="#fff"/>
+<circle cx="68" cy="38" r="1.9" fill="#5c3a22"/><circle cx="82" cy="38" r="1.9" fill="#5c3a22"/><circle cx="68" cy="38.2" r=".9" fill="#1d120c"/><circle cx="82" cy="38.2" r=".9" fill="#1d120c"/><circle cx="68.6" cy="37.5" r=".45" fill="#fff"/><circle cx="82.6" cy="37.5" r=".45" fill="#fff"/>
+<path d="M63.2 37.3q4.8-3.8 9.6 0M77.2 37.3q4.8-3.8 9.6 0" fill="none" stroke="#4a2f1e" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M62.5 32q5.5-3.4 10.5-.6M77 31.4q5-2.8 10.5.6" fill="none" stroke="#6a4529" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M75 37q-1.8 6-3 8q2.8 1.6 6 0" fill="none" stroke="#c8906a" stroke-width=".9" stroke-linecap="round"/>
+<path d="M60.5 44C60 64 90 64 89.5 44C88 50 85 53 81 53L69 53C65 53 62 50 60.5 44Z" fill="url(#jhr)"/><path d="M63 50C64 56 68 60 72 61" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/><path d="M87 50C86 56 82 60 78 61" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/><path d="M70 57C72 60 78 60 80 57" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/><path d="M66 47C66 51 68 54 70 55" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/>
+<path d="M68 50.4q3.6-2 7 .3q3.6-2.3 7-.3q-3.2 3-7 1.6q-3.8 1.4-7-1.6z" fill="#6f4a2e"/>
+<path d="M70.4 54q4.6 2.8 9.2 0" fill="none" stroke="#8f4640" stroke-width="1.2" stroke-linecap="round"/><path d="M72.2 55.8q2.8 1.5 5.6 0" fill="none" stroke="#d98c82" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+<path d="M60 36C60 14 90 14 90 36C86 24 80 20 75 20C70 20 64 24 60 36Z" fill="url(#jhr)"/>
+<path d="M75 18C64 19 59 29 61 44C62 31 67 24 75 22C83 24 88 31 89 44C91 29 86 19 75 18Z" fill="#8a6140"/>
+<path d="M62 30C65 22 70 20 75 20M88 30C85 22 80 20 75 20" fill="none" stroke="#c39a6c" stroke-width=".8" opacity=".7"/></svg></div>
 <div class="gs" id="gs" aria-hidden="true"><div class="gsb" id="gsb"></div><div class="gsf" id="gsf"></div><div class="gsgift" id="gsg"></div></div>
 <button type="button" class="mbtn off" id="mbtn" aria-label="Music on/off" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sl2" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <div class="hdock" id="hdock"><div class="hint" id="hhint"></div><div class="hc" id="hc" hidden aria-label="Hearts you have sent">&#9829; <b id="hcn">0</b></div><button type="button" class="hbtn" id="hbtn" aria-label="Send Chikku a heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button></div>
@@ -424,7 +436,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="inv"><span class="en">You are cordially invited</span><span class="ta">உங்களை அன்புடன் அழைக்கிறோம்</span></div>
     <div class="dear"><span class="en">Dear Family<br>&amp; Friends</span><span class="ta">அன்பு உறவுகளே<br>நண்பர்களே</span></div>
     <svg class="orn" viewBox="0 0 260 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 8H104M156 8H254" stroke-width="1"/><path d="M104 8C112 1 120 1 124 8C128 15 132 15 130 8M156 8C148 1 140 1 136 8C132 15 128 15 130 8" stroke-width="1.2"/><path d="M130 3L135 8L130 13L125 8Z" fill="currentColor" stroke="none"/></svg>
-    <div class="nm"><span class="en">A.P. Amira's Baptism</span><span class="ta">A.P. அமிராவின் ஞானஸ்நான விழா</span></div>
+    <div class="nm"><span class="en">Amira A.P.'s Baptism</span><span class="ta">அமிரா A.P.-யின் ஞானஸ்நான விழா</span></div>
     <div class="merry"><span class="en">Merry Christmas &amp; God's blessings</span><span class="ta">கிறிஸ்துமஸ் வாழ்த்துகள் &amp; இறை ஆசீர்வாதம்</span></div>
     <button type="button" class="seal" id="seal" aria-label="Open the invitation"><span>A<svg viewBox="0 0 10 14" width="10" height="14" style="margin-left:3px;vertical-align:.8em" aria-hidden="true"><path d="M4 0h2v4h4v2H6v8H4V6H0V4h4z" fill="#e3c677"/></svg></span></button>
     <div class="tap"><span class="en">Tap the seal to open</span><span class="ta">திறக்க முத்திரையைத் தொடவும்</span></div>
@@ -451,7 +463,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
     <div class="frame-in">
       <div class="crest-wrap">
-        <button type="button" class="crest-btn" id="crest" aria-label="A.P. Amira's crest. Tap to send her a blessing.">
+        <button type="button" class="crest-btn" id="crest" aria-label="Amira A.P.'s crest. Tap to send her a blessing.">
           <svg class="crest" viewBox="0 0 150 170" fill="none" aria-hidden="true">
             <g fill="#a8843f">
               <path d="M49 46 L45 20 L62 33 L75 12 L88 33 L105 20 L101 46 Z"/><rect x="48" y="46" width="54" height="7" rx="2"/>
@@ -473,7 +485,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="greet" id="greet" aria-live="polite"></div>
 
       <span class="caps"><span class="en">With the blessings of the Almighty</span><span class="ta">இறைவனின் ஆசீர்வாதத்துடன்</span></span>
-      <h1 class="name"><span class="en"><i class="ap">A.P.</i>Amira</span><span class="ta"><i class="ap">A.P.</i>அமிரா</span></h1>
+      <h1 class="name"><span class="en">Amira<i class="ap">A.P.</i></span><span class="ta">அமிரா<i class="ap">A.P.</i></span></h1>
       <div class="turns"><span class="en">receives the Sacrament of Baptism</span><span class="ta">ஞானஸ்நானம் பெறுகிறாள்</span></div>
       <div class="merry"><span class="en">Merry Christmas &amp; God's blessings</span><span class="ta">கிறிஸ்துமஸ் வாழ்த்துகள் &amp; இறை ஆசீர்வாதம்</span></div>
       <svg class="divider" viewBox="0 0 260 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 8H104M156 8H254" stroke-width="1"/><path d="M104 8C112 1 120 1 124 8C128 15 132 15 130 8M156 8C148 1 140 1 136 8C132 15 128 15 130 8" stroke-width="1.2"/><g transform="translate(117.5 .5) scale(.54)" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22L1 9Q3 1 12 1Q21 1 23 9Z" fill="#fbf8f1"/><path d="M12 22L6 3M12 22L12 1M12 22L18 3M12 22L2.5 12M12 22L21.5 12"/></g></svg>
@@ -511,7 +523,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
         <span class="fgp"><span class="en">Grandparents</span><span class="ta">தாத்தா பாட்டி</span></span>
         <div class="fgrid">
           <div class="fc"><small><span class="en">Allwin's side</span><span class="ta">ஆல்வின் வீட்டார்</span></small>
-            <b><span class="en">Selastine Peter</span><span class="ta">செலஸ்டின் பீட்டர்</span></b><i>&amp;</i><b><span class="en">Geta Selastine Peter</span><span class="ta">கீதா செலஸ்டின் பீட்டர்</span></b></div>
+            <b><span class="en">Selastine Peter</span><span class="ta">செலஸ்டின் பீட்டர்</span></b><i>&amp;</i><b><span class="en">Geeta Selastine Peter</span><span class="ta">கீதா செலஸ்டின் பீட்டர்</span></b></div>
           <div class="fc"><small><span class="en">Praveena's side</span><span class="ta">பிரவீனா வீட்டார்</span></small>
             <b><span class="en">Francis Raja Clement</span><span class="ta">பிரான்சிஸ் ராஜா கிளமென்ட்</span></b><i>&amp;</i><b><span class="en">Viji Amala Princily</span><span class="ta">விஜி அமலா பிரின்ஸிலி</span></b></div>
         </div>
@@ -522,7 +534,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </div>
   </section>
 </main>
-<footer class="foot"><span class="caps" style="color:#d9b46a"><span class="en">A.P. Amira's Baptism · 20.12.2026</span><span class="ta">A.P. அமிராவின் ஞானஸ்நான விழா · 20.12.2026</span></span></footer>
+<footer class="foot"><span class="caps" style="color:#d9b46a"><span class="en">Amira A.P.'s Baptism · 20.12.2026</span><span class="ta">அமிரா A.P.-யின் ஞானஸ்நான விழா · 20.12.2026</span></span></footer>
 
 <script>
 var $=function(i){return document.getElementById(i)},root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -571,7 +583,7 @@ if(store('opened')==='1'){document.body.classList.add('opened');document.body.cl
 else $('seal').focus({preventScroll:true});
 
 var gt;$('crest').onclick=function(){var r=$('crest').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);release(4);
- $('greet').innerHTML='<span class="en">God bless you, A.P. Amira</span><span class="ta">இறைவன் உன்னை ஆசீர்வதிப்பாராக, A.P. அமிரா</span>';clearTimeout(gt);gt=setTimeout(function(){$('greet').innerHTML=''},6000)};
+ $('greet').innerHTML='<span class="en">God bless you, Amira A.P.</span><span class="ta">இறைவன் உன்னை ஆசீர்வதிப்பாராக, அமிரா A.P.</span>';clearTimeout(gt);gt=setTimeout(function(){$('greet').innerHTML=''},6000)};
 
 (function(){var box=$('date');if(store('scratched')==='1')return;
  var c=document.createElement('canvas');c.className='scratch';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Scratch to reveal the date, time and venue. Press Enter to reveal.');box.appendChild(c);
@@ -603,12 +615,12 @@ if(store('opened')==='1')reveals();
 var T=new Date('2026-12-20T09:30:00+05:30').getTime();
 function tick(){var d=Math.max(0,T-Date.now()),ta=root.lang==='ta',L=ta?['நாள்','மணி','நிமி','விநா']:['Days','Hours','Mins','Secs'],
  v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
- $('cd').innerHTML=d?v.map(function(n,i){return'<div><b>'+n+'</b><small>'+L[i]+'</small></div>'}).join(''):'<div class="done">'+(ta?'இன்று A.P. அமிராவின் ஞானஸ்நான விழா!':"Today is A.P. Amira's Baptism!")+'</div>'}
+ $('cd').innerHTML=d?v.map(function(n,i){return'<div><b>'+n+'</b><small>'+L[i]+'</small></div>'}).join(''):'<div class="done">'+(ta?'இன்று அமிரா A.P.-யின் ஞானஸ்நான விழா!':"Today is Amira A.P.'s Baptism!")+'</div>'}
 setInterval(tick,1000);setLang(store('lang')==='ta'?'ta':'en');
 
-$('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Amira//Baptism//EN\r\nBEGIN:VEVENT\r\nUID:amira-2026@chikku\r\nDTSTAMP:20261204T000000Z\r\nDTSTART:20261220T040000Z\r\nDTEND:20261220T063000Z\r\nLOCATION:Kallikulam Church\r\nSUMMARY:A.P. Amira\'s Baptism\r\nDESCRIPTION:Holy Baptism of A.P. Amira - Sunday 20 December 2026 at 9:30 AM\r\nEND:VEVENT\r\nEND:VCALENDAR');
+$('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Amira//Baptism//EN\r\nBEGIN:VEVENT\r\nUID:amira-2026@chikku\r\nDTSTAMP:20261204T000000Z\r\nDTSTART:20261220T040000Z\r\nDTEND:20261220T063000Z\r\nLOCATION:Kallikulam Church\r\nSUMMARY:Amira A.P.\'s Baptism\r\nDESCRIPTION:Holy Baptism of Amira A.P. - Sunday 20 December 2026 at 9:30 AM\r\nEND:VEVENT\r\nEND:VCALENDAR');
 $('share').onclick=function(){var u=location.href.split('#')[0];
- if(navigator.share)navigator.share({title:"A.P. Amira's Baptism",url:u}).catch(function(){});
+ if(navigator.share)navigator.share({title:"Amira A.P.'s Baptism",url:u}).catch(function(){});
  else{try{navigator.clipboard.writeText(u);var o=$('shl').innerHTML;$('shl').innerHTML='<span class="en">Link copied</span><span class="ta">இணைப்பு நகலெடுக்கப்பட்டது</span>';setTimeout(function(){$('shl').innerHTML=o},2500)}catch(e){prompt('Copy link',u)}}};
 
 /* Chikku (toddler Amira) */
@@ -620,7 +632,7 @@ var HEAD='<circle cx="40" cy="30" r="17" fill="#3a2418"/><path d="M25 32 Q24 20 
 var sit='<svg viewBox="0 0 80 96" class="bb" aria-hidden="true"><ellipse cx="40" cy="90" rx="26" ry="4" fill="rgba(0,0,0,.3)"/><g class="bb-body"><path d="M30 50 Q40 45 50 50 L62 84 L18 84Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width="1"/><path d="M18 84 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" fill="#fff" stroke="#e0d3b8" stroke-width=".9"/><path d="M26 76 q4 4 8 0 q4 4 8 0 q4 4 8 0" fill="none" stroke="#efe3c8" stroke-width=".8"/><path d="M33 56 Q40 60 47 56" fill="none" stroke="#e9dcc0" stroke-width="1.2"/><path d="M39.2 54.5h1.6v3h3v1.6h-3v5.4h-1.6v-5.4h-3v-1.6h3z" fill="#c9a75e"/><ellipse cx="31" cy="89" rx="6" ry="3" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/><ellipse cx="49" cy="89" rx="6" ry="3" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/><rect x="26" y="80" width="8" height="6" rx="3" fill="#fde7d6"/><rect x="46" y="80" width="8" height="6" rx="3" fill="#fde7d6"/><g class="bb-armL"><path d="M31 53 Q22 60 25 70" stroke="#d9a98a" stroke-width="7.4" stroke-linecap="round" fill="none"/><path d="M31 53 Q22 60 25 70" stroke="#fde7d6" stroke-width="6" stroke-linecap="round" fill="none"/></g><g class="bb-armR"><path d="M49 53 Q60 52 62 40" stroke="#d9a98a" stroke-width="7.4" stroke-linecap="round" fill="none"/><path d="M49 53 Q60 52 62 40" stroke="#fde7d6" stroke-width="6" stroke-linecap="round" fill="none"/></g><circle cx="40" cy="30" r="17" fill="#3a2418"/><path d="M25 32 Q24 20 34 17 Q40 15 46 17 Q56 20 55 32 Q50 24 40 24 Q30 24 25 32Z" fill="#3a2418"/><circle cx="25.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="54.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="40" cy="30.5" r="15" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><path d="M26 28 Q26 21 33 19 Q40 17 47 19 Q54 21 54 28 Q48 22 40 22 Q32 22 26 28Z" fill="#3a2418"/><circle cx="31" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><circle cx="49" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><g class="blink"><ellipse cx="34.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><ellipse cx="45.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><circle cx="35.2" cy="31.1" r=".7" fill="#fff"/><circle cx="46.2" cy="31.1" r=".7" fill="#fff"/></g><ellipse cx="40" cy="35" rx="1.1" ry=".8" fill="#e5a58a"/><path d="M35.5 38 Q40 42.5 44.5 38" stroke="#b3202e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24.5 31 Q22 6 40 5.5 Q58 6 55.5 31 Q50 19 40 19 Q30 19 24.5 31Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width=".8"/><path d="M26 28 Q40 17 54 28" fill="none" stroke="#e9dcc0" stroke-width="1.2" stroke-dasharray="1.6 1.8"/><path d="M40 7.5 Q36 3 33 5.5 Q36 9 40 7.5 Q44 3 47 5.5 Q44 9 40 7.5Z" fill="#fff" stroke="#e0d3b8" stroke-width=".6"/></g></svg>';
 var walk='<svg viewBox="0 0 80 100" class="bw" aria-hidden="true"><ellipse cx="40" cy="97" rx="24" ry="3.5" fill="rgba(0,0,0,.3)"/><g class="wk-body"><g class="wk-l"><rect x="30" y="76" width="8" height="16" rx="4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><ellipse cx="33" cy="95" rx="7" ry="3.2" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/></g><g class="wk-r"><rect x="42" y="76" width="8" height="16" rx="4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><ellipse cx="47" cy="95" rx="7" ry="3.2" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/></g><path d="M30 48 Q40 43 50 48 L63 88 L17 88Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width="1"/><path d="M18 84 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" transform="translate(-1 4)" fill="#fff" stroke="#e0d3b8" stroke-width=".9"/><path d="M33 54 Q40 58 47 54" fill="none" stroke="#e9dcc0" stroke-width="1.2"/><g transform="translate(0 -2)"><path d="M39.2 54.5h1.6v3h3v1.6h-3v5.4h-1.6v-5.4h-3v-1.6h3z" fill="#c9a75e"/></g><g class="wk-aL"><path d="M31 51 Q23 60 25 70" stroke="#d9a98a" stroke-width="6.800000000000001" stroke-linecap="round" fill="none"/><path d="M31 51 Q23 60 25 70" stroke="#fde7d6" stroke-width="5.4" stroke-linecap="round" fill="none"/></g><path d="M49 51 Q58 58 57 68" stroke="#d9a98a" stroke-width="6.800000000000001" stroke-linecap="round" fill="none"/><path d="M49 51 Q58 58 57 68" stroke="#fde7d6" stroke-width="5.4" stroke-linecap="round" fill="none"/><g class="hb"><path d="M57 67 Q66 50 70 30" stroke="#d9cfb2" stroke-width="1" fill="none"/><ellipse cx="70" cy="18" rx="10" ry="13" fill="#f3ead6"/><ellipse cx="70" cy="18" rx="10" ry="13" fill="url(#bsh)"/><ellipse cx="66" cy="13" rx="2" ry="3.5" fill="#fff" fill-opacity=".6"/></g><g transform="translate(0,-2) scale(1 .96)" style="transform-origin:40px 30px"><circle cx="40" cy="30" r="17" fill="#3a2418"/><path d="M25 32 Q24 20 34 17 Q40 15 46 17 Q56 20 55 32 Q50 24 40 24 Q30 24 25 32Z" fill="#3a2418"/><circle cx="25.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="54.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="40" cy="30.5" r="15" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><path d="M26 28 Q26 21 33 19 Q40 17 47 19 Q54 21 54 28 Q48 22 40 22 Q32 22 26 28Z" fill="#3a2418"/><circle cx="31" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><circle cx="49" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><g class="blink"><ellipse cx="34.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><ellipse cx="45.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><circle cx="35.2" cy="31.1" r=".7" fill="#fff"/><circle cx="46.2" cy="31.1" r=".7" fill="#fff"/></g><ellipse cx="40" cy="35" rx="1.1" ry=".8" fill="#e5a58a"/><path d="M35.5 38 Q40 42.5 44.5 38" stroke="#b3202e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24.5 31 Q22 6 40 5.5 Q58 6 55.5 31 Q50 19 40 19 Q30 19 24.5 31Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width=".8"/><path d="M26 28 Q40 17 54 28" fill="none" stroke="#e9dcc0" stroke-width="1.2" stroke-dasharray="1.6 1.8"/><path d="M40 7.5 Q36 3 33 5.5 Q36 9 40 7.5 Q44 3 47 5.5 Q44 9 40 7.5Z" fill="#fff" stroke="#e0d3b8" stroke-width=".6"/></g></g></svg>';
 var w=document.createElement('div');w.className='chk';
-w.innerHTML='<div class="chk-bub" id="cbub" aria-live="polite"></div><div class="fig" id="cfig" role="button" tabindex="0" aria-label="Chikku, little A.P. Amira. Tap her.">'+sit+walk+'<span class="halo"></span><div class="cgift"></div></div><div class="chk-tag" id="ctag"></div>';
+w.innerHTML='<div class="chk-bub" id="cbub" aria-live="polite"></div><div class="fig" id="cfig" role="button" tabindex="0" aria-label="Chikku, little Amira A.P. Tap her.">'+sit+walk+'<span class="halo"></span><div class="cgift"></div></div><div class="chk-tag" id="ctag"></div>';
 document.body.appendChild(w);
 var fig=w.querySelector('.fig'),bub=w.querySelector('.chk-bub'),tag=w.querySelector('.chk-tag'),busy=false,bt,ri=0,tm=[];
 function ta(){return root.lang==='ta'}
@@ -660,7 +672,7 @@ function bless(){if(busy)return;busy=true;w.classList.remove('wave');
  var L1=X('Let the little children come to Me','சிறு பிள்ளைகளை என்னிடத்தில் வரவிடுங்கள்'),L2=X('God bless you, Chikku','கர்த்தர் உன்னை ஆசீர்வதிப்பாராக, சிக்கு');
  if(reduce){w.classList.add('blessed');say(L1,3000);later(function(){say(L2,3000)},3100);later(function(){w.classList.remove('blessed');busy=false},6300);return}
  var r=fig.getBoundingClientRect(),wr=w.getBoundingClientRect(),W=innerWidth,ph=W<700,SC=ph?1.6:1.4,cx0=r.left+r.width/2,
-  H=Math.max(190,Math.min(340,r.height*SC*3)),k=H/240,cxT=ph?(W-134*k)/2+16*k:cx0,dy=ph?-30:0,
+  H=Math.max(190,Math.min(ph?390:340,r.height*SC*3.3)),k=H/240,cxT=ph?(W-134*k)/2+16*k:cx0,dy=ph?-30:0,
   bF=wr.bottom+dy-(wr.bottom-r.bottom)*SC;
  document.body.classList.add('bless');w.style.transitionDuration='.9s';w.style.translate=(cxT-cx0)+'px '+dy+'px';w.classList.add('stage');
  later(function(){beam.style.setProperty('--H',H+'px');beam.style.height=H+'px';beam.style.width=(150*k)+'px';beam.style.left=(cxT-16*k)+'px';beam.style.top=(bF-H)+'px';beam.classList.add('on');
@@ -684,7 +696,7 @@ function scene(){if(busy)return false;lastScene=Date.now();
   later(function(){f.remove();w.classList.remove('wave');w.classList.add('hasgift');jump();say(X('Thank you, Santa!','நன்றி சாந்தா!'),3000)},900)},5600);
  later(function(){hearts(fig,9)},8700);
  later(function(){cg.classList.add('open');var r=cg.getBoundingClientRect();burst(r.left+r.width/2,r.top,60,['#e3c677','#c42a39','#fff6e6','#a9c7e8']);release(6)},10100);
- later(function(){w.classList.remove('hasgift');cg.classList.remove('open');gsay(X('Ho ho ho! God bless A.P. Amira on her baptism','ஹோ ஹோ ஹோ! A.P. அமிராவின் ஞானஸ்நானத்தில் இறைவன் ஆசீர்வதிப்பாராக'),3800)},11500);
+ later(function(){w.classList.remove('hasgift');cg.classList.remove('open');gsay(X('Ho ho ho! God bless Amira A.P. on her baptism','ஹோ ஹோ ஹோ! அமிரா A.P.-யின் ஞானஸ்நானத்தில் இறைவன் ஆசீர்வதிப்பாராக'),3800)},11500);
  later(function(){gs.classList.remove('in');gs.classList.add('out')},15300);
  later(function(){sleigh.classList.remove('go')},11500);
  later(function(){gs.classList.remove('out');gsg.classList.remove('gone');document.body.classList.remove('scene');busy=false;bless()},16600);
@@ -830,7 +842,7 @@ function sleighSVG(mob){var o='<svg viewBox="-150 -118 '+(mob?470:580)+' 184" ar
 
 var st=$('sst'),sb=$('sbub2'),sg=$('sgt'),bt2,mi=0;
 $('sstf').innerHTML=santa(1);sg.innerHTML=santa(2);$('slg').innerHTML=sleighSVG(innerWidth<=480);window.__santaSVG=santa;
-function SM(){return root.lang==='ta'?['ஹோ ஹோ ஹோ!','கிறிஸ்துமஸ் வாழ்த்துகள்!','A.P. அமிராவின் ஞானஸ்நானத்திற்கு வாங்க!','சிக்குவுக்கு பரிசுகள்!']:['Ho ho ho!','Merry Christmas!',"Come to A.P. Amira's baptism!",'Gifts for Chikku!']}
+function SM(){return root.lang==='ta'?['ஹோ ஹோ ஹோ!','கிறிஸ்துமஸ் வாழ்த்துகள்!','அமிரா A.P.-யின் ஞானஸ்நானத்திற்கு வாங்க!','சிக்குவுக்கு பரிசுகள்!']:['Ho ho ho!','Merry Christmas!',"Come to Amira A.P.'s baptism!",'Gifts for Chikku!']}
 function talk(){var m=SM();mi=(mi+1)%m.length;sb.textContent=m[mi];sb.classList.add('on');st.classList.add('ho','ring');clearTimeout(bt2);bt2=setTimeout(function(){sb.classList.remove('on');st.classList.remove('ho','ring')},3200)}
 function gifts(){if(reduce)return;var r=st.getBoundingClientRect();for(var i=0;i<6;i++)(function(i){setTimeout(function(){var g=document.createElement('span');g.className='gift';g.textContent=['🎁','🎈','⭐','🎁'][i%4];
  g.style.left=(r.left+r.width*.3)+'px';g.style.top=(r.top+r.height*.28)+'px';g.style.setProperty('--dx',((Math.random()-.4)*280)+'px');document.body.appendChild(g);setTimeout(function(){g.remove()},2700)},i*140)})(i)}
