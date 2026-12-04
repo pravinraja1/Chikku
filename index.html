@@ -218,7 +218,7 @@ body.opened .santa{display:block}
 .sbub{position:absolute;left:30px;bottom:calc(100% - 4px);width:max-content;max-width:200px;background:#fff;border:1px solid var(--gold2);border-radius:14px;padding:6px 12px;font:600 15px/1.3 var(--serif);color:var(--ink);opacity:0;transform:translateY(4px);transition:.3s;pointer-events:none}
 .sbub.on{opacity:1;transform:none}
 [lang=ta] .sbub{font-family:var(--tamil);font-size:13px;line-height:1.5}
-.gift{position:fixed;z-index:27;font-size:28px;pointer-events:none;animation:gfall 2.4s ease-in forwards}
+.gift{position:fixed;z-index:22;font-size:28px;pointer-events:none;animation:gfall 2.4s ease-in forwards}
 @keyframes gfall{to{transform:translateY(60vh) rotate(40deg);opacity:0}}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:21;overflow:hidden}
 .snow i{position:absolute;top:-24px;color:#fff;font-style:normal;text-shadow:0 0 4px rgba(20,53,43,.45);animation:snowf linear infinite}
@@ -256,15 +256,16 @@ body.opened .hdock{display:flex}
 [lang=ta] .gate .merry{color:#f1dfae;font-size:15px}
 
 /* Santa thatha */
-.sst{position:absolute;right:6px;top:-60px;width:100px;z-index:0;cursor:pointer;-webkit-tap-highlight-color:transparent;display:none}
+.sst{position:absolute;right:6px;top:-60px;width:100px;z-index:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;display:none}
 body.opened .sst{display:block}
 .sst svg,.sgt svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
-.sbub2{position:absolute;right:calc(100% - 20px);bottom:calc(100% - 52px);width:max-content;max-width:170px;background:#fff;border:1px solid var(--gold2);border-radius:14px;padding:6px 11px;font:600 14px/1.3 var(--serif);color:var(--ink);opacity:0;transform:scale(.8);transform-origin:100% 100%;transition:.3s;pointer-events:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.sbub2{position:absolute;z-index:50;right:6px;top:64px;width:max-content;max-width:170px;background:#fff;border:1px solid var(--gold2);border-radius:14px;padding:6px 11px;font:600 14px/1.3 var(--serif);color:var(--ink);opacity:0;transform:scale(.8);transform-origin:100% 100%;transition:.3s;pointer-events:none;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
 .sbub2.on{opacity:1;transform:none}
 [lang=ta] .sbub2{font-family:var(--tamil);font-size:12.5px;line-height:1.5}
 @media(min-width:1340px){
  .sst{position:fixed;right:auto;top:auto;left:calc(50% + 316px);bottom:6px;width:210px;z-index:24}
- .sbub2{right:auto;left:50%;margin-left:-95px;bottom:calc(100% - 34px);max-width:190px;font-size:15px;transform-origin:50% 100%}
+ .sbub2{right:auto;left:50%;margin-left:-95px;bottom:calc(100% + 12px);max-width:190px;font-size:15px;transform-origin:50% 100%;z-index:5}
+ .sbub2::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#c9a75e}
 }
 .sgt{position:absolute;right:-8px;bottom:-62px;width:132px;z-index:3;pointer-events:none}
 @media(max-height:690px){.sgt{display:none}}
@@ -333,19 +334,21 @@ body.scene .chk-bub{bottom:calc(100% + 44px);max-width:150px}
 .chk.pray .blink{animation:none;transform:scaleY(.12)}
 .jes{--H:300px;position:fixed;z-index:29;pointer-events:none;opacity:0;transition:opacity .9s ease}
 .jes.on{opacity:1}
-.jes .jf{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;transform:translateY(10px) scale(.97);transition:transform 1.8s ease}
-.jes.on .jf{transform:none}
-.jes .jr{position:absolute;left:34%;top:50%;width:calc(var(--H)*1.8);height:calc(var(--H)*1.8);margin:calc(var(--H)*-.9) 0 0 calc(var(--H)*-.9);border-radius:50%;background:radial-gradient(circle,rgba(255,243,205,.62) 0,rgba(255,228,150,.27) 32%,rgba(255,220,130,.08) 55%,rgba(255,220,130,0) 70%)}
-.jes .jy{position:absolute;left:50%;top:15%;width:calc(var(--H)*.9);height:calc(var(--H)*.9);margin:calc(var(--H)*-.45) 0 0 calc(var(--H)*-.45);border-radius:50%;opacity:.55;background:repeating-conic-gradient(rgba(255,242,190,.55) 0 1deg,transparent 1deg 11deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:jspin 60s linear infinite}
+.jes .pfr{position:absolute;inset:0;border-radius:999px 999px 12px 12px;padding:7px;background:linear-gradient(145deg,#f4dd96,#b8913f 45%,#ecd493);box-shadow:0 20px 44px -10px rgba(0,0,0,.7),0 0 70px rgba(255,214,120,.4);transform:scale(.93);transition:transform .9s ease}.jes.on .pfr{transform:none}
+.jes .pin{position:relative;width:100%;height:100%;overflow:hidden;border-radius:999px 999px 6px 6px;background:#3a2a1a;box-shadow:0 0 0 1.5px #7d5f22,inset 0 0 0 2px rgba(255,236,170,.7)}
+.jes .pin::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 18%,rgba(255,236,170,.28),transparent 60%);box-shadow:inset 0 0 34px rgba(50,28,8,.55)}
+.jes .pim{position:absolute;width:189.6%;left:-27.8%;top:-61.8%;max-width:none;display:block}
+.jes .jr{position:absolute;left:50%;top:50%;width:calc(var(--H)*1.8);height:calc(var(--H)*1.8);margin:calc(var(--H)*-.9) 0 0 calc(var(--H)*-.9);border-radius:50%;background:radial-gradient(circle,rgba(255,243,205,.62) 0,rgba(255,228,150,.27) 32%,rgba(255,220,130,.08) 55%,rgba(255,220,130,0) 70%)}
+.jes .jy{position:absolute;left:50%;top:50%;width:calc(var(--H)*1.25);height:calc(var(--H)*1.25);margin:calc(var(--H)*-.625) 0 0 calc(var(--H)*-.625);border-radius:50%;opacity:.55;background:repeating-conic-gradient(rgba(255,242,190,.55) 0 1deg,transparent 1deg 11deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:jspin 60s linear infinite}
 @keyframes jspin{to{transform:rotate(360deg)}}
-.chk-bub.jb{left:50%;margin-left:-110px;width:220px;max-width:220px;text-align:center;bottom:calc(100% + 4px);transform-origin:50% 100%;z-index:2}
+.chk-bub.jb{left:50%;margin-left:-110px;width:220px;max-width:220px;text-align:center;bottom:calc(100% + 12px);transform-origin:50% 100%;z-index:2}
 .chk-bub.jb::after{left:50%;margin-left:-7px}
 .chk{transform-origin:50% 100%;transition:transform linear,scale .9s ease,translate .9s ease}
-.chk.stage{scale:1.6}
+.chk.stage{scale:1.7}
 .chk.stage .chk-tag{opacity:0}.chk-tag{transition:opacity .5s}
 body.bless .hdock{opacity:0;transition:opacity .6s}.hdock{transition:opacity .6s}
 .bdim{position:fixed;inset:0;z-index:27;background:rgba(0,0,0,.26);opacity:0;transition:opacity 1s;pointer-events:none}body.bless .bdim{opacity:1}
-@media(min-width:700px){.chk.stage{scale:1.4}}
+@media(min-width:700px){.chk.stage{scale:1.9}}
 .bsp{position:absolute;width:10px;height:10px;color:#f0b830;filter:drop-shadow(0 0 3px #fff6d0);animation:bspd 3.2s ease-in forwards}
 @keyframes bspd{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(55vh) scale(1)}}
 .hrt.drop{width:12px;height:14px}
@@ -385,48 +388,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
 <div class="santa" id="santa" aria-hidden="true"><div id="slg"></div></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
-<div class="bdim" id="bdim"></div><div class="jes" id="jes" aria-hidden="true"><div class="jr"></div><div class="jy"></div><div class="chk-bub jb" id="jb"></div><svg class="jf" viewBox="0 0 150 240" aria-hidden="true"><defs>
-<linearGradient id="jrb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e4d3ad"/><stop offset=".35" stop-color="#fffdf5"/><stop offset=".7" stop-color="#fbf2dc"/><stop offset="1" stop-color="#dcc8a0"/></linearGradient>
-<linearGradient id="jrd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d63c4b"/><stop offset=".5" stop-color="#a81c2c"/><stop offset="1" stop-color="#7a1220"/></linearGradient>
-<radialGradient id="jsk" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#fde9d4"/><stop offset=".7" stop-color="#f1caa5"/><stop offset="1" stop-color="#d9a47c"/></radialGradient>
-<linearGradient id="jhr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a07550"/><stop offset="1" stop-color="#6a4529"/></linearGradient>
-<radialGradient id="jhl"><stop offset="0" stop-color="#fffbe6"/><stop offset=".55" stop-color="#fbe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></radialGradient></defs>
-<circle cx="75" cy="36" r="46" fill="url(#jhl)"/>
-<circle cx="75" cy="36" r="27" fill="#fff8d8" fill-opacity=".6" stroke="#f0cb6c" stroke-width="1.6"/>
-<path d="M52 34C47 10 103 10 98 34C103 52 105 70 98 84C92 76 90 62 89 48L61 48C60 62 58 76 52 84C45 70 47 52 52 34Z" fill="url(#jhr)"/><path d="M54 30C52 46 54 62 56 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M58 28C56 46 57 62 60 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M96 30C98 46 96 62 94 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M92 28C94 46 93 62 90 76" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M66 20C61 26 60 34 61 42" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/><path d="M84 20C89 26 90 34 89 42" fill="none" stroke="#c39a6c" stroke-width=".7" opacity=".55"/>
-<path d="M56 70C64 62 86 62 94 70L103 118L120 230C98 238 52 238 30 230L47 118Z" fill="url(#jrb)" stroke="#e6d6b0" stroke-width=".8"/>
-<path d="M60 120C58 160 50 200 44 232L58 235C62 200 66 160 68 126Z" fill="#a08250" opacity=".16"/>
-<path d="M92 128C94 165 102 200 112 232L98 236C92 206 86 165 84 130Z" fill="#a08250" opacity=".2"/>
-<path d="M76 150C77 185 76 215 75 236" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
-<path d="M30 230C54 238 98 238 120 230" fill="none" stroke="#d9b45e" stroke-width="2.4"/>
-<path d="M49 148Q75 160 103 148" fill="none" stroke="#d9b45e" stroke-width="2"/>
-<path d="M85 63L99 71L66 178L50 168Z" fill="url(#jrd)"/><path d="M88 66L95 70L63 170" fill="none" stroke="#ff9aa4" stroke-width="1" opacity=".55"/>
-<path d="M52 170l-3 11M56 172l-2 12M60 174l-1 12M64 176l0 11" stroke="#d9b45e" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M66 61h18v12l-9 4l-9-4z" fill="#e7b890"/>
-<path d="M63 63L75 85L87 63" fill="#e9bc95" stroke="#d9b45e" stroke-width="1.4" stroke-linejoin="round"/><path d="M67 54h16v14c-3 4-13 4-16 0z" fill="#e7b890"/>
-<g transform="translate(0 -8)"><path d="M60 79C46 81 32 88 21 101L7 116L25 125C39 117 53 109 67 101Z" fill="url(#jrb)" stroke="#e1cfa6" stroke-width=".8"/>
-<path d="M30 112L25 125L67 101C50 104 38 108 30 112Z" fill="#a08250" opacity=".18"/><path d="M7 116L25 125" stroke="#d9b45e" stroke-width="2.2" stroke-linecap="round"/>
-<ellipse cx="16.5" cy="124" rx="7" ry="5.5" fill="url(#jsk)"/>
-<path d="M11 127L8 140M15 129L13 143M19 129L19 143M23 127L25 139" stroke="#d3996f" stroke-width="4.4" stroke-linecap="round"/><path d="M11 127L8 140M15 129L13 143M19 129L19 143M23 127L25 139" stroke="#f6d3b3" stroke-width="3" stroke-linecap="round"/>
-<path d="M22 122L28 128" stroke="#d3996f" stroke-width="4" stroke-linecap="round"/><path d="M22 122L28 128" stroke="#f6d3b3" stroke-width="2.7" stroke-linecap="round"/></g>
-<path d="M90 71C104 78 112 98 114 126L99 132C95 112 91 98 84 90Z" fill="url(#jrb)" stroke="#e1cfa6" stroke-width=".8"/><path d="M99 132L114 126" stroke="#d9b45e" stroke-width="2.2" stroke-linecap="round"/>
-<ellipse cx="106.5" cy="134" rx="7" ry="5" fill="url(#jsk)"/>
-<path d="M101 137L99 149M105 139L104 152M109 139L110 152M113 136L116 147" stroke="#d3996f" stroke-width="4.2" stroke-linecap="round"/><path d="M101 137L99 149M105 139L104 152M109 139L110 152M113 136L116 147" stroke="#f6d3b3" stroke-width="2.8" stroke-linecap="round"/>
-<ellipse cx="59.5" cy="40" rx="2.6" ry="4.5" fill="#e2b088"/><ellipse cx="90.5" cy="40" rx="2.6" ry="4.5" fill="#e2b088"/>
-<ellipse cx="75" cy="38" rx="15" ry="19" fill="url(#jsk)"/>
-<path d="M89 30C93 44 87 56 75 58C84 52 88 42 89 30Z" fill="#b97f58" opacity=".22"/><ellipse cx="72" cy="26" rx="6" ry="3" fill="#fff" opacity=".25"/>
-<ellipse cx="66" cy="44" rx="4" ry="2.6" fill="#f08f86" opacity=".3"/><ellipse cx="84" cy="44" rx="4" ry="2.6" fill="#f08f86" opacity=".3"/>
-<path d="M63.5 37.4q4.5-3.2 9 0q-4.5 2.6-9 0z" fill="#fff"/><path d="M77.5 37.4q4.5-3.2 9 0q-4.5 2.6-9 0z" fill="#fff"/>
-<circle cx="68" cy="38" r="1.9" fill="#5c3a22"/><circle cx="82" cy="38" r="1.9" fill="#5c3a22"/><circle cx="68" cy="38.2" r=".9" fill="#1d120c"/><circle cx="82" cy="38.2" r=".9" fill="#1d120c"/><circle cx="68.6" cy="37.5" r=".45" fill="#fff"/><circle cx="82.6" cy="37.5" r=".45" fill="#fff"/>
-<path d="M63.2 37.3q4.8-3.8 9.6 0M77.2 37.3q4.8-3.8 9.6 0" fill="none" stroke="#4a2f1e" stroke-width="1.1" stroke-linecap="round"/>
-<path d="M62.5 32q5.5-3.4 10.5-.6M77 31.4q5-2.8 10.5.6" fill="none" stroke="#6a4529" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M75 37q-1.8 6-3 8q2.8 1.6 6 0" fill="none" stroke="#c8906a" stroke-width=".9" stroke-linecap="round"/>
-<path d="M60.5 44C60 64 90 64 89.5 44C88 50 85 53 81 53L69 53C65 53 62 50 60.5 44Z" fill="url(#jhr)"/><path d="M63 50C64 56 68 60 72 61" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/><path d="M87 50C86 56 82 60 78 61" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/><path d="M70 57C72 60 78 60 80 57" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/><path d="M66 47C66 51 68 54 70 55" fill="none" stroke="#b58b60" stroke-width=".6" opacity=".6"/>
-<path d="M68 50.4q3.6-2 7 .3q3.6-2.3 7-.3q-3.2 3-7 1.6q-3.8 1.4-7-1.6z" fill="#6f4a2e"/>
-<path d="M70.4 54q4.6 2.8 9.2 0" fill="none" stroke="#8f4640" stroke-width="1.2" stroke-linecap="round"/><path d="M72.2 55.8q2.8 1.5 5.6 0" fill="none" stroke="#d98c82" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
-<path d="M60 36C60 14 90 14 90 36C86 24 80 20 75 20C70 20 64 24 60 36Z" fill="url(#jhr)"/>
-<path d="M75 18C64 19 59 29 61 44C62 31 67 24 75 22C83 24 88 31 89 44C91 29 86 19 75 18Z" fill="#8a6140"/>
-<path d="M62 30C65 22 70 20 75 20M88 30C85 22 80 20 75 20" fill="none" stroke="#c39a6c" stroke-width=".8" opacity=".7"/></svg></div>
+<div class="bdim" id="bdim"></div><div class="jes" id="jes" aria-hidden="true"><div class="jr"></div><div class="jy"></div><div class="chk-bub jb" id="jb"></div><div class="pfr"><div class="pin"><img class="pim" id="pim" data-src="assets/let-the-little-children-carl-bloch.jpg" alt="Painting by Carl Bloch of Jesus welcoming the little children" loading="lazy" decoding="async"></div></div></div>
 <div class="gs" id="gs" aria-hidden="true"><div class="gsb" id="gsb"></div><div class="gsf" id="gsf"></div><div class="gsgift" id="gsg"></div></div>
 <button type="button" class="mbtn off" id="mbtn" aria-label="Music on/off" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sl2" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <div class="hdock" id="hdock"><div class="hint" id="hhint"></div><div class="hc" id="hc" hidden aria-label="Hearts you have sent">&#9829; <b id="hcn">0</b></div><button type="button" class="hbtn" id="hbtn" aria-label="Send Chikku a heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button></div>
@@ -534,7 +496,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </div>
   </section>
 </main>
-<footer class="foot"><span class="caps" style="color:#d9b46a"><span class="en">Amira A.P.'s Baptism · 20.12.2026</span><span class="ta">அமிரா A.P.-யின் ஞானஸ்நான விழா · 20.12.2026</span></span></footer>
+<footer class="foot"><span class="caps" style="color:#d9b46a"><span class="en">Amira A.P.'s Baptism · 20.12.2026</span><span class="ta">அமிரா A.P.-யின் ஞானஸ்நான விழா · 20.12.2026</span></span><br><small style="display:block;margin-top:8px;font:500 11px/1.5 var(--serif);color:#b9c9bf;opacity:.8">Painting: Carl Bloch, &ldquo;Let the Little Children Come unto Me&rdquo; (public domain).</small></footer>
 
 <script>
 var $=function(i){return document.getElementById(i)},root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -654,7 +616,7 @@ function toddle(){if(busy||reduce)return;busy=true;var d=Math.min(innerWidth-110
 function jump(){cls('jump',850);hearts(fig,7);burst(fig.getBoundingClientRect().left+30,fig.getBoundingClientRect().top+20,16,['#e8707b','#d9b25a','#fbf0e3'])}
 function tap(fromBtn){if(!fromBtn&&window.__chk&&window.__chk.addHeart)window.__chk.addHeart();taps++;if(!busy&&taps%3===0){bless();return}if(!busy&&taps%3===1&&Date.now()-lastScene>30000&&!fromBtn){scene();return}var m=msgs();ri=(ri+1)%m.length;jump();say(m[ri]);}
 fig.onclick=function(){tap()};fig.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}};
-window.__chkOpen=function(){shimmer();later(function(){cls('wave',3200);say(msgs()[0],3400)},1200);later(scene,5200)};
+window.__chkOpen=function(){loadP();later(function(){cls('wave',3200);say(msgs()[0],3400)},1200);later(scene,5200)};
 window.__chkDance=function(){if(reduce)return;w.classList.add('dance');say(ta()?'ஹூரே!':'Hooray!',3200);hearts(fig,6);later(function(){w.classList.remove('dance')},4200)};
 
 /* Santa gift scene + God's blessing */
@@ -668,20 +630,21 @@ var DROP='<svg viewBox="0 0 12 16"><path d="M6 0C6 0 0 7 0 10.5A6 6 0 0 0 12 10.
 function drops(){if(reduce)return;var r=fig.getBoundingClientRect();for(var i=0;i<7;i++)(function(i){setTimeout(function(){var h=document.createElement('span');h.className='hrt drop';h.innerHTML=DROP;h.style.left=(r.left+r.width*(.1+Math.random()*.8))+'px';h.style.top=(r.top+r.height*(.1+Math.random()*.4))+'px';h.style.setProperty('--dx',((Math.random()-.5)*50)+'px');document.body.appendChild(h);setTimeout(function(){h.remove()},2300)},i*130)})(i)}
 function jsay(t,ms){var j=$('jb');j.textContent=t;j.classList.add('on');setTimeout(function(){j.classList.remove('on')},ms)}
 function shimmer(){}
-function bless(){if(busy)return;busy=true;w.classList.remove('wave');
+function loadP(){var p=$('pim');if(p&&!p.src)p.src=p.dataset.src}
+function bless(){if(busy)return;busy=true;w.classList.remove('wave');loadP();
  var L1=X('Let the little children come to Me','சிறு பிள்ளைகளை என்னிடத்தில் வரவிடுங்கள்'),L2=X('God bless you, Chikku','கர்த்தர் உன்னை ஆசீர்வதிப்பாராக, சிக்கு');
  if(reduce){w.classList.add('blessed');say(L1,3000);later(function(){say(L2,3000)},3100);later(function(){w.classList.remove('blessed');busy=false},6300);return}
- var r=fig.getBoundingClientRect(),wr=w.getBoundingClientRect(),W=innerWidth,ph=W<700,SC=ph?1.6:1.4,cx0=r.left+r.width/2,
-  H=Math.max(190,Math.min(ph?390:340,r.height*SC*3.3)),k=H/240,cxT=ph?(W-134*k)/2+16*k:cx0,dy=ph?-30:0,
-  bF=wr.bottom+dy-(wr.bottom-r.bottom)*SC;
+ var r=fig.getBoundingClientRect(),wr=w.getBoundingClientRect(),W=innerWidth,ph=W<700,SC=ph?1.7:1.9,cx0=r.left+r.width/2,
+  PW=Math.min(ph?W*.88:440,(innerHeight-190)/1.25),PH=PW*1.25,pl=(W-PW)/2,pt=Math.max(100,(innerHeight-PH)/2-24),
+  cxT=pl+PW*.3,bF=pt+PH+16,dy=bF-wr.bottom+(wr.bottom-r.bottom)*SC;
  document.body.classList.add('bless');w.style.transitionDuration='.9s';w.style.translate=(cxT-cx0)+'px '+dy+'px';w.classList.add('stage');
- later(function(){beam.style.setProperty('--H',H+'px');beam.style.height=H+'px';beam.style.width=(150*k)+'px';beam.style.left=(cxT-16*k)+'px';beam.style.top=(bF-H)+'px';beam.classList.add('on');
-  var n=0,iv=setInterval(function(){sparkle();if(++n>22)clearInterval(iv)},320)},900);
- later(function(){w.classList.add('pray','blessed');jsay(L1,3000)},2400);later(function(){jsay(L2,3200)},5600);
- later(drops,3400);later(drops,6200);
- later(function(){beam.classList.remove('on');document.body.classList.remove('bless');w.classList.remove('pray')},9600);
- later(function(){w.classList.remove('stage');w.style.translate=''},10000);
- later(function(){w.classList.remove('blessed');busy=false},11000)}
+ later(function(){beam.style.setProperty('--H',PH+'px');beam.style.width=PW+'px';beam.style.height=PH+'px';beam.style.left=pl+'px';beam.style.top=pt+'px';beam.classList.add('on');
+  var n=0,iv=setInterval(function(){sparkle();if(++n>20)clearInterval(iv)},320)},900);
+ later(function(){w.classList.add('pray','blessed');jsay(L1,3000)},2000);later(function(){jsay(L2,3200)},5200);
+ later(drops,3000);later(drops,5800);
+ later(function(){beam.classList.remove('on');document.body.classList.remove('bless');w.classList.remove('pray')},8600);
+ later(function(){w.classList.remove('stage');w.style.translate=''},9000);
+ later(function(){w.classList.remove('blessed');busy=false},10000)}
 function scene(){if(busy)return false;lastScene=Date.now();
  if(reduce){busy=true;say(X('Merry Christmas, Chikku!','மெர்ரி கிறிஸ்துமஸ், சிக்கு!'),3600);later(function(){busy=false},3700);return true}
  busy=true;
