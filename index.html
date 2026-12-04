@@ -2,99 +2,325 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Amira's 2nd Birthday</title>
-<meta property="og:title" content="Amira's 2nd Birthday 🎈">
-<meta property="og:description" content="14 December 2026 · Join us to celebrate!">
+<meta name="description" content="Amira's 2nd Birthday · Monday 14 December 2026 · 9:30 AM · Kallikulam Church Mandapam">
+<meta name="theme-color" content="#0b1430">
+<meta property="og:title" content="Amira's 2nd Birthday · 14 December 2026">
+<meta property="og:description" content="You are warmly invited · 9:30 AM · Kallikulam Church Mandapam">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff6e5;--ink:#4a2b3c;--pink:#ff7aa8;--sun:#ffc93c;--sky:#5cc8ff;--mint:#5fd6a5;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#2a1a2e;--ink:#ffeef4;--card:#3b2640}}
+:root{
+  --paper:#fbf8f1;--ink:#1c3263;--soft:#56627c;--gold:#a8843f;--gold2:#c9a75e;--gold3:#e3c677;--line:#d9ccb0;--night:#0f1d3d;--night2:#172a55;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--caps:'Cinzel','Trajan Pro',Georgia,serif;--script:'Allura','Snell Roundhand',cursive;--tamil:'Noto Serif Tamil','Latha',serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Trebuchet MS","Noto Sans Tamil",system-ui,sans-serif;text-align:center;overflow-x:hidden}
-main{max-width:560px;margin:auto;padding:16px}
-.lang{position:fixed;top:10px;right:10px;z-index:5;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #d94f80}
-h1{font-size:clamp(34px,10vw,56px);margin:4px 0;color:var(--pink);line-height:1.1}
-.sub{font-size:20px;font-weight:700}
-.card{background:var(--card);border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 6px 0 rgba(0,0,0,.08)}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.cd div{background:var(--sun);color:#4a2b3c;border-radius:16px;padding:10px 14px;min-width:72px;font-size:13px;font-weight:700}
-.cd b{display:block;font-size:30px}
-.btn{display:inline-block;background:var(--sky);color:#06344a;border:0;border-radius:99px;padding:12px 22px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #2d9fd6}
-.btn.pink{background:var(--pink);color:#fff;box-shadow:0 4px 0 #d94f80}
-.tba{opacity:.75;font-style:italic}
-svg{width:min(78vw,340px);height:auto;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.b{animation:float 4s ease-in-out infinite}.b2{animation-delay:-1.5s}.b3{animation-delay:-3s}
-@keyframes float{50%{transform:translateY(-10px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+html{background:#0b1430}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.5;text-align:center;padding:0 16px;
+  background:radial-gradient(ellipse 70% 45% at 50% 18%,rgba(70,100,170,.35),transparent 70%),radial-gradient(circle,rgba(201,167,94,.16) 0 1.3px,transparent 1.8px) 0 0/26px 26px,linear-gradient(#0c1836,#13244b 55%,#0c1836);background-attachment:fixed}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit}
 [lang=ta] .en,[lang=en] .ta{display:none}
+[lang=ta] body,[lang=ta] .ta{font-family:var(--tamil)}
+[lang=ta] .caps,[lang=ta] .pill button,[lang=ta] .btn,[lang=ta] .cd small,[lang=ta] .fam small,[lang=ta] .gate .inv,[lang=ta] .top b{font-family:var(--tamil);letter-spacing:0;text-transform:none}
+.caps{font-family:var(--caps);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold);line-height:1.7}
+[lang=ta] .caps{font-size:14px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold3);outline-offset:3px}
+
+.spk{position:fixed;inset:0;pointer-events:none;z-index:0}
+.spk i{position:absolute;width:11px;height:11px;color:#c9a75e;opacity:0;animation:twinkle 3.6s ease-in-out infinite}
+.spk i svg{width:100%;height:100%;display:block}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.9;transform:scale(1) rotate(45deg)}}
+
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(70,100,170,.4),transparent 70%),radial-gradient(circle,rgba(201,167,94,.18) 0 1.5px,transparent 2px) 0 0/26px 26px,#0f1d3d;transition:opacity .9s ease,visibility .9s}
+.gate::before{content:"";position:absolute;inset:16px;border:1.5px solid rgba(201,167,94,.8);pointer-events:none}
+.gate::after{content:"";position:absolute;inset:24px;border:.6px solid rgba(201,167,94,.5);pointer-events:none}
+body.opened .gate{opacity:0;visibility:hidden;pointer-events:none}
+.gate-c{position:relative;z-index:2;width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 28px;color:#f1dfae}
+.gate .inv{font-family:var(--caps);letter-spacing:.3em;font-size:12px;color:var(--gold2);text-transform:uppercase}
+[lang=ta] .gate .inv{font-size:14px}
+.gate .dear{font-family:var(--script);font-size:clamp(42px,11vw,64px);line-height:1.05;color:#f6ead0;text-wrap:balance}
+.gate .dear .ta{font-family:var(--tamil);font-size:clamp(28px,7.5vw,40px);line-height:1.4}
+.gate .nm{font-family:var(--script);font-size:clamp(34px,8.5vw,48px);color:var(--gold3);line-height:1.1}
+.gate .nm .ta{font-family:var(--tamil);font-size:clamp(20px,5.5vw,26px)}
+.gate .orn{width:200px;height:14px;color:var(--gold2)}
+.seal{position:relative;width:116px;height:116px;border-radius:50%;border:0;cursor:pointer;margin-top:6px;
+  background:radial-gradient(circle at 35% 30%,#c23a4a,#8e1b2b 55%,#5e0f1b);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,255,255,.06),inset 0 -6px 12px rgba(0,0,0,.35);animation:pulse 2.4s ease-in-out infinite}
+.seal::before{content:"";position:absolute;inset:12px;border-radius:50%;border:1.5px dashed rgba(255,225,190,.45)}
+.seal span{position:relative;font-family:var(--caps);font-weight:700;font-size:30px;color:#f6d9b8;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.seal span sup{font-size:.55em;vertical-align:.5em;font-style:italic;font-family:var(--serif);margin-left:2px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.gate .tap{font-style:italic;font-size:17px;color:#c9d2ea}
+[lang=ta] .gate .tap{font-style:normal;font-size:15px}
+
+.pill{display:inline-flex;border:1px solid rgba(201,167,94,.5);border-radius:999px;padding:3px;background:rgba(255,255,255,.08)}
+.pill button{font:600 13px/1 var(--caps);letter-spacing:.08em;border:0;background:transparent;color:#d6dcef;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.pill button[aria-pressed="true"]{background:var(--gold2);color:var(--night)}
+
+.top{position:relative;z-index:3;max-width:560px;margin:0 auto;padding:18px 0 4px;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center}
+.top b{font:600 12px/1.7 var(--caps);letter-spacing:.2em;text-transform:uppercase;color:#d9b46a}
+
+.wrap{position:relative;z-index:2;max-width:560px;margin:14px auto 28px}
+.frame{position:relative;border:2.5px solid var(--gold2);padding:10px;background:var(--paper);box-shadow:0 0 0 1px rgba(201,167,94,.4),0 30px 80px -20px rgba(0,0,0,.6),0 0 90px rgba(201,167,94,.18)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold);pointer-events:none}
+.frame-in{border:.6px solid var(--ink);padding:56px 22px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;
+  background:radial-gradient(circle,rgba(28,50,99,.04) 0 1.4px,transparent 1.9px) 0 0/26px 26px,radial-gradient(ellipse 80% 30% at 50% 0,rgba(168,132,63,.12),transparent 70%),var(--paper)}
+.corner{position:absolute;width:64px;height:64px;color:var(--gold);pointer-events:none;z-index:1}
+.corner.tl{top:12px;left:12px}.corner.tr{top:12px;right:12px;transform:scaleX(-1)}
+.corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:scale(-1,-1)}
+@media(min-width:520px){.corner{width:78px;height:78px}.frame-in{padding:60px 36px 44px}}
+
+.crest-wrap{position:relative;display:flex;justify-content:center}
+.crest-btn{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.crest{width:158px;height:179px;display:block;transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.crest-btn:active .crest{transform:scale(.94)}
+.crest .draw{stroke-dasharray:420;animation:draw 2.4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.star{position:absolute;width:14px;height:14px;color:#c9a75e;opacity:0;animation:twinkle 3.2s ease-in-out infinite}
+.star svg{width:100%;height:100%}
+.greet{min-height:18px;font-family:var(--script);font-size:30px;line-height:1.1;color:var(--gold);margin-top:-6px}
+[lang=ta] .greet{font-family:var(--tamil);font-size:18px;line-height:1.7}
+
+.name{font-family:var(--script);font-size:clamp(84px,25vw,128px);line-height:1;padding:0 .12em .08em;margin:-6px 0 -14px;
+  background:linear-gradient(100deg,#7d5818 0%,#b8893b 18%,#dcb866 32%,#ecd08a 40%,#c9a24e 52%,#8a6420 66%,#c9a24e 80%,#7d5818 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 2px 2px rgba(92,62,12,.18));animation:foil 7s linear infinite}
+.name .ta{font-family:var(--tamil);font-weight:700;font-size:.62em;line-height:1.3}
+@keyframes foil{from{background-position:0 0}to{background-position:-220% 0}}
+.turns{font-family:var(--caps);font-weight:600;font-size:clamp(15px,4.3vw,19px);letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin-top:-8px}
+[lang=ta] .turns{font-family:var(--tamil);letter-spacing:0;text-transform:none;font-size:clamp(18px,5vw,22px);margin-top:-4px}
+.divider{width:220px;height:14px;color:var(--gold)}
+
+.date{position:relative;width:min(100%,430px);margin:6px 0 2px;padding:26px 16px 24px;background:#fff;border:1px solid var(--line);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:200px;justify-content:center}
+.date .dow{font:600 12px/1.6 var(--caps);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+[lang=ta] .date .dow{font-family:var(--tamil);letter-spacing:0;text-transform:none;font-size:15px}
+.date .dt{font-weight:700;font-size:clamp(26px,7.5vw,34px);line-height:1.15;color:var(--ink)}
+.date .tm{font:600 15px/1.6 var(--caps);letter-spacing:.14em;color:var(--ink)}
+[lang=ta] .date .tm{font-family:var(--tamil);letter-spacing:0;font-size:19px}
+.date .ven{font-size:21px;font-weight:600;line-height:1.3;color:var(--ink)}
+[lang=ta] .date .ven{font-size:18px;line-height:1.6}
+.date .mini{width:120px;height:10px;color:var(--gold);margin:6px 0}
+.scratch{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);z-index:3;cursor:grab;touch-action:none;transition:opacity .9s ease}
+.scratch.gone{opacity:0;pointer-events:none}
+.scratch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,400px);padding:0 4px}
+.cd div{background:linear-gradient(#13244b,#0f1d3d);border:1px solid var(--gold2);border-radius:4px;padding:10px 0 8px;color:var(--gold3);box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(168,132,63,.5)}
+.cd b{display:block;font:600 26px/1.1 var(--caps);color:#f6ead0}
+.cd small{display:block;font:600 10px/1.8 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold3)}
+[lang=ta] .cd small{font-size:12px}
+.cd .done{grid-column:1/-1;font:600 20px/1.4 var(--serif);padding:12px;color:var(--gold3)}
+
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--caps);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;min-height:44px;padding:0 20px;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:2px;transition:background .25s,color .25s}
+[lang=ta] .btn{font-size:14px}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.pri{background:linear-gradient(135deg,#a8843f,#e3c677 50%,#a8843f);border-color:#8a6420;color:#1a1245}
+.btn.pri:hover{filter:brightness(1.08);color:#1a1245}
+.btn svg{width:16px;height:16px;flex:none}
+
+.verse{font-style:italic;color:var(--soft);max-width:30em;margin:0;font-size:19px}
+.verse b{display:block;font:600 12px/1.8 var(--caps);letter-spacing:.2em;color:var(--gold);font-style:normal;margin-top:4px}
+[lang=ta] .verse{font-style:normal;font-size:16px;line-height:1.8}
+[lang=ta] .verse b{font-family:var(--tamil);letter-spacing:0}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;padding:0 4px}
+@media(max-width:520px){.fam{grid-template-columns:1fr}}
+.fam div{background:#fff;border:1px solid var(--line);padding:16px 12px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line);display:flex;flex-direction:column;gap:4px;margin:5px}
+.fam small{font:600 11px/1.7 var(--caps);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.fam b{font-size:20px;line-height:1.3;font-weight:700;color:var(--ink)}
+[lang=ta] .fam b{font-size:16px;line-height:1.7}
+.fam i{font-family:var(--script);font-style:normal;color:var(--gold);font-size:28px;line-height:1;padding:0 4px}
+.love{font-family:var(--script);font-size:34px;line-height:1.1;color:var(--gold)}
+[lang=ta] .love{font-family:var(--tamil);font-size:18px;line-height:1.7}
+.foot{position:relative;z-index:2;padding:6px 0 40px}
+
+.bell{position:absolute;top:-14px;width:92px;display:none;z-index:0;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate;pointer-events:none}
+.bell.l{left:-112px}.bell.r{right:-112px;animation-delay:-1.7s}
+@media(min-width:820px){.bell{display:block}}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.reveal-pre{opacity:0;transform:translateY(22px)}
+.reveal-in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spk,.bell{display:none}.reveal-pre{opacity:1;transform:none}.name{background:none;color:var(--gold);-webkit-text-fill-color:currentColor;filter:none}.crest .draw{stroke-dashoffset:0}}
 </style>
 </head>
-<body>
-<button class="lang" id="lang" aria-label="Switch language">தமிழ்</button>
-<main>
-<svg viewBox="0 -12 340 332" role="img" aria-label="Cartoon of Amira with balloons">
-  <g class="b"><line x1="60" y1="70" x2="120" y2="215" stroke="#999"/><ellipse cx="60" cy="50" rx="28" ry="34" fill="#ff7aa8"/></g>
-  <g class="b b2"><line x1="285" y1="60" x2="225" y2="215" stroke="#999"/><ellipse cx="285" cy="42" rx="28" ry="34" fill="#5cc8ff"/></g>
-  <g class="b b3"><line x1="170" y1="40" x2="170" y2="130" stroke="#999"/><ellipse cx="170" cy="24" rx="26" ry="30" fill="#ffc93c"/></g>
-  <!-- body -->
-  <path d="M120 290 q0-70 50-70 q50 0 50 70z" fill="#5fd6a5"/>
-  <!-- pigtails -->
-  <circle cx="108" cy="150" r="20" fill="#3b2314"/><circle cx="232" cy="150" r="20" fill="#3b2314"/>
-  <!-- face -->
-  <circle cx="170" cy="155" r="62" fill="#f6c9a0"/>
-  <path d="M108 140 q62-70 124 0 q-20-30-62-30 q-42 0-62 30z" fill="#3b2314"/>
-  <circle cx="147" cy="160" r="7" fill="#3b2314"/><circle cx="193" cy="160" r="7" fill="#3b2314"/>
-  <circle cx="149" cy="157" r="2.5" fill="#fff"/><circle cx="195" cy="157" r="2.5" fill="#fff"/>
-  <circle cx="132" cy="182" r="10" fill="#ff9db8" opacity=".7"/><circle cx="208" cy="182" r="10" fill="#ff9db8" opacity=".7"/>
-  <path d="M152 184 q18 20 36 0z" fill="#c2455f"/>
-  <!-- party hat -->
-  <path d="M140 108 L170 52 L200 108z" fill="#ff7aa8"/><circle cx="170" cy="50" r="8" fill="#ffc93c"/>
-  <path d="M148 94 h44" stroke="#fff" stroke-width="5" stroke-dasharray="6 6"/>
-  <!-- cake -->
-  <rect x="140" y="262" width="60" height="30" rx="6" fill="#fff"/><rect x="140" y="262" width="60" height="10" rx="5" fill="#ff7aa8"/>
-  <text x="170" y="286" text-anchor="middle" font-size="18" font-weight="700" fill="#4a2b3c">2</text>
-  <rect x="167" y="246" width="6" height="16" fill="#5cc8ff"/><ellipse cx="170" cy="242" rx="4" ry="7" fill="#ffc93c"/>
-</svg>
+<body class="locked">
+<div class="spk" id="spk" aria-hidden="true"></div>
+<canvas class="fx" id="petals" aria-hidden="true"></canvas>
 
-<p class="sub en">You're invited to celebrate</p><p class="sub ta">உங்களை அன்புடன் அழைக்கிறோம்</p>
-<h1><span class="en">Amira's 2nd Birthday</span><span class="ta">அமிராவின் 2-வது பிறந்தநாள்</span></h1>
-
-<div class="card">
-  <div class="sub">📅 <span class="en">Monday, 14 December 2026</span><span class="ta">14 டிசம்பர் 2026, திங்கள்</span></div>
-  <div class="tba" id="tba">
-    <span class="en">Time &amp; venue will be shared soon</span><span class="ta">நேரம் மற்றும் இடம் விரைவில் தெரிவிக்கப்படும்</span>
+<div class="gate" id="gate" role="dialog" aria-label="Invitation welcome">
+  <div class="gate-c">
+    <div class="inv"><span class="en">You are cordially invited</span><span class="ta">உங்களை அன்புடன் அழைக்கிறோம்</span></div>
+    <div class="dear"><span class="en">Dear Family<br>&amp; Friends</span><span class="ta">அன்பு உறவுகளே<br>நண்பர்களே</span></div>
+    <svg class="orn" viewBox="0 0 260 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 8H104M156 8H254" stroke-width="1"/><path d="M104 8C112 1 120 1 124 8C128 15 132 15 130 8M156 8C148 1 140 1 136 8C132 15 128 15 130 8" stroke-width="1.2"/><path d="M130 3L135 8L130 13L125 8Z" fill="currentColor" stroke="none"/></svg>
+    <div class="nm"><span class="en">Amira's 2nd Birthday</span><span class="ta">அமிராவின் 2-வது பிறந்தநாள்</span></div>
+    <button type="button" class="seal" id="seal" aria-label="Open the invitation"><span>A<sup>2</sup></span></button>
+    <div class="tap"><span class="en">Tap the seal to open</span><span class="ta">திறக்க முத்திரையைத் தொடவும்</span></div>
+    <div class="pill" role="group" aria-label="Language" style="margin-top:8px"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ta" aria-pressed="false">தமிழ்</button></div>
   </div>
-  <div id="where"></div>
 </div>
 
-<div class="card">
-  <div class="row cd" id="cd" aria-live="off"></div>
-</div>
+<header class="top">
+  <b><span class="en">Save the date · 14 December 2026</span><span class="ta">நாள் குறித்துக் கொள்ளுங்கள் · 14 டிசம்பர் 2026</span></b>
+  <div class="pill" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="ta" aria-pressed="false">தமிழ்</button></div>
+</header>
 
-<div class="row">
-  <a class="btn" id="ics" download="amira-birthday.ics"><span class="en">Add to calendar</span><span class="ta">நாட்காட்டியில் சேர்க்க</span></a>
-  <button class="btn pink" id="share"><span class="en">Share invite</span><span class="ta">பகிர்க</span></button>
-</div>
-<p class="sub" style="margin-top:28px"><span class="en">Your blessings and smiles make her day! 🎈</span><span class="ta">உங்கள் ஆசீர்வாதமும் புன்னகையும் அவளுக்கு மகிழ்ச்சி! 🎈</span></p>
+<main class="wrap">
+  <svg class="bell l" viewBox="0 0 90 200" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f2dc98"/><stop offset="1" stop-color="#a8843f"/></linearGradient></defs><path d="M45 0V100" stroke="#c9a75e" stroke-width="2"/><circle cx="45" cy="98" r="4" fill="#c9a75e"/><path d="M45 104C33 104 28 116 27 132C26 148 20 156 14 162H76C70 156 64 148 63 132C62 116 57 104 45 104Z" fill="url(#bg1)"/><rect x="11" y="160" width="68" height="7" rx="3.5" fill="url(#bg1)"/><circle cx="45" cy="172" r="6" fill="#b8893b"/><path d="M33 120C32 132 30 146 24 156" stroke="#fff6dc" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"/></svg>
+  <svg class="bell r" viewBox="0 0 90 200" aria-hidden="true"><path d="M45 0V100" stroke="#c9a75e" stroke-width="2"/><circle cx="45" cy="98" r="4" fill="#c9a75e"/><path d="M45 104C33 104 28 116 27 132C26 148 20 156 14 162H76C70 156 64 148 63 132C62 116 57 104 45 104Z" fill="url(#bg1)"/><rect x="11" y="160" width="68" height="7" rx="3.5" fill="url(#bg1)"/><circle cx="45" cy="172" r="6" fill="#b8893b"/><path d="M33 120C32 132 30 146 24 156" stroke="#fff6dc" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round"/></svg>
+
+  <section class="frame" id="card" aria-label="Invitation">
+    <svg class="corner tl" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M42 30C64 25 78 34 76 48C74 59 61 59 59 51C58 45 65 43 67 48" stroke-width="2.4"/><path d="M30 42C25 64 34 78 48 76C59 74 59 61 51 59C45 58 43 65 48 67" stroke-width="2.4"/><path d="M76 30C94 22 110 30 124 24C132 21 138 24 140 30M30 76C22 94 30 110 24 124C21 132 24 138 30 140" stroke-width="1.8"/><path d="M30 19L41 30L30 41L19 30Z" fill="currentColor" stroke="none"/></svg>
+    <svg class="corner tr" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M42 30C64 25 78 34 76 48C74 59 61 59 59 51C58 45 65 43 67 48" stroke-width="2.4"/><path d="M30 42C25 64 34 78 48 76C59 74 59 61 51 59C45 58 43 65 48 67" stroke-width="2.4"/><path d="M76 30C94 22 110 30 124 24C132 21 138 24 140 30M30 76C22 94 30 110 24 124C21 132 24 138 30 140" stroke-width="1.8"/><path d="M30 19L41 30L30 41L19 30Z" fill="currentColor" stroke="none"/></svg>
+    <svg class="corner bl" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M42 30C64 25 78 34 76 48C74 59 61 59 59 51C58 45 65 43 67 48" stroke-width="2.4"/><path d="M30 42C25 64 34 78 48 76C59 74 59 61 51 59C45 58 43 65 48 67" stroke-width="2.4"/><path d="M76 30C94 22 110 30 124 24C132 21 138 24 140 30M30 76C22 94 30 110 24 124C21 132 24 138 30 140" stroke-width="1.8"/><path d="M30 19L41 30L30 41L19 30Z" fill="currentColor" stroke="none"/></svg>
+    <svg class="corner br" viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M42 30C64 25 78 34 76 48C74 59 61 59 59 51C58 45 65 43 67 48" stroke-width="2.4"/><path d="M30 42C25 64 34 78 48 76C59 74 59 61 51 59C45 58 43 65 48 67" stroke-width="2.4"/><path d="M76 30C94 22 110 30 124 24C132 21 138 24 140 30M30 76C22 94 30 110 24 124C21 132 24 138 30 140" stroke-width="1.8"/><path d="M30 19L41 30L30 41L19 30Z" fill="currentColor" stroke="none"/></svg>
+
+    <div class="frame-in">
+      <div class="crest-wrap">
+        <button type="button" class="crest-btn" id="crest" aria-label="Amira's crest. Tap to send her a birthday greeting.">
+          <svg class="crest" viewBox="0 0 150 170" fill="none" aria-hidden="true">
+            <g fill="#a8843f">
+              <path d="M49 46 L45 20 L62 33 L75 12 L88 33 L105 20 L101 46 Z"/><rect x="48" y="46" width="54" height="7" rx="2"/>
+              <circle cx="45" cy="18" r="3.4"/><circle cx="75" cy="10" r="3.4"/><circle cx="105" cy="18" r="3.4"/>
+            </g>
+            <circle class="draw" cx="75" cy="108" r="46" stroke="#a8843f" stroke-width="1.4"/>
+            <circle class="draw" cx="75" cy="108" r="41.5" stroke="#a8843f" stroke-width=".6"/>
+            <g fill="#a8843f" id="laurel"></g>
+            <text x="67" y="119" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="34" fill="#1c3263">A</text>
+            <text x="91" y="104" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="600" font-size="20" fill="#a8843f">2</text>
+          </svg>
+        </button>
+        <span class="star" style="top:6px;left:-26px;animation-delay:0s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
+        <span class="star" style="top:40px;right:-30px;animation-delay:.8s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
+        <span class="star" style="bottom:30px;left:-34px;animation-delay:1.6s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
+        <span class="star" style="bottom:6px;right:-22px;animation-delay:2.3s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
+        <span class="star" style="top:-6px;right:-6px;animation-delay:1.2s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
+      </div>
+      <div class="greet" id="greet" aria-live="polite"></div>
+
+      <span class="caps"><span class="en">With the blessings of the Almighty</span><span class="ta">இறைவனின் ஆசீர்வாதத்துடன்</span></span>
+      <h1 class="name"><span class="en">Amira</span><span class="ta">அமிரா</span></h1>
+      <div class="turns"><span class="en">is turning two</span><span class="ta">இரண்டாவது பிறந்தநாள்</span></div>
+      <svg class="divider" viewBox="0 0 260 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 8H104M156 8H254" stroke-width="1"/><path d="M104 8C112 1 120 1 124 8C128 15 132 15 130 8M156 8C148 1 140 1 136 8C132 15 128 15 130 8" stroke-width="1.2"/><path d="M130 3L135 8L130 13L125 8Z" fill="currentColor" stroke="none"/></svg>
+      <span class="caps"><span class="en">Join us to celebrate her 2nd birthday</span><span class="ta">அவளது 2-வது பிறந்தநாளைக் கொண்டாட வாருங்கள்</span></span>
+
+      <div class="date" id="date">
+        <div class="dow"><span class="en">Monday</span><span class="ta">திங்கள்கிழமை</span></div>
+        <div class="dt"><span class="en">14 December 2026</span><span class="ta">14 டிசம்பர் 2026</span></div>
+        <svg class="mini" viewBox="0 0 120 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 5H50M70 5H118" stroke-width="1"/><path d="M60 0L65 5L60 10L55 5Z" fill="currentColor" stroke="none"/></svg>
+        <div class="tm"><span class="en">9:30 AM</span><span class="ta">காலை 9:30 மணி</span></div>
+        <div class="ven"><span class="en">Kallikulam Church Mandapam</span><span class="ta">கள்ளிகுளம் ஆலய மண்டபம்</span></div>
+      </div>
+
+      <div class="cd" id="cd" aria-hidden="true"></div>
+
+      <div class="row">
+        <a class="btn pri" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kallikulam+Church+Mandapam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="en">Directions</span><span class="ta">வழி</span></a>
+        <a class="btn" id="ics" download="amira-birthday.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="en">Add to calendar</span><span class="ta">நாட்காட்டியில் சேர்க்க</span></a>
+        <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span id="shl"><span class="en">Share invite</span><span class="ta">பகிர்க</span></span></button>
+      </div>
+
+      <svg class="divider" viewBox="0 0 260 16" fill="none" stroke="currentColor" aria-hidden="true" style="margin-top:8px"><path d="M6 8H104M156 8H254" stroke-width="1"/><path d="M104 8C112 1 120 1 124 8C128 15 132 15 130 8M156 8C148 1 140 1 136 8C132 15 128 15 130 8" stroke-width="1.2"/><path d="M130 3L135 8L130 13L125 8Z" fill="currentColor" stroke="none"/></svg>
+
+      <p class="verse">
+        <span class="en">&ldquo;The Lord bless you and keep you; the Lord make his face shine upon you and be gracious to you.&rdquo;<b>NUMBERS 6:24–25</b></span>
+        <span class="ta">&ldquo;கர்த்தர் உன்னை ஆசீர்வதித்து, உன்னைக் காப்பாராக; கர்த்தர் தம்முடைய முகத்தை உன்மேல் பிரகாசிக்கப்பண்ணி, உனக்குக் கிருபையாயிருப்பாராக.&rdquo;<b>எண்ணாகமம் 6:24–25</b></span>
+      </p>
+
+      <div class="fam">
+        <div><small><span class="en">Parents</span><span class="ta">பெற்றோர்</span></small>
+          <b><span class="en">Praveena Rani F <i>&amp;</i> Allwin</span><span class="ta">F. பிரவீனா ராணி <i>&amp;</i> ஆல்வின்</span></b></div>
+        <div><small><span class="en">Godparents</span><span class="ta">ஞானப்பெற்றோர்</span></small>
+          <b><span class="en">Pravin Raja F <i>&amp;</i> Josephine Saranya A</span><span class="ta">F. பிரவின் ராஜா <i>&amp;</i> A. ஜோசபின் சரண்யா</span></b></div>
+      </div>
+      <div class="love"><span class="en">Your blessings make her day</span><span class="ta">உங்கள் ஆசீர்வாதமே அவளுக்கு மகிழ்ச்சி</span></div>
+    </div>
+  </section>
 </main>
+<footer class="foot"><span class="caps" style="color:#d9b46a"><span class="en">Amira's 2nd Birthday · 14.12.2026</span><span class="ta">அமிராவின் 2-வது பிறந்தநாள் · 14.12.2026</span></span></footer>
+
 <script>
-// Fill these in when known; empty = "will be shared soon" is shown.
-var TIME='<span class="en">9:30 AM</span><span class="ta">காலை 9:30 மணி</span>',VENUE='<span class="en">Kallikulam Church Mandapam</span><span class="ta">கள்ளிகுளம் ஆலய மண்டபம்</span>';
-var $=function(i){return document.getElementById(i)};
-if(TIME||VENUE){$('tba').hidden=true;$('where').innerHTML='<div class="sub">🕒 '+TIME+'</div><div>📍 '+VENUE+'</div>';}
-var root=document.documentElement,sv=null;
-try{sv=localStorage.getItem('lang')}catch(e){}
-function setLang(l){root.lang=l;$('lang').textContent=l==='en'?'தமிழ்':'English';try{localStorage.setItem('lang',l)}catch(e){}tick();}
-$('lang').onclick=function(){setLang(root.lang==='en'?'ta':'en')};
-var T=new Date('2026-12-14T00:00:00+05:30').getTime();
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement,
+ reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+
+(function(){var h='',r=58;[-1,1].forEach(function(s){for(var k=0;k<9;k++){var a=(100+k*17)*Math.PI/180,g=s<0?a:Math.PI-a,
+ x=75+r*Math.cos(g),y=108+r*Math.sin(g),rot=g*180/Math.PI+90+(s<0?-28:28);
+ h+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="7.5" ry="3" transform="rotate('+rot.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'}});$('laurel').innerHTML=h})();
+
+if(!reduce){var s='';for(var i=0;i<26;i++)s+='<i style="left:'+(Math.random()*98).toFixed(1)+'%;top:'+(Math.random()*98).toFixed(1)+'%;animation-delay:-'+(Math.random()*4).toFixed(2)+'s;width:'+(6+Math.random()*8|0)+'px;height:'+(6+Math.random()*8|0)+'px"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></i>';$('spk').innerHTML=s}
+
+var cv=$('petals'),cx=cv.getContext('2d'),P=[],run=false,until=0,COLS=['#f3c4cc','#e9a3b2','#fbf0e3','#ecd6a4','#f6d9de','#e3c677'];
+function size(){var d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+function petal(x,y,b){return{x:x,y:y,r:6+Math.random()*7,a:Math.random()*6.28,va:(Math.random()-.5)*.08,vx:b?(Math.random()-.5)*8:(Math.random()-.5)*.6,vy:b?-(3+Math.random()*6):(.7+Math.random()*1.3),sw:Math.random()*6.28,c:COLS[Math.random()*COLS.length|0],g:b?.18:0}}
+function burst(x,y,n){if(reduce)return;for(var i=0;i<(n||46);i++)P.push(petal(x,y,true));go(4000)}
+function go(ms){if(reduce)return;until=Math.max(until,performance.now()+ms);if(!run){run=true;requestAnimationFrame(frame)}}
+function frame(t){cx.clearRect(0,0,innerWidth,innerHeight);
+ if(t<until&&P.length<30&&Math.random()<.18)P.push(petal(Math.random()*innerWidth,-20));
+ for(var i=P.length-1;i>=0;i--){var p=P[i];p.sw+=.03;p.vy+=p.g;if(p.g&&p.vy>1.6){p.g=0;p.vy=1.6}p.x+=p.vx+Math.sin(p.sw)*.8;p.y+=p.vy;p.a+=p.va;p.vx*=.99;
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(.25+.75*Math.abs(Math.cos(p.sw*1.4)),1);var r=p.r*1.15,g=cx.createRadialGradient(0,r*.2,1,0,0,r*1.2);
+  g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.55,p.c);g.addColorStop(1,p.c);cx.fillStyle=g;cx.globalAlpha=.95;
+  cx.beginPath();cx.moveTo(0,-r);cx.bezierCurveTo(r*1.1,-r*.5,r*.9,r*.7,0,r);cx.bezierCurveTo(-r*.9,r*.7,-r*1.1,-r*.5,0,-r);cx.fill();cx.restore();
+  if(p.y>innerHeight+30)P.splice(i,1)}
+ if(P.length||t<until)requestAnimationFrame(frame);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+
+function setLang(l){root.lang=l;store('lang',l);
+ document.querySelectorAll('.pill button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+ tick();if(window.__paint)window.__paint()}
+document.querySelectorAll('.pill button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+
+function open(){if(document.body.classList.contains('opened'))return;document.body.classList.add('opened');document.body.classList.remove('locked');store('opened','1');
+ burst(innerWidth/2,innerHeight/2,60);go(9000);reveals()}
+$('seal').onclick=open;addEventListener('keydown',function(e){if(e.key==='Escape')open()});
+if(store('opened')==='1'){document.body.classList.add('opened');document.body.classList.remove('locked');go(6000)}
+else $('seal').focus({preventScroll:true});
+
+var gt;$('crest').onclick=function(){var r=$('crest').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);
+ $('greet').innerHTML='<span class="en">Happy Birthday, Amira</span><span class="ta">இனிய பிறந்தநாள் வாழ்த்துகள், அமிரா</span>';clearTimeout(gt);gt=setTimeout(function(){$('greet').innerHTML=''},6000)};
+
+(function(){var box=$('date');if(store('scratched')==='1')return;
+ var c=document.createElement('canvas');c.className='scratch';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Scratch to reveal the date, time and venue. Press Enter to reveal.');box.appendChild(c);
+ var W,H,g=c.getContext('2d'),down=false,gone=false;
+ function paint(){if(gone)return;var r=box.getBoundingClientRect();W=c.width=Math.round(r.width+12);H=c.height=Math.round(r.height+12);
+  var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#9a7430');gr.addColorStop(.25,'#e9cf86');gr.addColorStop(.5,'#f7e7b3');gr.addColorStop(.75,'#c9a24e');gr.addColorStop(1,'#8a6420');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(92,62,12,.55)';g.lineWidth=1;g.strokeRect(10.5,10.5,W-21,H-21);g.strokeStyle='rgba(255,246,220,.6)';g.strokeRect(15.5,15.5,W-31,H-31);
+  g.fillStyle='#4a3208';g.textAlign='center';var ta=root.lang==='ta';
+  g.font=ta?'600 17px "Noto Serif Tamil",serif':'600 14px Cinzel,serif';
+  if(ta){g.fillText('தேதி, நேரம், இடத்தைக் காண',W/2,H/2-6);g.fillText('சுரண்டுங்கள்',W/2,H/2+22)}
+  else{g.fillText('SCRATCH TO REVEAL',W/2,H/2-6);g.fillText('THE DATE & VENUE',W/2,H/2+18)}
+  g.font='16px serif';g.fillText('✦  ✦  ✦',W/2,H/2+(ta?52:46))}
+ window.__paint=paint;paint();addEventListener('resize',paint);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paint);
+ function done(){if(gone)return;gone=true;c.classList.add('gone');store('scratched','1');var r=box.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);setTimeout(function(){c.remove()},900)}
+ function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+ function dig(e){var p=pt(e);g.globalCompositeOperation='destination-out';g.beginPath();g.arc(p[0],p[1],26,0,6.3);g.fill()}
+ function check(){var d=g.getImageData(0,0,W,H).data,n=0,t=0;for(var i=3;i<d.length;i+=64){t++;if(d[i]===0)n++}if(n/t>.45)done()}
+ c.onpointerdown=function(e){down=true;c.setPointerCapture(e.pointerId);dig(e)};
+ c.onpointermove=function(e){if(down)dig(e)};
+ c.onpointerup=function(){down=false;check()};
+ c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}};
+})();
+
+function reveals(){if(reduce||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('reveal-in');en.target.classList.remove('reveal-pre');io.unobserve(en.target)}})},{threshold:.1});
+ document.querySelectorAll('.cd,.row,.verse,.fam,.love').forEach(function(el){el.classList.add('reveal-pre');io.observe(el)})}
+if(store('opened')==='1')reveals();
+
+var T=new Date('2026-12-14T09:30:00+05:30').getTime();
 function tick(){var d=Math.max(0,T-Date.now()),ta=root.lang==='ta',L=ta?['நாள்','மணி','நிமி','விநா']:['Days','Hours','Mins','Secs'],
  v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
- $('cd').innerHTML=d?v.map(function(n,i){return'<div><b>'+n+'</b>'+L[i]+'</div>'}).join(''):'<b style="font-size:26px">🎉 '+(ta?'இன்று பிறந்தநாள்!':'It\'s party day!')+'</b>';}
-setInterval(tick,1000);
-setLang(sv==='ta'?'ta':'en');
-$('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:amira-2026@chikku\r\nDTSTAMP:20261204T000000Z\r\nDTSTART:20261214T040000Z\r\nDTEND:20261214T063000Z\r\nLOCATION:Kallikulam Church Mandapam\r\nSUMMARY:Amira\'s 2nd Birthday\r\nEND:VEVENT\r\nEND:VCALENDAR');
-$('share').onclick=function(){var u=location.href;if(navigator.share)navigator.share({title:"Amira's 2nd Birthday",url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u);$('share').textContent='✓ Link copied'}catch(e){prompt('Copy link',u)}}};
+ $('cd').innerHTML=d?v.map(function(n,i){return'<div><b>'+n+'</b><small>'+L[i]+'</small></div>'}).join(''):'<div class="done">'+(ta?'இன்று அமிராவின் பிறந்தநாள்!':"It's Amira's birthday!")+'</div>'}
+setInterval(tick,1000);setLang(store('lang')==='ta'?'ta':'en');
+
+$('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Amira//Birthday//EN\r\nBEGIN:VEVENT\r\nUID:amira-2026@chikku\r\nDTSTAMP:20261204T000000Z\r\nDTSTART:20261214T040000Z\r\nDTEND:20261214T063000Z\r\nLOCATION:Kallikulam Church Mandapam\r\nSUMMARY:Amira\'s 2nd Birthday\r\nEND:VEVENT\r\nEND:VCALENDAR');
+$('share').onclick=function(){var u=location.href.split('#')[0];
+ if(navigator.share)navigator.share({title:"Amira's 2nd Birthday",url:u}).catch(function(){});
+ else{try{navigator.clipboard.writeText(u);var o=$('shl').innerHTML;$('shl').innerHTML='<span class="en">Link copied</span><span class="ta">இணைப்பு நகலெடுக்கப்பட்டது</span>';setTimeout(function(){$('shl').innerHTML=o},2500)}catch(e){prompt('Copy link',u)}}};
+})();
 </script>
 </body>
 </html>
