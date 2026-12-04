@@ -917,14 +917,28 @@ function init(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioConte
 function loop(){if(!want||!AC)return;var t=AC.currentTime+.25,t0=t;
  t=play(AC,G,SONGS[0],t)+5;t=play(AC,G,SONGS[1],t)+5;
  var m=AC.createOscillator(),z=AC.createGain();z.gain.value=0;m.connect(z);z.connect(AC.destination);m.start(t0);m.stop(t);m.onended=function(){if(want)loop()}}
-function start(){init();want=true;st('music','1');if(AC.state==='suspended')AC.resume();if(!playing){playing=true;G.mg.gain.setTargetAtTime(MG,AC.currentTime,.1);if(!loop.on){loop.on=1;loop()}}ui()}
-function stop(){want=false;st('music','0');playing=false;if(AC){G.mg.gain.setTargetAtTime(0,AC.currentTime,.1);setTimeout(function(){if(!playing)AC.suspend()},500)}ui();want=true}
+/* Primary track: official YouTube IFrame Player (never downloaded). Any failure falls back to the synth lullaby above. */
+var VID='-ACFVa6SlFE',useYT=true,yp,ytOK=false,ytWant=false,ytT,ytC;
+function synthOn(){init();want=true;if(AC.state==='suspended')AC.resume();G.mg.gain.setTargetAtTime(MG,AC.currentTime,.1);if(!loop.on){loop.on=1;loop()}}
+function fall(){if(!useYT)return;useYT=false;clearTimeout(ytT);clearTimeout(ytC);try{yp&&yp.destroy&&yp.destroy()}catch(e){}if(playing)synthOn()}
+function ytCheck(){clearTimeout(ytC);ytC=setTimeout(function(){var z=yp&&yp.getPlayerState&&yp.getPlayerState();if(ytWant&&z!==1&&z!==3)fall()},6000)}
+function ytLoad(){if(document.getElementById('ytapi'))return;var d=document.createElement('div');d.setAttribute('aria-hidden','true');d.style.cssText='position:fixed;left:-9999px;top:0;width:200px;height:200px';d.innerHTML='<div id="ytp"></div>';document.body.appendChild(d);
+ window.onYouTubeIframeAPIReady=function(){try{yp=new YT.Player('ytp',{width:200,height:200,videoId:VID,playerVars:{autoplay:0,controls:0,loop:1,playlist:VID,playsinline:1,rel:0,modestbranding:1,disablekb:1,origin:location.origin},events:{
+  onReady:function(e){ytOK=true;clearTimeout(ytT);e.target.setVolume(45);if(ytWant){e.target.playVideo();ytCheck()}},
+  onStateChange:function(e){if(e.data===0&&ytWant){e.target.seekTo(0);e.target.playVideo()}},
+  onError:fall}})}catch(x){fall()}};
+ var sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';sc.onerror=fall;document.head.appendChild(sc);
+ ytT=setTimeout(function(){if(!ytOK)fall()},6000)}
+function start(){try{init();if(AC.state==='suspended')AC.resume()}catch(e){}st('music','1');playing=true;ui();
+ if(useYT){ytWant=true;ytLoad();if(ytOK){yp.setVolume(45);yp.playVideo();ytCheck()}}else synthOn()}
+function stop(){st('music','0');playing=false;ui();
+ if(useYT){ytWant=false;if(ytOK)yp.pauseVideo()}else{want=false;if(AC){G.mg.gain.setTargetAtTime(0,AC.currentTime,.1);setTimeout(function(){if(!playing)AC.suspend()},500)}want=true}}
 btn.onclick=function(){playing?stop():start()};
-document.addEventListener('visibilitychange',function(){if(!AC||!playing)return;document.hidden?AC.suspend():AC.resume()});
+document.addEventListener('visibilitychange',function(){if(!playing)return;if(useYT){if(ytOK)document.hidden?yp.pauseVideo():yp.playVideo()}else if(AC)document.hidden?AC.suspend():AC.resume()});
 var seal=document.getElementById('seal');if(seal)seal.addEventListener('click',function(){if(!rm&&st('music')!=='0')start()});
 if(st('opened')==='1'&&st('music')!=='0'&&!rm)document.addEventListener('pointerdown',function(){if(!playing&&st('music')!=='0')start()},{once:true});
 /* ?music=debug: offline-render a song and report levels (cannot judge taste, only silence/clipping/NaN) */
-if(/[?&]music=debug/.test(location.search))window.__music={test:function(i){var c=new OfflineAudioContext(2,44100*45,44100),g=build(c,c.destination),end=play(c,g,SONGS[i],.1);
+if(/[?&]music=debug/.test(location.search))window.__music={fail:fall,state:function(){return{useYT:useYT,playing:playing,loop:!!loop.on}},test:function(i){var c=new OfflineAudioContext(2,44100*45,44100),g=build(c,c.destination),end=play(c,g,SONGS[i],.1);
  return c.startRendering().then(function(b){var d=b.getChannelData(0),pk=0,s=0,nan=0,x;for(var j=0;j<d.length;j++){x=d[j];if(x!==x)nan++;else{if(Math.abs(x)>pk)pk=Math.abs(x);s+=x*x}}return{end:end,peak:pk,rms:Math.sqrt(s/d.length),nan:nan}})}};
 ui()})();
 </script>
