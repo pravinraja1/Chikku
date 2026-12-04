@@ -24,7 +24,7 @@ body.locked{overflow:hidden}
 button{font:inherit;color:inherit}
 [lang=ta] .en,[lang=en] .ta{display:none}
 [lang=ta] body,[lang=ta] .ta{font-family:var(--tamil)}
-[lang=ta] .caps,[lang=ta] .pill button,[lang=ta] .btn,[lang=ta] .cd small,[lang=ta] .fam small,[lang=ta] .gate .inv,[lang=ta] .top b{font-family:var(--tamil);letter-spacing:0;text-transform:none}
+[lang=ta] .caps,[lang=ta] .pill button,[lang=ta] .btn,[lang=ta] .cd small,[lang=ta] .fc small,[lang=ta] .gate .inv,[lang=ta] .top b{font-family:var(--tamil);letter-spacing:0;text-transform:none}
 .caps{font-family:var(--caps);font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold);line-height:1.7}
 [lang=ta] .caps{font-size:14px}
 a{color:inherit}
@@ -127,14 +127,22 @@ body.opened .gate{opacity:0;visibility:hidden;pointer-events:none}
 .verse b{display:block;font:600 12px/1.8 var(--caps);letter-spacing:.2em;color:var(--gold);font-style:normal;margin-top:4px}
 [lang=ta] .verse{font-style:normal;font-size:16px;line-height:1.8}
 [lang=ta] .verse b{font-family:var(--tamil);letter-spacing:0}
-.fam{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;padding:0 4px}
-@media(max-width:520px){.fam{grid-template-columns:1fr}}
-.fam div{background:#fff;border:1px solid var(--line);padding:16px 12px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line);display:flex;flex-direction:column;gap:4px;margin:5px}
-.fam small{font:600 11px/1.7 var(--caps);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.fam b{font-size:20px;line-height:1.3;font-weight:700;color:var(--ink)}
-[lang=ta] .fam b{font-size:16px;line-height:1.7}
-.fam i{font-family:var(--script);font-style:normal;color:var(--gold);font-size:28px;line-height:1;padding:0 4px}
-.gph{margin-top:6px}.gp b{font-size:19px}[lang=ta] .gp b{font-size:15px}
+.famx{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 4px}
+.fh{font:400 36px/1.1 var(--script);color:var(--gold);margin:0;text-align:center}[lang=ta] .fh{font:600 19px/1.6 var(--tamil)}
+.fc{position:relative;width:calc(100% - 12px);margin:6px;padding:24px 14px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(180deg,#fffdf8,#f5eedc);border:1px solid var(--gold2);box-shadow:0 0 0 4px #fbf8f1,0 0 0 5px rgba(201,167,94,.7),0 16px 26px -18px rgba(20,53,43,.5)}
+.fc::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,167,94,.4);pointer-events:none}
+.fc::after{content:"";position:absolute;left:50%;bottom:-3px;width:7px;height:7px;margin-left:-3.5px;background:var(--gold2);transform:rotate(45deg);box-shadow:0 0 0 2px #fbf8f1}
+.fc svg{width:38px;height:38px;margin-bottom:2px}
+.fc small{font:600 11px/1.7 var(--caps);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.fc b{font:700 22px/1.25 var(--serif);color:var(--ink)}[lang=ta] .fc b{font:600 17px/1.7 var(--tamil)}
+.fc i{display:block;font:normal 400 36px/1 var(--script);color:var(--red);margin:-1px 0 1px}
+.fc.fm{padding-top:28px;padding-bottom:24px}.fc.fm b{font-size:27px}[lang=ta] .fc.fm b{font-size:20px}.fc.fm i{font-size:44px}
+.fgp{font:600 11px/1.6 var(--caps);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin-top:6px}
+.fgp::before,.fgp::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.fgp::after{transform:scaleX(-1)}
+[lang=ta] .fgp{font-family:var(--tamil);letter-spacing:0}
+.fgrid .fc b{font-size:19px}[lang=ta] .fgrid .fc b{font-size:15px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.fgrid .fc{width:auto}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}.fgrid .fc{width:calc(100% - 12px)}}
 .love{font-family:var(--script);font-size:34px;line-height:1.1;color:var(--gold)}
 [lang=ta] .love{font-family:var(--tamil);font-size:18px;line-height:1.7}
 .foot{position:relative;z-index:2;padding:6px 0 40px}
@@ -494,19 +502,20 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
         <span class="ta">&ldquo;சிறு பிள்ளைகளை என்னிடத்தில் வரவிடுங்கள்; அவர்களைத் தடைசெய்யாதிருங்கள்; தேவனுடைய ராஜ்யம் அத்தகையவர்களுடையது.&rdquo;<b>மாற்கு 10:14</b></span>
       </p>
 
-      <div class="fam">
-        <div><small><span class="en">Parents</span><span class="ta">பெற்றோர்</span></small>
-          <b><span class="en">Praveena Rani F <i>&amp;</i> Allwin</span><span class="ta">F. பிரவீனா ராணி <i>&amp;</i> ஆல்வின்</span></b></div>
-        <div><small><span class="en">Godparents</span><span class="ta">ஞானப்பெற்றோர்</span></small>
-          <b><span class="en">Pravin Raja F <i>&amp;</i> Josephine Saranya A</span><span class="ta">F. பிரவின் ராஜா <i>&amp;</i> A. ஜோசபின் சரண்யா</span></b></div>
-      </div>
-      <span class="caps gph"><span class="en">Grandparents</span><span class="ta">தாத்தா பாட்டி</span></span>
-      <div class="fam gp">
-        <div><small><span class="en">Praveena's side</span><span class="ta">பிரவீனா வீட்டார்</span></small>
-          <b><span class="en">Francis Raja Clement <i>&amp;</i> Viji Amala Princily</span><span class="ta">பிரான்சிஸ் ராஜா கிளமென்ட் <i>&amp;</i> விஜி அமலா பிரின்ஸிலி</span></b></div>
-        <div><small><span class="en">Allwin's side</span><span class="ta">ஆல்வின் வீட்டார்</span></small>
-          <b><span class="en">Selastine Peter <i>&amp;</i> Geta Peter</span><span class="ta">செல்ஸ்டின் பீட்டர் <i>&amp;</i> கீதா பீட்டர்</span></b></div>
-      </div>
+      <section class="famx">
+        <h3 class="fh"><span class="en">With love from our family</span><span class="ta">அன்புடன் எங்கள் குடும்பம்</span></h3>
+        <div class="fc fm"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c9a75e" stroke-width="1.5" stroke-linecap="round"><path d="M12 30C6 24 6 14 12 8M28 30C34 24 34 14 28 8"/><path d="M9 26l-3 1M8 20l-3 0M9 14l-3-1M31 26l3 1M32 20l3 0M31 14l3-1" stroke-width="1.2"/><path d="M20 10v18M14 16h12" stroke-width="2"/></svg><small><span class="en">Parents</span><span class="ta">பெற்றோர்</span></small>
+          <b><span class="en">Allwin Peter</span><span class="ta">ஆல்வின் பீட்டர்</span></b><i>&amp;</i><b><span class="en">Praveena Rani F</span><span class="ta">F. பிரவீனா ராணி</span></b></div>
+        <div class="fc"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c9a75e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v22M12 14h16"/><path d="M10 33Q20 25 30 33M13 36Q20 30 27 36"/></svg><small><span class="en">Godparents</span><span class="ta">ஞானப்பெற்றோர்</span></small>
+          <b><span class="en">Pravin Raja F</span><span class="ta">F. பிரவின் ராஜா</span></b><i>&amp;</i><b><span class="en">Josephin Saranya A</span><span class="ta">A. ஜோசபின் சரண்யா</span></b></div>
+        <span class="fgp"><span class="en">Grandparents</span><span class="ta">தாத்தா பாட்டி</span></span>
+        <div class="fgrid">
+          <div class="fc"><small><span class="en">Allwin's side</span><span class="ta">ஆல்வின் வீட்டார்</span></small>
+            <b><span class="en">Selastine Peter</span><span class="ta">செலஸ்டின் பீட்டர்</span></b><i>&amp;</i><b><span class="en">Geta Selastine Peter</span><span class="ta">கீதா செலஸ்டின் பீட்டர்</span></b></div>
+          <div class="fc"><small><span class="en">Praveena's side</span><span class="ta">பிரவீனா வீட்டார்</span></small>
+            <b><span class="en">Francis Raja Clement</span><span class="ta">பிரான்சிஸ் ராஜா கிளமென்ட்</span></b><i>&amp;</i><b><span class="en">Viji Amala Princily</span><span class="ta">விஜி அமலா பிரின்ஸிலி</span></b></div>
+        </div>
+      </section>
       <div class="love"><span class="en">Your blessings make her day</span><span class="ta">உங்கள் ஆசீர்வாதமே அவளுக்கு மகிழ்ச்சி</span></div>
       <svg class="pines" viewBox="0 0 400 64" aria-hidden="true"><path d="M0 64V46C40 34 70 50 110 42S180 34 220 44S300 52 340 40S384 40 400 44V64Z" fill="#eaf3ee"/><path d="M0 46C40 34 70 50 110 42S180 34 220 44S300 52 340 40S384 40 400 44" fill="none" stroke="#c7ddd1" stroke-width="1.2"/>
         <g id="pt"></g></svg>
@@ -588,7 +597,7 @@ var gt;$('crest').onclick=function(){var r=$('crest').getBoundingClientRect();bu
 
 function reveals(){if(reduce||!('IntersectionObserver' in window))return;
  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('reveal-in');en.target.classList.remove('reveal-pre');io.unobserve(en.target)}})},{threshold:.1});
- document.querySelectorAll('.cd,.row,.verse,.fam,.love').forEach(function(el){el.classList.add('reveal-pre');io.observe(el)})}
+ document.querySelectorAll('.cd,.row,.verse,.famx,.love').forEach(function(el){el.classList.add('reveal-pre');io.observe(el)})}
 if(store('opened')==='1')reveals();
 
 var T=new Date('2026-12-20T09:30:00+05:30').getTime();
