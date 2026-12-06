@@ -309,7 +309,7 @@ body.opened .sst{display:block}
 .chk .fig{position:relative}
 .chk .halo{position:absolute;left:50%;top:-8px;width:34px;height:10px;margin-left:-17px;border:2px solid #f7e7b3;border-radius:50%;box-shadow:0 0 10px 2px rgba(255,230,150,.9),inset 0 0 6px rgba(255,230,150,.8);opacity:0;transition:opacity .6s;pointer-events:none}
 .chk.blessed .halo{opacity:1}
-.chk.blessed .fig{filter:drop-shadow(0 0 12px rgba(255,228,150,.95))}.chk.blessed::before{content:'';position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-95px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.55),rgba(255,220,130,.15) 55%,transparent 70%);pointer-events:none;animation:blg 2.4s ease-in-out infinite alternate}@keyframes blg{to{opacity:.55;transform:scale(1.15)}}
+.chk.blessed .fig{filter:drop-shadow(0 0 7px rgba(255,228,150,.7))}@keyframes blg{to{opacity:.55;transform:scale(1.15)}}
 .chk .cgift{position:absolute;left:38%;top:50%;width:24px;display:none}
 .chk.hasgift .cgift{display:block}
 .cgift svg,.gsgift svg,.fgift svg{width:100%;display:block;overflow:visible}
@@ -420,6 +420,15 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .skyb{position:absolute;left:46px;bottom:62px;background:#fffdf8;border:1px solid #c9a75e;border-radius:12px;padding:4px 10px;font:600 14px/1.3 var(--serif);color:var(--ink);white-space:nowrap;opacity:0;transform:scale(.8);transition:.3s;pointer-events:none}.skyb.on{opacity:1;transform:none}[lang=ta] .skyb{font-family:var(--tamil);font-size:12.5px}
 .skyc .hrt{position:absolute}
 .wall{width:100%}.wall summary{cursor:pointer;font:600 12px/1.8 var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:6px 0;min-height:44px;display:flex;align-items:center;justify-content:center}[lang=ta] .wall summary{font-family:var(--tamil);letter-spacing:0;text-transform:none;font-size:14px}.wall .wl{margin-top:6px}
+
+/* blessing light shaft from above (narrow column, never blocks taps) + roomier Chikku bubble */
+.beam{position:fixed;left:0;top:0;width:240px;height:0;z-index:29;pointer-events:none;opacity:0;transition:opacity 1.4s ease;filter:blur(9px)}.beam.on{opacity:1}
+.beam .bm{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,206,92,0) 0,rgba(255,200,80,.38) 14%,rgba(255,196,70,.32) 62%,rgba(255,190,60,.26) 100%);clip-path:polygon(0 0,100% 0,67% 100%,33% 100%)}
+.beam .bpool{position:absolute;left:12%;right:12%;bottom:-14px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,200,80,.7),rgba(255,200,80,.25) 55%,transparent 72%)}
+@keyframes bdu{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(80px)}}
+.chk-bub{padding:12px 18px;line-height:1.4;max-width:min(240px,calc(100vw - 28px));width:max-content;bottom:calc(100% + 24px);white-space:normal;overflow-wrap:break-word}[lang=ta] .chk-bub{line-height:1.6;padding:12px 18px}
+.chk-bub::after{left:26px}
+.chk-tag{padding:5px 12px;font-size:10px;line-height:1.5}[lang=ta] .chk-tag{font-size:11px}
 </style>
 </head>
 <body class="locked">
@@ -446,6 +455,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
 <div class="santa" id="santa" aria-hidden="true"><div id="slg"></div></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
+<div class="beam" id="beamx" aria-hidden="true"><i class="bm"></i><i class="bpool"></i></div>
 
 <div class="gs" id="gs" aria-hidden="true"><div class="gsb" id="gsb"></div><div class="gsf" id="gsf"></div><div class="gsgift" id="gsg"></div></div>
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Play with Chikku" hidden><div class="gm-in"><div class="gm-top"><div class="gm-ti"><span class="en">Play with Chikku</span><span class="ta">சிக்குவுடன் விளையாடு</span></div><div class="gm-tabs"><button type="button" data-g="pop" aria-pressed="true"><span class="en">Balloon Pop</span><span class="ta">பலூன் வெடி</span></button><button type="button" data-g="jump" aria-pressed="false"><span class="en">Chikku Jump</span><span class="ta">சிக்கு ஜம்ப்</span></button><button type="button" data-g="dance" aria-pressed="false"><span class="en">Chikku Dance 💃</span><span class="ta">சிக்கு நடனம் 💃</span></button></div><button type="button" class="gm-x" id="gmx" aria-label="Close game">&times;</button></div><div class="gm-lb" id="gmlb"></div><div class="gm-stage"><canvas id="gcv"></canvas><div class="gm-ov" id="gov" hidden></div><div class="gd" id="gd" hidden><div class="gd-spot"></div><div class="gd-lights" id="gdl"></div><div class="gd-fx" id="gdfx"></div><div class="gd-bub" id="gdb" aria-live="polite"></div><div class="gd-chk" id="gdc" role="button" tabindex="0" aria-label="Chikku. Tap to change the dance"></div><div class="gd-bar"><div class="gd-styles" id="gdst"></div><div class="gd-ctl"><button type="button" id="gdsp"></button><button type="button" id="gdsu"></button><button type="button" id="gdmu" hidden></button></div></div></div></div></div></div>
@@ -712,16 +722,19 @@ var GIFT='<svg viewBox="0 0 30 32"><rect x="4" y="12" width="22" height="18" rx=
 gsg.innerHTML=GIFT;cg.innerHTML=GIFT;
 function X(en,t){return ta()?t:en}
 function gsay(t,ms){gsb.textContent=t;gsb.classList.add('on');gs.classList.add('ho');clearTimeout(sbt);sbt=setTimeout(function(){gsb.classList.remove('on');gs.classList.remove('ho')},ms)}
-function sparkle(){var r=fig.getBoundingClientRect(),sp=document.createElement('span');sp.className='bsp';sp.innerHTML='<svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg>';sp.style.cssText='position:fixed;z-index:31;pointer-events:none;left:'+(r.left-8+Math.random()*(r.width+16))+'px;top:'+(r.top-14+Math.random()*(r.height*.8))+'px';document.body.appendChild(sp);setTimeout(function(){sp.remove()},3300)}
+var bx=$('beamx'),bgeo=null;
+function beamOn(){var r=fig.getBoundingClientRect(),cx=r.left+r.width/2,H=r.bottom+2,BW=innerWidth<500?170:240;bgeo={cx:cx,H:H,W:BW};bx.style.width=BW+'px';bx.style.left=(cx-BW/2)+'px';bx.style.height=H+'px';bx.classList.add('on')}
+function beamOff(){bx.classList.remove('on')}
+function sparkle(){if(!bgeo)return;var f=Math.random()*.85,wd=bgeo.W*(1-.66*f)*.8,sp=document.createElement('span');sp.className='bsp';sp.innerHTML='<svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg>';sp.style.cssText='position:fixed;z-index:29;pointer-events:none;width:8px;height:8px;opacity:0;animation:bdu '+(2.6+Math.random()*1.6).toFixed(1)+'s ease-in-out forwards;left:'+(bgeo.cx+(Math.random()-.5)*wd-4)+'px;top:'+(bgeo.H*f)+'px';document.body.appendChild(sp);setTimeout(function(){sp.remove()},4400)}
 var DROP='<svg viewBox="0 0 12 16"><path d="M6 0C6 0 0 7 0 10.5A6 6 0 0 0 12 10.5C12 7 6 0 6 0Z" fill="#cfe8ff" stroke="#8fc3ee" stroke-width=".8"/></svg>';
 function drops(){if(reduce)return;var r=fig.getBoundingClientRect();for(var i=0;i<7;i++)(function(i){setTimeout(function(){var h=document.createElement('span');h.className='hrt drop';h.innerHTML=DROP;h.style.left=(r.left+r.width*(.1+Math.random()*.8))+'px';h.style.top=(r.top+r.height*(.1+Math.random()*.4))+'px';h.style.setProperty('--dx',((Math.random()-.5)*50)+'px');document.body.appendChild(h);setTimeout(function(){h.remove()},2300)},i*130)})(i)}
 function shimmer(){}
 /* small, in-place blessing: glow + halo + sparkles on the bottom-left Chikku; nothing covers the page */
 function bless(){if(busy)return;busy=true;w.classList.remove('wave');
  var L1=X('Let the little children come to Me','சிறு பிள்ளைகளை என்னிடத்தில் வரவிடுங்கள்'),L2=X('God bless you, Chikku','கர்த்தர் உன்னை ஆசீர்வதிப்பாராக, சிக்கு');
- w.classList.add('pray','blessed');say(L1,3000);later(function(){say(L2,3000)},3200);
- if(!reduce){var n=0,iv=setInterval(function(){sparkle();if(++n>14)clearInterval(iv)},320)}
- later(function(){w.classList.remove('pray')},6000);later(function(){w.classList.remove('blessed');busy=false},6800)}
+ w.classList.add('pray','blessed');beamOn();say(L1,3000);later(function(){say(L2,3000)},3200);
+ if(!reduce){var n=0,iv=setInterval(function(){sparkle();sparkle();if(++n>16)clearInterval(iv)},300)}
+ later(function(){w.classList.remove('pray');beamOff()},6000);later(function(){w.classList.remove('blessed');busy=false},7200)}
 function scene(){if(busy)return false;lastScene=Date.now();
  if(reduce){busy=true;say(X('Merry Christmas, Chikku!','மெர்ரி கிறிஸ்துமஸ், சிக்கு!'),3600);later(function(){busy=false},3700);return true}
  busy=true;
