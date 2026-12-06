@@ -12,6 +12,7 @@ function sheet_() { return SpreadsheetApp.openById(SHEET_ID).getSheets()[0]; }
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d.type === 'hearts') return json_({ hearts: addHearts_(d.add) });  // shared heart counter, not a sheet row
     var name = String(d.name || '').replace(/[<>]/g, '').trim().slice(0, MAX_NAME);
     var wish = String(d.wish || '').replace(/[<>]/g, '').trim().slice(0, MAX_WISH);
     if (!name || !wish) return json_({ ok: false });
@@ -25,7 +26,30 @@ function doPost(e) {
 }
 
 // Returns [{n: name, w: wish, t: ms}] newest first
-function doGet() {
+// Shared heart counter lives in script properties (no sheet rows). Needs the one-time PropertiesService/LockService authorisation.
+function addHearts_(add) {
+  var n = Math.max(1, Math.min(50, Math.floor(Number(add)) || 1));
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var p = PropertiesService.getScriptProperties();
+    var total = (Number(p.getProperty('hearts')) || 0) + n;
+    p.setProperty('hearts', String(total));
+    return total;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// GET ?action=hearts returns {hearts: total}; a plain GET returns the wishes array
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'hearts') {
+    return json_({ hearts: Number(PropertiesService.getScriptProperties().getProperty('hearts')) || 0 });
+  }
+  return wishes_();
+}
+
+function wishes_() {
   var s = sheet_(), last = s.getLastRow();
   if (last < 1) return json_([]);
   var from = Math.max(1, last - LATEST + 1);

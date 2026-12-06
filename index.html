@@ -232,7 +232,7 @@ body.opened .hdock{display:flex}
 .hdock .hint::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--gold2)}
 [lang=ta] .hdock .hint{font-family:var(--tamil);font-size:12px;line-height:1.5}
 .hdock .hc{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font:700 12px var(--caps);color:#b3202e;box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
-.hdock .hc b{color:var(--ink)}
+.hdock .hc b{color:var(--ink)}.hdock .hc.pop{animation:hcpop .35s ease-out}@keyframes hcpop{40%{transform:scale(1.18)}}
 .hbtn{width:54px;height:54px;border-radius:50%;border:1px solid #8a6420;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#a8843f,#e8cf8c 50%,#a8843f);color:#b3202e;box-shadow:0 8px 16px -6px rgba(0,0,0,.6);-webkit-tap-highlight-color:transparent}
 .hbtn svg{width:26px;height:26px}
 .hbtn:active{transform:scale(.92)}
@@ -499,7 +499,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <div class="gs" id="gs" aria-hidden="true"><div class="gsb" id="gsb"></div><div class="gsf" id="gsf"></div><div class="gsgift" id="gsg"></div></div>
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Play with Chikku" hidden><div class="gm-in"><div class="gm-top"><div class="gm-ti"><span class="en">Play with Chikku</span><span class="ta">சிக்குவுடன் விளையாடு</span></div><div class="gm-tabs"><button type="button" data-g="pop" aria-pressed="true"><span class="en">Balloon Pop</span><span class="ta">பலூன் வெடி</span></button><button type="button" data-g="jump" aria-pressed="false"><span class="en">Chikku Jump</span><span class="ta">சிக்கு ஜம்ப்</span></button><button type="button" data-g="dance" aria-pressed="false"><span class="en">Chikku Dance 💃</span><span class="ta">சிக்கு நடனம் 💃</span></button></div><button type="button" class="gm-x" id="gmx" aria-label="Close game">&times;</button></div><div class="gm-lb" id="gmlb"></div><div class="gm-stage"><canvas id="gcv"></canvas><div class="gm-ov" id="gov" hidden></div><div class="gd" id="gd" hidden><div class="gd-spot"></div><div class="gd-lights" id="gdl"></div><div class="gd-fx" id="gdfx"></div><div class="gd-bub" id="gdb" aria-live="polite"></div><div class="gd-chk" id="gdc" role="button" tabindex="0" aria-label="Chikku. Tap to change the dance"></div><div class="gd-bar"><div class="gd-styles" id="gdst"></div><div class="gd-ctl"><button type="button" id="gdsp"></button><button type="button" id="gdsu"></button><button type="button" id="gdmu" hidden></button></div></div></div></div></div></div>
 <button type="button" class="mbtn off" id="mbtn" aria-label="Music on/off" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sl2" d="M17 9l5 6M22 9l-5 6"/></svg></button>
-<div class="hdock" id="hdock"><div class="hint" id="hhint"></div><div class="hc" id="hc" hidden aria-label="Hearts you have sent">&#9829; <b id="hcn">0</b></div><button type="button" class="hbtn" id="hbtn" aria-label="Send Chikku a heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button></div>
+<div class="hdock" id="hdock"><div class="hint" id="hhint"></div><div class="hc" id="hc" hidden aria-label="Hearts sent by everyone">&#9829; <b id="hcn">0</b></div><button type="button" class="hbtn" id="hbtn" aria-label="Send Chikku a heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button></div>
 <div class="gate" id="gate" role="dialog" aria-label="Invitation welcome">
   <div class="sgt" id="sgt" aria-hidden="true"></div>
   <div class="gate-c">
@@ -799,10 +799,14 @@ setInterval(function(){if(!reduce&&document.body.classList.contains('opened')&&!
 window.__chkArt={walk:walk,sit:sit};window.__chk={scene:scene,bless:bless,walk:toddle,jump:jump,wave:function(){w.classList.add('wave')},dance:window.__chkDance,say:say};
 document.querySelectorAll('.pill button').forEach(function(b){b.addEventListener('click',function(){later(paint,0)})});
 var hn=+(store('hearts')||0);
-function hpaint(){var h=$('hhint');h.textContent=root.lang==='ta'?'சிக்குவைத் தொட்டு இதயம் அனுப்புங்கள் \u2764':'Tap Chikku to send a heart \u2764';h.style.display=hn?'none':'';$('hc').hidden=!hn;$('hcn').textContent=hn}
-function addHeart(){hn++;store('hearts',String(hn));hpaint()}
+function hpaint(){var h=$('hhint');h.textContent=root.lang==='ta'?'சிக்குவைத் தொட்டு இதயம் அனுப்புங்கள் \u2764':'Tap Chikku to send a heart \u2764';h.style.display=hn?'none':'';if(window.__hearts)__hearts.paint();else{$('hc').hidden=!hn;$('hcn').textContent=hn}}
+function addHeart(){hn++;store('hearts',String(hn));if(window.__hearts)__hearts.tap();hpaint()}
+var BB=['#c42a39','#e8cf8c','#f08fb4','#7fc4e8','#4fae84','#f4ecd8'];
+function cheer(){var d=$('hdock');if(reduce){var r=$('hbtn').getBoundingClientRect(),h=document.createElement('span');h.className='hrt';h.innerHTML=HEART;h.style.cssText='left:'+(r.left+r.width/2-9)+'px;top:'+(r.top-20)+'px;color:#c9303c;animation:none';document.body.appendChild(h);setTimeout(function(){h.remove()},700);return}
+ if(document.querySelectorAll('.hrt').length<45)hearts(d,12);
+ if(document.querySelectorAll('.bln').length<12){var r2=$('hbtn').getBoundingClientRect();for(var i=0;i<4;i++)balloon(r2.left+r2.width/2-18+(Math.random()-.5)*70,BB[Math.random()*6|0],i*.1,24+Math.random()*14,4.2+Math.random()*2)}}
 window.__chk.addHeart=addHeart;window.__chk.hpaint=hpaint;
-$('hbtn').onclick=function(){addHeart();tap(true)};
+$('hbtn').onclick=function(){addHeart();tap(true);cheer()};
 document.querySelectorAll('.pill button').forEach(function(b){b.addEventListener('click',function(){later(hpaint,0)})});hpaint();
 
 if(!reduce){setInterval(function(){if(!document.body.classList.contains('opened')||busy||document.hidden)return;
@@ -1324,6 +1328,27 @@ var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 $('inst').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;$('inst').hidden=true})};
 addEventListener('appinstalled',function(){$('inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(nop);
+
+/* shared heart counter: optimistic taps, batched POST, polled GET, number never goes backwards, silent local-only fallback */
+(function(){var K='heartsShown',EP=WISH_ENDPOINT,shown=+(localStorage.getItem(K)||0),disp=0,q=0,ft=0,tw=0;
+ function draw(){$('hcn').textContent=disp;var c=$('hc');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+ function tween(){clearInterval(tw);if(reduce||shown-disp<2){disp=shown;draw();return}tw=setInterval(function(){disp+=Math.max(1,Math.ceil((shown-disp)/4));if(disp>=shown){disp=shown;clearInterval(tw)}draw()},45)}
+ function bump(v){if(v>shown){shown=v;try{localStorage.setItem(K,String(v))}catch(e){}tween()}}
+ function paint(){$('hc').hidden=!shown;$('hcn').textContent=disp}
+ function body(n){return JSON.stringify({type:'hearts',add:n})}
+ function sched(ms){if(!ft)ft=setTimeout(flush,ms)}
+ function flush(leave){clearTimeout(ft);ft=0;if(!q||!EP)return;var n=Math.min(q,50);q-=n;
+  if(leave===true&&navigator.sendBeacon){if(!navigator.sendBeacon(EP,new Blob([body(n)],{type:'text/plain'})))q+=n}
+  else try{fetch(EP,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body(n)}).catch(function(){q=Math.min(q+n,500);sched(15000)})}catch(e){q=Math.min(q+n,500)}
+  if(q&&leave!==true)sched(3000)}
+ function pull(){if(!EP||document.hidden)return;try{fetch(EP+'?action=hearts&_='+Date.now()).then(function(r){return r.json()}).then(function(d){var t=+(d&&d.hearts);if(t>=0)bump(t+q)}).catch(nop)}catch(e){}}
+ function tap(){if(q<500)q++;bump(shown+1);if(EP)sched(3000)}
+ window.__hearts={tap:tap,paint:paint,flush:flush,pull:pull,get shown(){return shown},get queued(){return q}};
+ var hl=+(localStorage.getItem('hearts')||0);if(hl>shown)shown=hl;disp=shown;
+ addEventListener('pagehide',function(){flush(true)});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)flush(true);else pull()});
+ setInterval(pull,8000);pull();
+ if(window.__chk&&__chk.hpaint)__chk.hpaint();else paint()})();
 })();
 </script>
 </body>

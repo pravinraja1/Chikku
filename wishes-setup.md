@@ -19,3 +19,13 @@ Notes
 - After you edit the script, use **Deploy > Manage deployments > Edit > New version**; the URL stays the same.
 - Anyone with the page can post. The page limits length, strips HTML, allows 1 wish per 20 seconds and has a honeypot; a determined person can still post directly to the URL. Delete rows in the sheet to remove wishes.
 - Wishes are public to everyone who opens the invite (the latest 30).
+
+## Shared heart counter (added later)
+
+The heart button's count is shared across all guests through the same web app (stored in script properties, not in the sheet).
+
+**Redeploy after changing the script:** Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy. The `/exec` URL stays the same.
+
+If Google asks you to re-authorise (the script now uses PropertiesService and LockService), click Review permissions and allow it, then redeploy as above.
+
+Test: open `YOUR_URL/exec?action=hearts` in a browser; you should see `{"hearts":0}`. A plain `YOUR_URL/exec` still returns the wishes list. To reset the count, Project Settings > Script properties > edit `hearts`.
