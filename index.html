@@ -778,7 +778,7 @@ function cheer(){var d=$('hdock');if(reduce){var r=$('hbtn').getBoundingClientRe
  if(document.querySelectorAll('.hrt').length<45)hearts(d,12);
  if(document.querySelectorAll('.bln').length<12){var r2=$('hbtn').getBoundingClientRect();for(var i=0;i<4;i++)balloon(r2.left+r2.width/2-18+(Math.random()-.5)*70,BB[Math.random()*6|0],i*.1,24+Math.random()*14,4.2+Math.random()*2)}}
 window.__chk.addHeart=addHeart;window.__chk.hpaint=hpaint;
-$('hbtn').onclick=function(){addHeart();tap(true);cheer()};
+$('hbtn').onclick=function(){addHeart();cheer()};
 document.querySelectorAll('.pill button').forEach(function(b){b.addEventListener('click',function(){later(hpaint,0)})});hpaint();
 
 if(!reduce){setInterval(function(){if(!document.body.classList.contains('opened')||busy||document.hidden)return;
