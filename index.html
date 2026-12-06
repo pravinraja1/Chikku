@@ -144,6 +144,32 @@ body.opened .gate{opacity:0;visibility:hidden;pointer-events:none}
 .fgrid .fc b{font-size:19px}[lang=ta] .fgrid .fc b{font-size:15px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.fgrid .fc{width:auto}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}.fgrid .fc{width:calc(100% - 12px)}}
+/* family: hearts between couples, hero parents, sage godparents, matching grandparents */
+.fc i.fhr{display:flex;align-items:center;justify-content:center;gap:10px;width:72%;margin:6px 0 4px;position:relative}
+.fhr::before,.fhr::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.fhr::after{transform:scaleX(-1)}
+.fhr svg{width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 3px rgba(179,32,46,.35));animation:fhb 2.4s ease-in-out infinite;transform-origin:50% 60%}
+.fhr em{position:absolute;left:calc(50% + 9px);top:-5px;width:9px;height:9px;background:var(--gold2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fsp 2.4s ease-in-out infinite .6s}
+@keyframes fhb{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}42%{transform:scale(1.1)}}
+@keyframes fsp{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(60deg)}}
+.fc.fm{padding:32px 16px 28px;background:linear-gradient(180deg,#fffef9,#f6ecd0 60%,#f1e4bd);border:1.5px solid var(--gold2);box-shadow:0 0 0 4px #fbf8f1,0 0 0 6px var(--gold2),0 0 0 9px #fbf8f1,0 0 0 10px rgba(201,167,94,.55),0 22px 34px -20px rgba(20,53,43,.55);overflow:hidden}
+.fc.fm::before{inset:8px;border:1px dashed rgba(148,114,47,.45)}
+.fc.fm .shn{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);pointer-events:none;animation:fshn 7s ease-in-out infinite 1.5s}
+@keyframes fshn{0%,70%{left:-60%}100%{left:130%}}
+.fc.fm small{font-size:13px;letter-spacing:.3em;background:linear-gradient(90deg,#94722f,#e8cf8c 45%,#94722f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fc.fm small::before,.fc.fm small::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.fc.fm small::after{transform:scaleX(-1)}
+[lang=ta] .fc.fm small{letter-spacing:0;font-size:15px}
+.fc.fm b{font-size:30px}[lang=ta] .fc.fm b{font-size:21px}
+.fc.fm svg{width:46px;height:46px}
+.fc.fg{background:linear-gradient(180deg,#fcfdf7,#eef2e0);border-color:#9db08f;box-shadow:0 0 0 4px #f8faf1,0 0 0 5px #a9b99b,0 16px 26px -18px rgba(20,53,43,.5)}
+.fc.fg::before{border-color:rgba(122,148,108,.45)}.fc.fg::after{background:#9db08f}
+.fc.fg small{color:#6d8a5f;display:flex;align-items:center;gap:10px}
+.fc.fg small::before,.fc.fg small::after{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#9db08f)}.fc.fg small::after{transform:scaleX(-1)}
+.fc.fg .fhr::before,.fc.fg .fhr::after{background:linear-gradient(90deg,transparent,#9db08f)}.fc.fg .fhr svg{filter:drop-shadow(0 2px 3px rgba(179,32,46,.3))}
+.fgrid .fc{padding:20px 12px 18px}.fgrid .fhr{width:60%}.fgrid .fhr svg{width:22px;height:22px}
+.famx.reveal-pre .fc{opacity:0}.famx.reveal-in .fc{animation:fcin .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*.18s)}
+@keyframes fcin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+/* decorative sleigh, balloons, snow and traveller never cross the family names */
+body.famv .santa,body.famv .bln,body.famv .snow,body.famv .trav{opacity:0!important;pointer-events:none!important}
 .love{font-family:var(--script);font-size:34px;line-height:1.1;color:var(--gold)}
 [lang=ta] .love{font-family:var(--tamil);font-size:18px;line-height:1.7}
 .foot{position:relative;z-index:2;padding:6px 0 40px}
@@ -596,18 +622,18 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 
       <section class="ncard" aria-labelledby="nh"><h3 id="nh"><span class="en">Little Amira</span><span class="ta">குட்டி அமிரா</span></h3><p id="nbl"></p></section>
 
-      <section class="famx">
+      <section class="famx" id="fam0">
         <h3 class="fh"><span class="en">With love from our family</span><span class="ta">அன்புடன் எங்கள் குடும்பம்</span></h3>
-        <div class="fc fm"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c9a75e" stroke-width="1.5" stroke-linecap="round"><path d="M12 30C6 24 6 14 12 8M28 30C34 24 34 14 28 8"/><path d="M9 26l-3 1M8 20l-3 0M9 14l-3-1M31 26l3 1M32 20l3 0M31 14l3-1" stroke-width="1.2"/><path d="M20 10v18M14 16h12" stroke-width="2"/></svg><small><span class="en">Parents</span><span class="ta">பெற்றோர்</span></small>
-          <b><span class="en">Allwin Peter</span><span class="ta">ஆல்வின் பீட்டர்</span></b><i>&amp;</i><b><span class="en">Praveena Rani F</span><span class="ta">F. பிரவீனா ராணி</span></b></div>
-        <div class="fc"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#c9a75e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6v22M12 14h16"/><path d="M10 33Q20 25 30 33M13 36Q20 30 27 36"/></svg><small><span class="en">Godparents</span><span class="ta">ஞானப்பெற்றோர்</span></small>
-          <b><span class="en">Pravin Raja F</span><span class="ta">F. பிரவின் ராஜா</span></b><i>&amp;</i><b><span class="en">Josephin Saranya A</span><span class="ta">A. ஜோசபின் சரண்யா</span></b></div>
+        <div class="fc fm" style="--i:0"><span class="shn"></span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#c9a75e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30C10 18 16 11 24 11S38 18 38 30"/><path d="M8 32Q24 40 40 32"/><path d="M17 17Q24 13 31 17" stroke-width="1.2"/><path d="M24 32l-5 5 5 2 5-2z" fill="#e8cf8c"/><path d="M24 3l1.6 3.6L29 7.2l-3.4 1.6L24 12.4l-1.6-3.6L19 7.2l3.4-.6z" fill="#e8cf8c" stroke-width="1"/></svg><small><span class="en">Parents</span><span class="ta">பெற்றோர்</span></small>
+          <b><span class="en">Allwin Peter</span><span class="ta">ஆல்வின் பீட்டர்</span></b><i class="fhr" role="img" aria-label="and"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2C5.2 15.6 2 11.8 2 8A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 22 8c0 3.8-3.2 7.6-10 13.2Z" fill="#b3202e" stroke="#c9a75e" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 7.6c1-.9 2.3-.7 3 .2" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><em></em></i><b><span class="en">Praveena Rani F</span><span class="ta">F. பிரவீனா ராணி</span></b></div>
+        <div class="fc fg" style="--i:1"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#7a946c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l3.6 9.4L33.6 14l-7.8 6.2 2.8 9.6L20 24.2l-8.6 5.6 2.8-9.6L6.4 14l10-.6z" fill="#e8dfae" stroke="#9db08f"/><path d="M8 36Q20 30 32 36" stroke-width="1.2"/></svg><small><span class="en">Godparents</span><span class="ta">ஞானப்பெற்றோர்</span></small>
+          <b><span class="en">Pravin Raja F</span><span class="ta">F. பிரவின் ராஜா</span></b><i class="fhr" role="img" aria-label="and"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2C5.2 15.6 2 11.8 2 8A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 22 8c0 3.8-3.2 7.6-10 13.2Z" fill="#b3202e" stroke="#c9a75e" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 7.6c1-.9 2.3-.7 3 .2" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><em></em></i><b><span class="en">Josephin Saranya A</span><span class="ta">A. ஜோசபின் சரண்யா</span></b></div>
         <span class="fgp"><span class="en">Grandparents</span><span class="ta">தாத்தா பாட்டி</span></span>
         <div class="fgrid">
-          <div class="fc"><small><span class="en">Allwin's side</span><span class="ta">ஆல்வின் வீட்டார்</span></small>
-            <b><span class="en">R. Selustin Peter</span><span class="ta">ஆர். செலஸ்டின் பீட்டர்</span></b><i>&amp;</i><b><span class="en">Geeta Selustin Peter</span><span class="ta">கீதா செலஸ்டின் பீட்டர்</span></b></div>
-          <div class="fc"><small><span class="en">Praveena's side</span><span class="ta">பிரவீனா வீட்டார்</span></small>
-            <b><span class="en">Francis Raja Clement</span><span class="ta">பிரான்சிஸ் ராஜா கிளமென்ட்</span></b><i>&amp;</i><b><span class="en">Viji Amala Princily</span><span class="ta">விஜி அமலா பிரின்ஸிலி</span></b></div>
+          <div class="fc" style="--i:2"><small><span class="en">Allwin's side</span><span class="ta">ஆல்வின் வீட்டார்</span></small>
+            <b><span class="en">R. Selustin Peter</span><span class="ta">ஆர். செலஸ்டின் பீட்டர்</span></b><i class="fhr" role="img" aria-label="and"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2C5.2 15.6 2 11.8 2 8A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 22 8c0 3.8-3.2 7.6-10 13.2Z" fill="#b3202e" stroke="#c9a75e" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 7.6c1-.9 2.3-.7 3 .2" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><em></em></i><b><span class="en">Geeta Selustin Peter</span><span class="ta">கீதா செலஸ்டின் பீட்டர்</span></b></div>
+          <div class="fc" style="--i:3"><small><span class="en">Praveena's side</span><span class="ta">பிரவீனா வீட்டார்</span></small>
+            <b><span class="en">Francis Raja Clement</span><span class="ta">பிரான்சிஸ் ராஜா கிளமென்ட்</span></b><i class="fhr" role="img" aria-label="and"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2C5.2 15.6 2 11.8 2 8A5.2 5.2 0 0 1 12 6.2 5.2 5.2 0 0 1 22 8c0 3.8-3.2 7.6-10 13.2Z" fill="#b3202e" stroke="#c9a75e" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 7.6c1-.9 2.3-.7 3 .2" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><em></em></i><b><span class="en">Viji Amala Princily</span><span class="ta">விஜி அமலா பிரின்ஸிலி</span></b></div>
         </div>
       </section>
       <section class="wish sky" aria-labelledby="wh"><h3 id="wh"><span class="en">Wish Sky</span><span class="ta">வாழ்த்து வானம்</span></h3>
@@ -1495,6 +1521,7 @@ function bi(en,tm){var a=document.createElement('span'),b=document.createElement
 /* traveller position + parallax: one passive scroll listener -> one rAF; reads first, then transform/translate only */
 var PX=[].slice.call(document.querySelectorAll('.ncard,.vcard,.wish,.dress,.jrn'));
 function upd(){tk=false;if(document.hidden)return;vh=innerHeight;var h=document.documentElement.scrollHeight-vh,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0,rs=reduce?[]:PX.map(function(e){return e.getBoundingClientRect()});
+ var fm=$('fam0').getBoundingClientRect();document.body.classList.toggle('famv',fm.top<vh*.92&&fm.bottom>vh*.08);
  tr.style.transform='translate3d('+(reduce?0:Math.sin(scrollY/170)*4).toFixed(1)+'px,'+(vh*(.13+.5*p)).toFixed(1)+'px,0)';
  rs.forEach(function(r,i){var c=r.top+r.height/2-vh/2;PX[i].style.translate='0 '+Math.max(-12,Math.min(12,-c*.035)).toFixed(1)+'px'})}
 function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}
