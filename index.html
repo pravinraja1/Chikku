@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A.P. Amira's Baptism</title>
 <meta name="description" content="A.P. Amira's Baptism · Sunday 20 December 2026 · 9:30 AM · Kallikulam Church">
-<meta name="theme-color" content="#071a15">
+<meta name="theme-color" content="#071a15"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="A.P. Amira's Baptism · 20 December 2026">
 <meta property="og:description" content="You are warmly invited · 9:30 AM · Kallikulam Church">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -403,6 +403,28 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .reveal-pre{opacity:0;transform:translateY(22px)}
 .reveal-in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spk,.bell,.bln{display:none}.reveal-pre{opacity:1;transform:none}.name{background:none;color:var(--gold);-webkit-text-fill-color:currentColor;filter:none}.crest .draw{stroke-dashoffset:0}}
+
+/* extras: sleeps, cards, wishes, dress-up, leaderboard, egg */
+[lang=ta] .btn{line-height:1.4;padding-top:8px;padding-bottom:8px;text-align:center}
+.sleeps{display:flex;align-items:center;justify-content:center;gap:8px;font:600 21px/1.3 var(--serif);color:var(--gold);min-height:54px}[lang=ta] .sleeps{font:600 16px/1.6 var(--tamil)}
+.sleeps svg,.dress svg{width:46px;height:54px;flex:none;overflow:visible}.sleeps .bb-armR{transform-box:view-box;transform-origin:49px 53px;animation:slw .9s ease-in-out infinite alternate}@keyframes slw{from{transform:rotate(-26deg)}to{transform:rotate(14deg)}}
+.vcard,.ncard,.wish,.dress{width:min(100%,440px);border:1px solid var(--gold2);border-radius:4px;padding:16px 16px 14px;background:linear-gradient(180deg,#fffdf8,#f7f0de);box-shadow:0 0 0 3px var(--paper),0 0 0 4px rgba(168,132,63,.55);display:flex;flex-direction:column;align-items:center;gap:10px}
+.vcard h3,.ncard h3,.wish h3,.dress h3{font:400 32px/1.1 var(--script);color:var(--gold);margin:0}[lang=ta] .vcard h3,[lang=ta] .ncard h3,[lang=ta] .wish h3,[lang=ta] .dress h3{font:600 18px/1.6 var(--tamil)}
+.vcard p,.ncard p,.dress p{margin:0;font-size:18px;line-height:1.45;color:var(--soft)}.vcard p b{color:var(--ink);font-weight:700}.ncard p{font-style:italic;font-size:20px}[lang=ta] .vcard p,[lang=ta] .ncard p,[lang=ta] .dress p{font-size:15px;line-height:1.7}
+.wish form{width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.wish input,.wish textarea,.gm-card input{width:100%;font:500 18px/1.4 var(--serif);padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}[lang=ta] .wish input,[lang=ta] .wish textarea,[lang=ta] .gm-card input{font-family:var(--tamil);font-size:15px}
+.wish textarea{min-height:78px;resize:vertical}.wish .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.wish small,.gm-card small{color:var(--soft);font-size:14px;line-height:1.4}[lang=ta] .wish small{font-size:12.5px}
+.wl{width:100%;display:flex;flex-direction:column;gap:8px;max-height:250px;overflow:auto;text-align:left;margin:0;padding:0;list-style:none}
+.wl li{border-left:3px solid var(--gold2);padding:4px 10px;background:rgba(201,167,94,.12);font-size:17px;line-height:1.4;overflow-wrap:anywhere}.wl b{display:block;font:600 12px/1.6 var(--caps);letter-spacing:.12em;color:var(--gold);text-transform:uppercase}[lang=ta] .wl b{font-family:var(--tamil);letter-spacing:0;text-transform:none}
+.sw{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold2);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--c1) 55%,var(--c2) 55%);box-shadow:0 2px 6px rgba(0,0,0,.2)}.sw button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+.dress .dr{display:flex;align-items:center;gap:12px}
+.star.egg{pointer-events:auto;cursor:pointer;width:20px;height:20px;z-index:3;animation:eggt 2.6s ease-in-out infinite}.star.egg::after{content:"";position:absolute;inset:-14px}@keyframes eggt{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.3) rotate(30deg);filter:drop-shadow(0 0 5px #e8cf8c)}}
+.etoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:58;background:#fffdf8;border:1px solid #c9a75e;border-radius:999px;padding:6px 16px;font:600 15px/1.3 var(--serif);color:var(--ink);box-shadow:0 10px 20px -8px rgba(0,0,0,.6)}[lang=ta] .etoast{font-family:var(--tamil);font-size:13px}
+.egg-ov{position:fixed;inset:0;z-index:58;display:grid;place-items:center;background:rgba(7,26,21,.62);padding:20px}.egg-ov .gm-card{max-width:340px}.egg-ov p{font:italic 500 20px/1.45 var(--serif);margin:0 0 14px}[lang=ta] .egg-ov p{font:500 16px/1.7 var(--tamil)}.egg-ov .big{font-size:56px;line-height:1.1}
+.gm-lb{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;padding:0 12px 8px;color:#dcefe6;font:600 12px/1.4 var(--serif)}.gm-lb[hidden]{display:none}.gm-lb .h{color:#f1dfae;font:700 12px/1.4 var(--caps);letter-spacing:.06em}.gm-lb i{font-style:normal;border:1px solid rgba(201,167,94,.5);border-radius:999px;padding:1px 9px;background:rgba(255,255,255,.07)}.gm-lb small{flex-basis:100%;text-align:center;opacity:.7;font-size:11px}
+[lang=ta] .gm-lb,[lang=ta] .gm-lb .h{font-family:var(--tamil);letter-spacing:0;font-size:11.5px}
+.gm-ov.low{place-items:end center;padding-bottom:16px}.gm-card .lbf{display:flex;gap:6px;margin:8px 0 4px}.gm-card .lbf input{padding:8px 10px;font-size:16px}.gm-card .lbf button{min-height:40px;padding:0 14px}
 </style>
 </head>
 <body class="locked">
@@ -475,7 +497,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <path class="cw-sp" d="M40 196l1.2 3l3 1.2l-3 1.2l-1.2 3l-1.2-3l-3-1.2l3-1.2z" fill="#fff"/><path class="cw-sp s2" d="M160 208l1.2 3l3 1.2l-3 1.2l-1.2 3l-1.2-3l-3-1.2l3-1.2z" fill="#fff"/><path class="cw-sp s3" d="M100 226l1.2 3l3 1.2l-3 1.2l-1.2 3l-1.2-3l-3-1.2l3-1.2z" fill="#fff"/>
 </svg></div></div></div>
 <div class="gs" id="gs" aria-hidden="true"><div class="gsb" id="gsb"></div><div class="gsf" id="gsf"></div><div class="gsgift" id="gsg"></div></div>
-<div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Play with Chikku" hidden><div class="gm-in"><div class="gm-top"><div class="gm-ti"><span class="en">Play with Chikku</span><span class="ta">சிக்குவுடன் விளையாடு</span></div><div class="gm-tabs"><button type="button" data-g="pop" aria-pressed="true"><span class="en">Balloon Pop</span><span class="ta">பலூன் வெடி</span></button><button type="button" data-g="jump" aria-pressed="false"><span class="en">Chikku Jump</span><span class="ta">சிக்கு ஜம்ப்</span></button><button type="button" data-g="dance" aria-pressed="false"><span class="en">Chikku Dance 💃</span><span class="ta">சிக்கு நடனம் 💃</span></button></div><button type="button" class="gm-x" id="gmx" aria-label="Close game">&times;</button></div><div class="gm-stage"><canvas id="gcv"></canvas><div class="gm-ov" id="gov" hidden></div><div class="gd" id="gd" hidden><div class="gd-spot"></div><div class="gd-lights" id="gdl"></div><div class="gd-fx" id="gdfx"></div><div class="gd-bub" id="gdb" aria-live="polite"></div><div class="gd-chk" id="gdc" role="button" tabindex="0" aria-label="Chikku. Tap to change the dance"></div><div class="gd-bar"><div class="gd-styles" id="gdst"></div><div class="gd-ctl"><button type="button" id="gdsp"></button><button type="button" id="gdsu"></button><button type="button" id="gdmu" hidden></button></div></div></div></div></div></div>
+<div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Play with Chikku" hidden><div class="gm-in"><div class="gm-top"><div class="gm-ti"><span class="en">Play with Chikku</span><span class="ta">சிக்குவுடன் விளையாடு</span></div><div class="gm-tabs"><button type="button" data-g="pop" aria-pressed="true"><span class="en">Balloon Pop</span><span class="ta">பலூன் வெடி</span></button><button type="button" data-g="jump" aria-pressed="false"><span class="en">Chikku Jump</span><span class="ta">சிக்கு ஜம்ப்</span></button><button type="button" data-g="dance" aria-pressed="false"><span class="en">Chikku Dance 💃</span><span class="ta">சிக்கு நடனம் 💃</span></button></div><button type="button" class="gm-x" id="gmx" aria-label="Close game">&times;</button></div><div class="gm-lb" id="gmlb"></div><div class="gm-stage"><canvas id="gcv"></canvas><div class="gm-ov" id="gov" hidden></div><div class="gd" id="gd" hidden><div class="gd-spot"></div><div class="gd-lights" id="gdl"></div><div class="gd-fx" id="gdfx"></div><div class="gd-bub" id="gdb" aria-live="polite"></div><div class="gd-chk" id="gdc" role="button" tabindex="0" aria-label="Chikku. Tap to change the dance"></div><div class="gd-bar"><div class="gd-styles" id="gdst"></div><div class="gd-ctl"><button type="button" id="gdsp"></button><button type="button" id="gdsu"></button><button type="button" id="gdmu" hidden></button></div></div></div></div></div></div>
 <button type="button" class="mbtn off" id="mbtn" aria-label="Music on/off" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="mw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sl2" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <div class="hdock" id="hdock"><div class="hint" id="hhint"></div><div class="hc" id="hc" hidden aria-label="Hearts you have sent">&#9829; <b id="hcn">0</b></div><button type="button" class="hbtn" id="hbtn" aria-label="Send Chikku a heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button></div>
 <div class="gate" id="gate" role="dialog" aria-label="Invitation welcome">
@@ -521,14 +543,14 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
             <circle class="draw" cx="75" cy="108" r="41.5" stroke="#a8843f" stroke-width=".6"/>
             <g fill="#a8843f" id="laurel"></g>
             <text x="75" y="127" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="34" fill="#14352b">A</text>
-            <path d="M73.6 72h2.8v7h6v2.8h-6v10h-2.8v-10h-6V79h6z" fill="#a8843f"/>
+            
           </svg>
         </button>
         <span class="star" style="top:6px;left:-26px;animation-delay:0s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
         <span class="star" style="top:40px;right:-30px;animation-delay:.8s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
         <span class="star" style="bottom:30px;left:-34px;animation-delay:1.6s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
         <span class="star" style="bottom:6px;right:-22px;animation-delay:2.3s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
-        <span class="star" style="top:-6px;right:-6px;animation-delay:1.2s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
+        <span class="star egg" id="egg" role="button" tabindex="0" aria-label="A little star" style="top:-6px;right:-6px;animation-delay:1.2s"><svg viewBox="0 0 20 20"><path d="M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z" fill="currentColor"/></svg></span>
       </div>
       <div class="greet" id="greet" aria-live="polite"></div>
 
@@ -548,19 +570,25 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       </div>
 
       <div class="cd" id="cd" aria-hidden="true"></div>
+      <div class="sleeps" id="sleeps" aria-live="polite"><span id="slchk" aria-hidden="true"></span><span id="sltx"></span></div>
 
       <div class="row">
         <a class="btn pri" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kallikulam+Church"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="en">Directions</span><span class="ta">வழி</span></a>
         <a class="btn" id="ics" download="amira-baptism.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="en">Add to calendar</span><span class="ta">நாட்காட்டியில் சேர்க்க</span></a>
-        <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span id="shl"><span class="en">Share invite</span><span class="ta">பகிர்க</span></span></button>
+        <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span id="shl"><span class="en">Share this invite</span><span class="ta">அழைப்பைப் பகிர்க</span></span></button>
       </div>
 
+      <section class="vcard" aria-labelledby="vh"><h3 id="vh"><span class="en">Plan your visit</span><span class="ta">வருகைக்குத் தயாராகுங்கள்</span></h3>
+        <p id="varr"></p><p id="vpk"></p>
+        <button type="button" class="btn" id="fam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 11a2.5 2.5 0 1 0 0-5M18 14c2 .5 3 2.5 3 5"/></svg><span id="faml"><span class="en">Share with family</span><span class="ta">குடும்பத்தினருடன் பகிர்க</span></span></button></section>
       <svg class="divider" viewBox="0 0 260 16" fill="none" stroke="currentColor" aria-hidden="true" style="margin-top:8px"><path d="M6 8H104M156 8H254" stroke-width="1"/><path d="M104 8C112 1 120 1 124 8C128 15 132 15 130 8M156 8C148 1 140 1 136 8C132 15 128 15 130 8" stroke-width="1.2"/><path d="M130 3L135 8L130 13L125 8Z" fill="currentColor" stroke="none"/></svg>
 
       <p class="verse">
         <span class="en">&ldquo;Let the little children come to me, and do not hinder them, for the kingdom of God belongs to such as these.&rdquo;<b>MARK 10:14</b></span>
         <span class="ta">&ldquo;சிறு பிள்ளைகளை என்னிடத்தில் வரவிடுங்கள்; அவர்களைத் தடைசெய்யாதிருங்கள்; தேவனுடைய ராஜ்யம் அத்தகையவர்களுடையது.&rdquo;<b>மாற்கு 10:14</b></span>
       </p>
+
+      <section class="ncard" aria-labelledby="nh"><h3 id="nh"><span class="en">Little Amira</span><span class="ta">குட்டி அமிரா</span></h3><p id="nbl"></p></section>
 
       <section class="famx">
         <h3 class="fh"><span class="en">With love from our family</span><span class="ta">அன்புடன் எங்கள் குடும்பம்</span></h3>
@@ -576,8 +604,16 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
             <b><span class="en">Francis Raja Clement</span><span class="ta">பிரான்சிஸ் ராஜா கிளமென்ட்</span></b><i>&amp;</i><b><span class="en">Viji Amala Princily</span><span class="ta">விஜி அமலா பிரின்ஸிலி</span></b></div>
         </div>
       </section>
+      <section class="wish" aria-labelledby="wh"><h3 id="wh"><span class="en">Wishes Wall</span><span class="ta">வாழ்த்துச் சுவர்</span></h3>
+        <form id="wf" autocomplete="off" novalidate><label class="hp" aria-hidden="true">Website<input type="text" id="whp" name="website" tabindex="-1" autocomplete="off"></label>
+          <input id="wn" maxlength="40" required><textarea id="ww" maxlength="200" required></textarea>
+          <button type="submit" class="btn pri" id="wsend"></button><small id="wst" role="status" aria-live="polite"></small><small id="wnote"></small></form>
+        <ul class="wl" id="wl"></ul></section>
+      <section class="dress" aria-labelledby="dh"><h3 id="dh"><span class="en">Dress Chikku</span><span class="ta">சிக்குவுக்கு உடை</span></h3>
+        <div class="dr"><span id="drchk" aria-hidden="true"></span><div class="sw" id="sw" role="group"></div></div><p id="dsub"></p></section>
       <div class="love"><span class="en">Your blessings make her day</span><span class="ta">உங்கள் ஆசீர்வாதமே அவளுக்கு மகிழ்ச்சி</span></div>
       <div class="playrow"><button type="button" class="btn pri play" id="playbtn"><span class="en">Play with Chikku 🎈</span><span class="ta">சிக்குவுடன் விளையாடு 🎈</span></button></div>
+      <div class="row"><button type="button" class="btn" id="inst" hidden><span class="en">Install this invite</span><span class="ta">இந்த அழைப்பை நிறுவுக</span></button></div>
       <svg class="pines" viewBox="0 0 400 64" aria-hidden="true"><path d="M0 64V46C40 34 70 50 110 42S180 34 220 44S300 52 340 40S384 40 400 44V64Z" fill="#eaf3ee"/><path d="M0 46C40 34 70 50 110 42S180 34 220 44S300 52 340 40S384 40 400 44" fill="none" stroke="#c7ddd1" stroke-width="1.2"/>
         <g id="pt"></g></svg>
     </div>
@@ -668,9 +704,18 @@ function tick(){var d=Math.max(0,T-Date.now()),ta=root.lang==='ta',L=ta?['நா
 setInterval(tick,1000);setLang(store('lang')==='ta'?'ta':'en');
 
 $('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Amira//Baptism//EN\r\nBEGIN:VEVENT\r\nUID:amira-2026@chikku\r\nDTSTAMP:20261204T000000Z\r\nDTSTART:20261220T040000Z\r\nDTEND:20261220T063000Z\r\nLOCATION:Kallikulam Church\r\nSUMMARY:A.P. Amira\'s Baptism\r\nDESCRIPTION:Holy Baptism of A.P. Amira - Sunday 20 December 2026 at 9:30 AM\r\nEND:VEVENT\r\nEND:VCALENDAR');
-$('share').onclick=function(){var u=location.href.split('#')[0];
- if(navigator.share)navigator.share({title:"A.P. Amira's Baptism",url:u}).catch(function(){});
- else{try{navigator.clipboard.writeText(u);var o=$('shl').innerHTML;$('shl').innerHTML='<span class="en">Link copied</span><span class="ta">இணைப்பு நகலெடுக்கப்பட்டது</span>';setTimeout(function(){$('shl').innerHTML=o},2500)}catch(e){prompt('Copy link',u)}}};
+/* Dress-Chikku palettes: [EN, TA, gown, bonnet, accent(bow/sash)] */
+var PALS=[['White','வெள்ளை','#fffdf8','#fffdf8','#c42a39'],['Ivory gold','தந்தம்','#f6ecd0','#f3e3b5','#c9a75e'],['Pine green','பைன் பச்சை','#2f6b4f','#3d7d5e','#e8cf8c'],['Red','சிவப்பு','#c42a39','#d9505c','#fffdf8'],['Blue','நீலம்','#5a8fcf','#7aa7dc','#fffdf8'],['Pink','இளஞ்சிவப்பு','#f4b6c7','#f8cfda','#c42a39']];
+function hex2(h){var n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]}
+function dress(i){i=PALS[i]?i:0;var q=PALS[i];root.style.setProperty('--cg',q[2]);root.style.setProperty('--cb',q[3]);root.style.setProperty('--ca',q[4]);
+ window.__pal={i:i,g:hex2(q[2]),b:hex2(q[3]),a:hex2(q[4]),css:{'--cg':q[2],'--cb':q[3],'--ca':q[4]}};store('dress',String(i));
+ document.querySelectorAll('#sw button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)})}
+/* recolour the gown/bonnet/bow/ruffles of a Chikku SVG string through CSS variables */
+function PV(t){return t.replace(/(L62 84 L18 84Z|L63 88 L17 88Z)" fill="#fffdf8"/g,'$1" fill="#fffdf8" style="fill:var(--cg,#fffdf8)"')
+ .replace(/(Q30 19 24\.5 31Z)" fill="#fffdf8"/g,'$1" fill="#fffdf8" style="fill:var(--cb,#fffdf8)"')
+ .replace(/(Q44 9 40 7\.5Z)" fill="#fff"/g,'$1" fill="#fff" style="fill:var(--ca,#fff)"')
+ .replace(/(q4 6 8 0"(?: transform="[^"]*")?) fill="#fff"/g,'$1 fill="#fff" style="fill:var(--cb,#fff)"')}
+dress(+store('dress')||0);window.PALS=PALS;window.dress=dress;
 
 /* Chikku (toddler Amira) */
 (function(){
@@ -680,6 +725,7 @@ function hearts(el,n){if(reduce)return;var r=el.getBoundingClientRect();for(var 
 var HEAD='<circle cx="40" cy="30" r="17" fill="#3a2418"/><path d="M25 32 Q24 20 34 17 Q40 15 46 17 Q56 20 55 32 Q50 24 40 24 Q30 24 25 32Z" fill="#3a2418"/><circle cx="25.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="54.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="40" cy="30.5" r="15" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><path d="M26 28 Q26 21 33 19 Q40 17 47 19 Q54 21 54 28 Q48 22 40 22 Q32 22 26 28Z" fill="#3a2418"/><circle cx="31" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><circle cx="49" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><g class="blink"><ellipse cx="34.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><ellipse cx="45.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><circle cx="35.2" cy="31.1" r=".7" fill="#fff"/><circle cx="46.2" cy="31.1" r=".7" fill="#fff"/></g><ellipse cx="40" cy="35" rx="1.1" ry=".8" fill="#e5a58a"/><path d="M35.5 38 Q40 42.5 44.5 38" stroke="#b3202e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24.5 31 Q22 6 40 5.5 Q58 6 55.5 31 Q50 19 40 19 Q30 19 24.5 31Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width=".8"/><path d="M26 28 Q40 17 54 28" fill="none" stroke="#e9dcc0" stroke-width="1.2" stroke-dasharray="1.6 1.8"/><path d="M40 7.5 Q36 3 33 5.5 Q36 9 40 7.5 Q44 3 47 5.5 Q44 9 40 7.5Z" fill="#fff" stroke="#e0d3b8" stroke-width=".6"/>';
 var sit='<svg viewBox="0 0 80 96" class="bb" aria-hidden="true"><ellipse cx="40" cy="90" rx="26" ry="4" fill="rgba(0,0,0,.3)"/><g class="bb-body"><path d="M30 50 Q40 45 50 50 L62 84 L18 84Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width="1"/><path d="M18 84 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" fill="#fff" stroke="#e0d3b8" stroke-width=".9"/><path d="M26 76 q4 4 8 0 q4 4 8 0 q4 4 8 0" fill="none" stroke="#efe3c8" stroke-width=".8"/><path d="M33 56 Q40 60 47 56" fill="none" stroke="#e9dcc0" stroke-width="1.2"/><path d="M39.2 54.5h1.6v3h3v1.6h-3v5.4h-1.6v-5.4h-3v-1.6h3z" fill="#c9a75e"/><ellipse cx="31" cy="89" rx="6" ry="3" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/><ellipse cx="49" cy="89" rx="6" ry="3" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/><rect x="26" y="80" width="8" height="6" rx="3" fill="#fde7d6"/><rect x="46" y="80" width="8" height="6" rx="3" fill="#fde7d6"/><g class="bb-armL"><path d="M31 53 Q22 60 25 70" stroke="#d9a98a" stroke-width="7.4" stroke-linecap="round" fill="none"/><path d="M31 53 Q22 60 25 70" stroke="#fde7d6" stroke-width="6" stroke-linecap="round" fill="none"/></g><g class="bb-armR"><path d="M49 53 Q60 52 62 40" stroke="#d9a98a" stroke-width="7.4" stroke-linecap="round" fill="none"/><path d="M49 53 Q60 52 62 40" stroke="#fde7d6" stroke-width="6" stroke-linecap="round" fill="none"/></g><circle cx="40" cy="30" r="17" fill="#3a2418"/><path d="M25 32 Q24 20 34 17 Q40 15 46 17 Q56 20 55 32 Q50 24 40 24 Q30 24 25 32Z" fill="#3a2418"/><circle cx="25.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="54.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="40" cy="30.5" r="15" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><path d="M26 28 Q26 21 33 19 Q40 17 47 19 Q54 21 54 28 Q48 22 40 22 Q32 22 26 28Z" fill="#3a2418"/><circle cx="31" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><circle cx="49" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><g class="blink"><ellipse cx="34.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><ellipse cx="45.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><circle cx="35.2" cy="31.1" r=".7" fill="#fff"/><circle cx="46.2" cy="31.1" r=".7" fill="#fff"/></g><ellipse cx="40" cy="35" rx="1.1" ry=".8" fill="#e5a58a"/><path d="M35.5 38 Q40 42.5 44.5 38" stroke="#b3202e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24.5 31 Q22 6 40 5.5 Q58 6 55.5 31 Q50 19 40 19 Q30 19 24.5 31Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width=".8"/><path d="M26 28 Q40 17 54 28" fill="none" stroke="#e9dcc0" stroke-width="1.2" stroke-dasharray="1.6 1.8"/><path d="M40 7.5 Q36 3 33 5.5 Q36 9 40 7.5 Q44 3 47 5.5 Q44 9 40 7.5Z" fill="#fff" stroke="#e0d3b8" stroke-width=".6"/></g></svg>';
 var walk='<svg viewBox="0 0 80 100" class="bw" aria-hidden="true"><ellipse cx="40" cy="97" rx="24" ry="3.5" fill="rgba(0,0,0,.3)"/><g class="wk-body"><g class="wk-l"><rect x="30" y="76" width="8" height="16" rx="4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><ellipse cx="33" cy="95" rx="7" ry="3.2" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/></g><g class="wk-r"><rect x="42" y="76" width="8" height="16" rx="4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><ellipse cx="47" cy="95" rx="7" ry="3.2" fill="#fff" stroke="#e0d3b8" stroke-width=".7"/></g><path d="M30 48 Q40 43 50 48 L63 88 L17 88Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width="1"/><path d="M18 84 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" transform="translate(-1 4)" fill="#fff" stroke="#e0d3b8" stroke-width=".9"/><path d="M33 54 Q40 58 47 54" fill="none" stroke="#e9dcc0" stroke-width="1.2"/><g transform="translate(0 -2)"><path d="M39.2 54.5h1.6v3h3v1.6h-3v5.4h-1.6v-5.4h-3v-1.6h3z" fill="#c9a75e"/></g><g class="wk-aL"><path d="M31 51 Q23 60 25 70" stroke="#d9a98a" stroke-width="6.800000000000001" stroke-linecap="round" fill="none"/><path d="M31 51 Q23 60 25 70" stroke="#fde7d6" stroke-width="5.4" stroke-linecap="round" fill="none"/></g><path d="M49 51 Q58 58 57 68" stroke="#d9a98a" stroke-width="6.800000000000001" stroke-linecap="round" fill="none"/><path d="M49 51 Q58 58 57 68" stroke="#fde7d6" stroke-width="5.4" stroke-linecap="round" fill="none"/><g class="hb"><path d="M57 67 Q66 50 70 30" stroke="#d9cfb2" stroke-width="1" fill="none"/><ellipse cx="70" cy="18" rx="10" ry="13" fill="#f3ead6"/><ellipse cx="70" cy="18" rx="10" ry="13" fill="url(#bsh)"/><ellipse cx="66" cy="13" rx="2" ry="3.5" fill="#fff" fill-opacity=".6"/></g><g transform="translate(0,-2) scale(1 .96)" style="transform-origin:40px 30px"><circle cx="40" cy="30" r="17" fill="#3a2418"/><path d="M25 32 Q24 20 34 17 Q40 15 46 17 Q56 20 55 32 Q50 24 40 24 Q30 24 25 32Z" fill="#3a2418"/><circle cx="25.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="54.5" cy="35" r="3.4" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><circle cx="40" cy="30.5" r="15" fill="#fde7d6" stroke="#d9a98a" stroke-width=".6"/><path d="M26 28 Q26 21 33 19 Q40 17 47 19 Q54 21 54 28 Q48 22 40 22 Q32 22 26 28Z" fill="#3a2418"/><circle cx="31" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><circle cx="49" cy="36" r="2.6" fill="#f8a7b4" opacity=".7"/><g class="blink"><ellipse cx="34.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><ellipse cx="45.5" cy="32" rx="2" ry="2.4" fill="#2a1a14"/><circle cx="35.2" cy="31.1" r=".7" fill="#fff"/><circle cx="46.2" cy="31.1" r=".7" fill="#fff"/></g><ellipse cx="40" cy="35" rx="1.1" ry=".8" fill="#e5a58a"/><path d="M35.5 38 Q40 42.5 44.5 38" stroke="#b3202e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M24.5 31 Q22 6 40 5.5 Q58 6 55.5 31 Q50 19 40 19 Q30 19 24.5 31Z" fill="#fffdf8" stroke="#e0d3b8" stroke-width=".8"/><path d="M26 28 Q40 17 54 28" fill="none" stroke="#e9dcc0" stroke-width="1.2" stroke-dasharray="1.6 1.8"/><path d="M40 7.5 Q36 3 33 5.5 Q36 9 40 7.5 Q44 3 47 5.5 Q44 9 40 7.5Z" fill="#fff" stroke="#e0d3b8" stroke-width=".6"/></g></g></svg>';
+sit=PV(sit);walk=PV(walk);
 var w=document.createElement('div');w.className='chk';
 w.innerHTML='<div class="chk-bub" id="cbub" aria-live="polite"></div><div class="fig" id="cfig" role="button" tabindex="0" aria-label="Chikku, little A.P. Amira Tap her.">'+sit+walk+'<span class="halo"></span><div class="cgift"></div></div><div class="chk-tag" id="ctag"></div>';
 document.body.appendChild(w);
@@ -750,7 +796,7 @@ function scene(){if(busy)return false;lastScene=Date.now();
  return true}
 window.__scene=scene;window.__bless=bless;window.__shimmer=shimmer;
 setInterval(function(){if(!reduce&&document.body.classList.contains('opened')&&!busy&&!document.hidden)scene()},35000);
-window.__chkArt={walk:walk};window.__chk={scene:scene,bless:bless,walk:toddle,jump:jump,wave:function(){w.classList.add('wave')},dance:window.__chkDance,say:say};
+window.__chkArt={walk:walk,sit:sit};window.__chk={scene:scene,bless:bless,walk:toddle,jump:jump,wave:function(){w.classList.add('wave')},dance:window.__chkDance,say:say};
 document.querySelectorAll('.pill button').forEach(function(b){b.addEventListener('click',function(){later(paint,0)})});
 var hn=+(store('hearts')||0);
 function hpaint(){var h=$('hhint');h.textContent=root.lang==='ta'?'சிக்குவைத் தொட்டு இதயம் அனுப்புங்கள் \u2764':'Tap Chikku to send a heart \u2764';h.style.display=hn?'none':'';$('hc').hidden=!hn;$('hcn').textContent=hn}
@@ -906,9 +952,9 @@ if(document.body.classList.contains('opened')&&!reduce)setTimeout(talk,1500);els
 var gm=$('gm'),cv=$('gcv'),cx=cv.getContext('2d'),ov=$('gov'),btn=$('playbtn'),
  T=function(e,t){return root.lang==='ta'?t:e},rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
  W=0,H=0,dpr=1,cur=null,raf=0,last=0,lf=null,imgs=null,pac;
-function art(){if(imgs)return imgs;var w=(window.__chkArt||{}).walk||'';w=w.replace(/<g class="hb">.*?<\/g>/,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="160" height="200" ');
+function art(){var P0=window.__pal||{css:{}};if(imgs&&imgs.k===P0.i)return imgs;var w=((window.__chkArt||{}).walk||'').replace(/var\((--c\w),([^)]*)\)/g,function(m,k,d){return P0.css[k]||d});w=w.replace(/<g class="hb">.*?<\/g>/,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="160" height="200" ');
  function mk(l,r){var s=w.replace('<g class="wk-l">','<g transform="translate(0 '+l+')">').replace('<g class="wk-r">','<g transform="translate(0 '+r+')">'),i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return i}
- return imgs={a:mk(-6,0),b:mk(0,-6),j:mk(-4,-4)}}
+ return imgs={k:P0.i,a:mk(-6,0),b:mk(0,-6),j:mk(-4,-4)}}
 function chk(img,x,y,w,h){if(img.complete&&img.naturalWidth)cx.drawImage(img,x,y,w,h)}
 function blip(f){try{if(localStorage.getItem('music')==='0')return;pac=pac||new(window.AudioContext||window.webkitAudioContext)();var t=pac.currentTime,o=pac.createOscillator(),g=pac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.4,t+.12);
  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.08,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(pac.destination);o.start(t);o.stop(t+.16)}catch(e){}}
@@ -917,6 +963,28 @@ function R(a,b){return a+Math.random()*(b-a)}
 function star(c,x,y,r,col){c.fillStyle=col;c.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fill()}
 function heart(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y+r*.9);c.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.7,y-r*1.1,x,y-r*.4);c.bezierCurveTo(x+r*.7,y-r*1.1,x+r*1.6,y-r*.2,x,y+r*.9);c.fill()}
 function bubble(t,x,y){cx.font='700 15px "Cormorant Garamond",serif';var w=cx.measureText(t).width+22;cx.fillStyle='#fffdf8';cx.strokeStyle='#c9a75e';cx.lineWidth=1.5;cx.beginPath();cx.roundRect(x,y-30,w,26,10);cx.fill();cx.stroke();cx.fillStyle='#14352b';cx.fillText(t,x+11,y-12)}
+
+/* ---------- Local leaderboard (top 5 per game, this device only) ---------- */
+var LB=(function(){var g0='pop';
+ function get(g){try{var a=JSON.parse(localStorage.getItem('lb_'+g));return Array.isArray(a)?a:[]}catch(e){return[]}}
+ function put(g,a){try{localStorage.setItem('lb_'+g,JSON.stringify(a))}catch(e){}}
+ function nm(v){return String(v||'').replace(/<[^>]*>/g,'').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,12)}
+ function dt(d){try{return new Date(d).toLocaleDateString(root.lang==='ta'?'ta-IN':'en-GB',{day:'numeric',month:'short'})}catch(e){return''}}
+ function strip(g){if(g)g0=g;var el=$('gmlb'),a=get(g0);el.hidden=g0==='dance';el.textContent='';if(g0==='dance')return;
+  var h=document.createElement('span');h.className='h';h.textContent=T(a.length?'Beat the family best! 🏆':'Set the first family best! 🏆',a.length?'குடும்ப சாதனையை முறியடியுங்கள்! 🏆':'குடும்பத்தின் முதல் சாதனையைப் படையுங்கள்! 🏆');el.appendChild(h);
+  a.forEach(function(e,i){var c=document.createElement('i');c.textContent=(i+1)+'. '+e.n+' '+e.s+' · '+dt(e.d);el.appendChild(c)});
+  var n=document.createElement('small');n.textContent=T('Scores are saved on this device only.','மதிப்பெண்கள் இந்த சாதனத்தில் மட்டும் சேமிக்கப்படும்.');el.appendChild(n)}
+ /* record immediately (never lose a score), then let the player put a name on it */
+ function hook(g,sc,low){if(sc<1)return;var a=get(g);if(a.length>=5&&sc<=a[4].s)return;var id=Date.now();a.push({n:nm(localStorage.getItem('lb_name'))||'Guest',s:sc,d:id});a.sort(function(x,y){return y.s-x.s||x.d-y.d});a=a.slice(0,5);put(g,a);strip(g);
+  var host;if(low){ov.hidden=false;ov.className='gm-ov low';ov.innerHTML='<div class="gm-card"></div>'}host=ov.querySelector('.gm-card');if(!host)return;
+  var f=document.createElement('div');f.className='lbf';var i=document.createElement('input'),b=document.createElement('button');i.maxLength=12;i.value=nm(localStorage.getItem('lb_name'));i.setAttribute('aria-label',T('Your name','உங்கள் பெயர்'));i.placeholder=T('Your name','உங்கள் பெயர்');
+  b.type='button';b.className='btn';b.textContent=T('Save','சேமி');
+  b.onclick=function(){var v=nm(i.value)||'Guest',a2=get(g);a2.forEach(function(e){if(e.d===id)e.n=v});put(g,a2);try{localStorage.setItem('lb_name',v)}catch(e){}strip(g);f.textContent=T('Saved ✔','சேமிக்கப்பட்டது ✔')};
+  i.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();b.onclick()}};f.append(i,b);
+  var t=document.createElement('small');t.textContent=T('New top-5 score! Add your name.','புதிய முதல் 5 மதிப்பெண்! பெயரைச் சேருங்கள்.');
+  var ag=host.querySelector('#gagain');ag?(host.insertBefore(t,ag),host.insertBefore(f,ag)):(host.appendChild(t),host.appendChild(f))}
+ new MutationObserver(function(){strip()}).observe(root,{attributes:true,attributeFilter:['lang']});
+ return{hook:hook,strip:strip}})();
 
 /* ---------- Balloon Pop ---------- */
 var COL=['#d9b04a','#c42a39','#f4ecd8','#7fc4e8','#f08fb4','#4fae84'],POP=(function(){var b,p,f,score,combo,lastPop,time,el,sp,jt,say,sayT,done;
@@ -940,7 +1008,7 @@ var COL=['#d9b04a','#c42a39','#f4ecd8','#7fc4e8','#f08fb4','#4fae84'],POP=(funct
  return{init:function(){b=[];p=[];f=[];score=0;combo=0;lastPop=-9;time=60;el=0;sp=.2;jt=0;say='';sayT=0;done=false;ov.hidden=true},
  resize:function(){},
  update:function(dt){if(!done){el+=dt;time=Math.max(0,60-el);sp-=dt;if(sp<=0){spawn();if(el>20&&Math.random()<.35)spawn();sp=Math.max(.32,.95-el/60*.6)*R(.7,1.3)}
-   if(time<=0){done=true;var n=score,s=n>=45?3:n>=25?2:n>=10?1:0;ov.hidden=false;ov.innerHTML='<div class="gm-card"><div class="gm-st">'+'⭐'.repeat(s)+'<span style="opacity:.25">'+'⭐'.repeat(3-s)+'</span></div><h3>'+T('You popped '+n+' balloons! 🎉','நீங்கள் '+n+' பலூன்களை வெடித்தீர்கள்! 🎉')+'</h3><button type="button" class="btn pri" id="gagain">'+T('Play again','மீண்டும் விளையாடு')+'</button></div>';$('gagain').onclick=function(){POP.init()};$('gagain').focus()}}
+   if(time<=0){done=true;var n=score,s=n>=45?3:n>=25?2:n>=10?1:0;ov.hidden=false;ov.innerHTML='<div class="gm-card"><div class="gm-st">'+'⭐'.repeat(s)+'<span style="opacity:.25">'+'⭐'.repeat(3-s)+'</span></div><h3>'+T('You popped '+n+' balloons! 🎉','நீங்கள் '+n+' பலூன்களை வெடித்தீர்கள்! 🎉')+'</h3><button type="button" class="btn pri" id="gagain">'+T('Play again','மீண்டும் விளையாடு')+'</button></div>';$('gagain').onclick=function(){POP.init()};$('gagain').focus();LB.hook('pop',n)}}
   b.forEach(function(o){o.y-=o.vy*dt;o.x+=Math.sin(el*1.6+o.ph)*14*dt});b=b.filter(function(o){return o.y>-o.r*2});
   p.forEach(function(q){q.l-=dt;if(!q.ring){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.star?260:620)*dt}});p=p.filter(function(q){return q.l>0});
   f.forEach(function(q){q.t+=dt;q.y-=50*dt});f=f.filter(function(q){return q.t<.9});
@@ -972,7 +1040,7 @@ var JUMP=(function(){var s,gy,ch,ob,speed,dist,state,hi,t,gap,lvl,lvT,stars,pine
   else if(o.t==='snow'){cx.fillStyle='#fff';cx.beginPath();cx.arc(x+w/2,y+h*.78,w*.48,0,6.283);cx.arc(x+w/2,y+h*.38,w*.34,0,6.283);cx.fill();cx.fillStyle='#222';cx.fillRect(x+w*.2,y+h*.04,w*.6,h*.07);cx.fillRect(x+w*.3,y-h*.1,w*.4,h*.16);cx.fillStyle='#f08a2a';cx.beginPath();cx.moveTo(x+w*.5,y+h*.38);cx.lineTo(x+w*.95,y+h*.42);cx.lineTo(x+w*.5,y+h*.46);cx.fill();cx.fillStyle='#222';cx.fillRect(x+w*.36,y+h*.3,3,3);cx.fillRect(x+w*.58,y+h*.3,3,3)}
   else if(o.t==='cane'){cx.lineCap='round';cx.lineWidth=w*.42;cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(x+w*.3,y+h);cx.lineTo(x+w*.3,y+w*.5);cx.arc(x+w*.8,y+w*.5,w*.5,Math.PI,0);cx.stroke();cx.strokeStyle='#c42a39';cx.setLineDash([5,5]);cx.stroke();cx.setLineDash([]);cx.lineCap='butt'}
   else{cx.fillStyle='#2f8f55';for(var i=0;i<3;i++){cx.beginPath();cx.ellipse(x+w*(.2+i*.3),y+h*.7,w*.22,h*.3,(i-1)*.7,0,6.283);cx.fill()}cx.fillStyle='#d12f3d';cx.beginPath();cx.arc(x+w*.4,y+h*.6,3*s,0,6.283);cx.arc(x+w*.6,y+h*.62,3*s,0,6.283);cx.fill()}}
- function over(){state='over';overT=0;var sc=dist/(18*s)|0;if(sc>hi){hi=sc;sv(hi)}}
+ function over(){if(state==='over')return;state='over';overT=0;var sc=dist/(18*s)|0;if(sc>hi){hi=sc;sv(hi)}LB.hook('jump',sc,1)}
  function jump(){if(state==='over'){if(overT>.4)S.init(true);return}if(state==='ready'){state='run'}if(!ch.air){ch.vy=-760*s;ch.air=true;hold=true;blip(660)}}
  var S={init:function(go){s=Math.max(.75,Math.min(1.5,H/400));gy=H*.8;ch={x:Math.max(24,W*.14),w:50*s,h:62.5*s,vy:0,air:false};ch.y=gy-ch.h;ob=[];t=0;speed=spd(0);dist=0;lvl=1;lvT=0;gap=speed*1.5;hi=hs();state=go?'run':'ready';overT=0;hold=false;ov.hidden=true;build()},
  resize:function(){if(ch){var st=state;S.init();state=st==='over'?'ready':st}},
@@ -1004,6 +1072,7 @@ var JUMP=(function(){var s,gy,ch,ob,speed,dist,state,hi,t,gap,lvl,lvT,stars,pine
 var gd=$('gd'),STY=[['sway','Sway','ஆட்டம்'],['twirl','Twirl','சுழல்'],['hop','Hop','தாவல்'],['disco','Disco','டிஸ்கோ'],['wiggle','Wiggle','குலுக்கல்']],SPD=[['Slow','மெதுவாக',.75],['Normal','சாதாரணம்',.5],['Fast','வேகமாக',.375]],
  DANCE=(function(){var cd,c,sty=0,sp=1,B=0,lastBt=-1,rafD=0,lastT=0,finS=-99,spinS=-99,frozen=false,bubT,cw=0,ch=0,S=1,fx0=0,fy0=0,F=520,camY=0,camP=.24,mir=false,P,L,
   bubs=['Dance with me!','Wheee!','Hooray!','Yay!'],bubsT=['என்னோடு ஆடுங்கள்!','வீ!','ஹூரே!','ஹை!'],LD=[-.35,.55,.75],PI=Math.PI;
+ function PL(){return window.__pal||{g:[255,251,243],b:[255,253,248],a:[196,42,57]}}
  function ease(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
  function ry(p,a){var q=Math.cos(a),s=Math.sin(a);return[p[0]*q+p[2]*s,p[1],-p[0]*s+p[2]*q]}
  function rx(p,a){var q=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*q-p[2]*s,p[1]*s+p[2]*q]}
@@ -1019,7 +1088,7 @@ var gd=$('gd'),STY=[['sway','Sway','ஆட்டம்'],['twirl','Twirl','ச�
   L.push({z:(a.z+b.z)/2+(zb||0),d:function(){var g=c.createLinearGradient(mx-nx*rm,my-ny*rm,mx+nx*rm,my+ny*rm);g.addColorStop(0,rgb(col,.66));g.addColorStop(.36,rgb(col,1.16));g.addColorStop(1,rgb(col,.6));c.strokeStyle=g;c.lineWidth=2*rm;c.lineCap='round';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}})}
  function decal(p,nl,drawFn){var q=pr(p),n=D(nl),a=D([1,0,0]),b=D([0,1,0]),k=q.g*S;L.push({z:q.z+.01,d:function(){if(n[2]<=.03)return;c.save();c.globalAlpha=Math.min(1,n[2]*3);c.transform(a[0]*k,-a[1]*k,b[0]*k,-b[1]*k,q.x,q.y);drawFn();c.restore()}})}
  function limb(s,sh,a,len1,len2,r1,r2,sleeve){var d0=[0,-1,0];function dir(a1,f1){return rx(rz(d0,s*a1),-f1)}
-  var u=dir(a[0],a[1]),f=dir(a[2],a[3]),el=[sh[0]+u[0]*len1,sh[1]+u[1]*len1,sh[2]+u[2]*len1],wr=[el[0]+f[0]*len2,el[1]+f[1]*len2,el[2]+f[2]*len2],SK=[249,214,188],WH=[255,252,244];
+  var u=dir(a[0],a[1]),f=dir(a[2],a[3]),el=[sh[0]+u[0]*len1,sh[1]+u[1]*len1,sh[2]+u[2]*len1],wr=[el[0]+f[0]*len2,el[1]+f[1]*len2,el[2]+f[2]*len2],SK=[249,214,188],WH=PL().g;
   cap(sh,el,r1,r1*.92,SK);cap(el,wr,r1*.92,r2,SK);if(sleeve)cap(sh,[sh[0]+u[0]*len1*.5,sh[1]+u[1]*len1*.5,sh[2]+u[2]*len1*.5],r1+1.8,r1+1.4,WH);
   sph([wr[0]+f[0]*4,wr[1]+f[1]*4,wr[2]+f[2]*4],r2+1.6,SK);return wr}
  function leg(s,a){var hip=[s*9,42,0],d0=[0,-1,0];function dir(a1,b1){return rx(rz(d0,s*b1),-a1)}var u=dir(a[0],a[1]),f=dir(a[2],a[3]),kn=[hip[0]+u[0]*18,hip[1]+u[1]*18,hip[2]+u[2]*18],an=[kn[0]+f[0]*17,kn[1]+f[1]*17,kn[2]+f[2]*17];
@@ -1028,10 +1097,10 @@ var gd=$('gd'),STY=[['sway','Sway','ஆட்டம்'],['twirl','Twirl','ச�
   for(i=0;i<=R;i++){var row=[],t=i/R,y=96-t*48,r=14+t*23;for(j=0;j<=N;j++){var th=j/N*2*PI,fr=1+.055*Math.sin(6*th+B*.8)*t,rr=r*fr,x=rr*Math.sin(th)+sw*t*t*16,z=rr*Math.cos(th);if(i===R)y+=0;row.push(pr([x,y,z]))}rows.push(row)}
   var zc=pr([0,70,0]).z;
   for(i=0;i<R;i++)for(j=0;j<N;j++){var th=(j+.5)/N*2*PI,n=D([Math.sin(th),.45,Math.cos(th)]),ln=Math.hypot(n[0],n[1],n[2]),k=.62+.38*Math.max(0,(n[0]*LD[0]+n[1]*LD[1]+n[2]*LD[2])/ln),a=rows[i][j],b=rows[i][j+1],d=rows[i+1][j+1],e=rows[i+1][j];quads.push({z:(a.z+b.z+d.z+e.z)/4,p:[a,b,d,e],k:k,sash:i===0})}
-  L.push({z:zc,d:function(){quads.sort(function(u,v){return u.z-v.z});quads.forEach(function(q){c.fillStyle=q.sash?rgb([196,42,57],q.k):rgb([255,251,243],q.k);c.strokeStyle=q.sash?rgb([140,20,30],q.k):'rgba(120,100,70,.12)';c.lineWidth=.5;c.beginPath();c.moveTo(q.p[0].x,q.p[0].y);c.lineTo(q.p[1].x,q.p[1].y);c.lineTo(q.p[2].x,q.p[2].y);c.lineTo(q.p[3].x,q.p[3].y);c.closePath();c.fill();c.stroke()});
+  L.push({z:zc,d:function(){quads.sort(function(u,v){return u.z-v.z});quads.forEach(function(q){c.fillStyle=q.sash?rgb(PL().a,q.k):rgb(PL().g,q.k);c.strokeStyle=q.sash?rgb([140,20,30],q.k):'rgba(120,100,70,.12)';c.lineWidth=.5;c.beginPath();c.moveTo(q.p[0].x,q.p[0].y);c.lineTo(q.p[1].x,q.p[1].y);c.lineTo(q.p[2].x,q.p[2].y);c.lineTo(q.p[3].x,q.p[3].y);c.closePath();c.fill();c.stroke()});
    var h=rows[R],front=[];c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=2.4*S;c.setLineDash([5*S,3.5*S]);c.beginPath();h.forEach(function(p,m){m?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)});c.stroke();c.setLineDash([])}})}
  function head(){var HC=[0,138,0],SK=[253,227,208],R=22;
-  sph([0,148,-5],24.6,[255,253,248]);sph([0,139,-4],23.6,[62,38,25]);
+  sph([0,148,-5],24.6,PL().b);sph([0,139,-4],23.6,[62,38,25]);
   sph([-22,137,0],4.8,SK);sph([22,137,0],4.8,SK);
   sph(HC,R,SK,function(){});
   decal([0,138,R*.97],[0,0,1],function(){c.fillStyle='rgba(248,150,165,.62)';c.beginPath();c.ellipse(-12.5,-4,4.4,2.8,0,0,6.283);c.ellipse(12.5,-4,4.4,2.8,0,0,6.283);c.fill();
@@ -1040,8 +1109,8 @@ var gd=$('gd'),STY=[['sway','Sway','ஆட்டம்'],['twirl','Twirl','ச�
    c.fillStyle='rgba(205,150,120,.8)';c.beginPath();c.arc(0,-1.4,1.2,0,6.283);c.fill();
    c.fillStyle='#4a2c1c';c.beginPath();c.moveTo(-17,12);c.quadraticCurveTo(0,26,17,12);c.quadraticCurveTo(0,17,-17,12);c.fill();
    c.strokeStyle='#fffdf8';c.lineWidth=4.6;c.beginPath();c.moveTo(-19,15);c.quadraticCurveTo(0,29,19,15);c.stroke();c.strokeStyle='#e4d7bd';c.lineWidth=1;c.setLineDash([2,2.4]);c.beginPath();c.moveTo(-19,12.4);c.quadraticCurveTo(0,26.4,19,12.4);c.stroke();c.setLineDash([])});
-  sph([-8.5,173,-2],7.6,[196,42,57]);sph([8.5,173,-2],7.6,[196,42,57]);sph([0,172,-1],4.4,[232,200,100])}
- function build(){L=[];var SK=[249,214,188],WH=[255,252,244],i;
+  sph([-8.5,173,-2],7.6,PL().a);sph([8.5,173,-2],7.6,PL().a);sph([0,172,-1],4.4,[232,200,100])}
+ function build(){L=[];var SK=[249,214,188],WH=PL().g,i;
   leg(-1,P.lL);leg(1,P.lR);skirt();
   cap([0,96,0],[0,114,0],11.5,10.5,WH);
   decal([0,104,11.6],[0,0,1],function(){c.fillStyle='#c9a75e';c.fillRect(-1,-5,2,10);c.fillRect(-4,-1.2,8,2)});
@@ -1094,15 +1163,15 @@ var gd=$('gd'),STY=[['sway','Sway','ஆட்டம்'],['twirl','Twirl','ச�
 /* ---------- modal plumbing ---------- */
 function loop(ts){raf=requestAnimationFrame(loop);var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;cur.update(dt);cx.clearRect(0,0,W,H);cur.draw()}
 function stopLoop(){cancelAnimationFrame(raf);raf=0;last=0}
-function go(n){stopLoop();if(cur&&cur.stop)cur.stop();cur=n==='pop'?POP:n==='jump'?JUMP:DANCE;cv.style.visibility=n==='dance'?'hidden':'';ov.hidden=true;gm.querySelectorAll('.gm-tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===n)});resize();cur.init();if(n!=='dance')raf=requestAnimationFrame(loop)}
+function go(n){stopLoop();if(cur&&cur.stop)cur.stop();cur=n==='pop'?POP:n==='jump'?JUMP:DANCE;cv.style.visibility=n==='dance'?'hidden':'';ov.hidden=true;ov.className='gm-ov';LB.strip(n);gm.querySelectorAll('.gm-tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===n)});resize();cur.init();if(n!=='dance')raf=requestAnimationFrame(loop)}
 function open(){lf=document.activeElement;gm.hidden=false;document.body.classList.add('gm-open');gm.setAttribute('aria-label',T('Play with Chikku','சிக்குவுடன் விளையாடு'));art();go('pop');$('gmx').focus()}
 function close(){stopLoop();if(cur&&cur.stop)cur.stop();cur=null;gm.hidden=true;document.body.classList.remove('gm-open');ov.hidden=true;if(lf&&lf.focus)lf.focus()}
 btn.onclick=open;$('gmx').onclick=close;
 gm.querySelectorAll('.gm-tabs button').forEach(function(b){b.onclick=function(){go(b.dataset.g)}});
 cv.addEventListener('pointerdown',function(e){e.preventDefault();var r=cv.getBoundingClientRect();if(cur)cur.tap(e.clientX-r.left,e.clientY-r.top)});
 cv.addEventListener('pointerup',function(){if(cur&&cur.release)cur.release()});cv.addEventListener('pointercancel',function(){if(cur&&cur.release)cur.release()});
-document.addEventListener('keydown',function(e){if(gm.hidden)return;if(e.key==='Escape'){close();return}
- if(e.key==='Tab'){var q=[].filter.call(gm.querySelectorAll('button'),function(b){return b.offsetParent});if(!q.length)return;var i=q.indexOf(document.activeElement);e.preventDefault();q[(i+(e.shiftKey?-1:1)+q.length)%q.length].focus();return}
+document.addEventListener('keydown',function(e){if(gm.hidden)return;if(e.key==='Escape'){close();return}if(e.target.tagName==='INPUT'&&e.key!=='Tab')return;
+ if(e.key==='Tab'){var q=[].filter.call(gm.querySelectorAll('button,input'),function(b){return b.offsetParent});if(!q.length)return;var i=q.indexOf(document.activeElement);e.preventDefault();q[(i+(e.shiftKey?-1:1)+q.length)%q.length].focus();return}
  if(cur&&cur.key)cur.key(e)});
 document.addEventListener('keyup',function(e){if(!gm.hidden&&cur&&cur.keyup)cur.keyup(e)});
 addEventListener('resize',function(){if(!gm.hidden)resize()});
@@ -1166,6 +1235,96 @@ if(st('opened')==='1'&&st('music')!=='0'&&!rm)document.addEventListener('pointer
 if(/[?&]music=debug/.test(location.search))window.__music={state:function(){return{playing:playing,loop:!!loop.on}},test:function(i){var c=new OfflineAudioContext(2,44100*45,44100),g=build(c,c.destination),end=play(c,g,SONGS[i],.1);
  return c.startRendering().then(function(b){var d=b.getChannelData(0),pk=0,s=0,nan=0,x;for(var j=0;j<d.length;j++){x=d[j];if(x!==x)nan++;else{if(Math.abs(x)>pk)pk=Math.abs(x);s+=x*x}}return{end:end,peak:pk,rms:Math.sqrt(s/d.length),nan:nan}})}};
 ui()})();
+/* ---------- Extras: wishes, venue, name card, dress-up, sleeps, share, egg, install, offline ---------- */
+(function(){
+/* ===== EDIT ME: all guest-facing config in one place ===== */
+var WISH_ENDPOINT='', // paste the Apps Script web app URL here (see wishes-setup.md); empty = wishes stay on this device
+ ARRIVE={en:'Please arrive by 9:15 AM',ta:'தயவுசெய்து காலை 9:15 மணிக்குள் வரவும்'},
+ PARKING={en:'Parking available near the church',ta:'ஆலயத்தின் அருகில் வாகனம் நிறுத்த இடம் உள்ளது'}, // generic: confirm the real parking details with the family
+ NAME_BLESS={en:'Little Amira, a gift from God, wrapped in love and prayer.',ta:'குட்டி அமிரா, இறைவன் தந்த பரிசு; அன்பிலும் ஜெபத்திலும் சூழப்பட்டவள்.'},
+ SHARE_TEXT="You are warmly invited to A.P. Amira's Baptism: Sunday 20 December 2026, 9:30 AM, Kallikulam Church.",
+ MAPS='https://www.google.com/maps/search/?api=1&query=Kallikulam+Church',
+ CARD_PNG='qr-baptism-card.png',EV=new Date('2026-12-20T09:30:00+05:30').getTime();
+var nop=function(){},ta=function(){return root.lang==='ta'},L=function(e,t){return ta()?t:e};
+function bi(o){var a=document.createElement('span'),b=document.createElement('span');a.className='en';b.className='ta';a.textContent=o.en;b.textContent=o.ta;return[a,b]}
+function put(el,o){el.textContent='';bi(o).forEach(function(n){el.appendChild(n)})}
+function copy(t,flashEl,en,ta2){try{navigator.clipboard.writeText(t);if(flashEl){var o=flashEl.innerHTML;put(flashEl,{en:en||'Link copied',ta:ta2||'இணைப்பு நகலெடுக்கப்பட்டது'});setTimeout(function(){flashEl.innerHTML=o},2500)}}catch(e){prompt('Copy',t)}}
+function flip(){return Date.now()}
+
+/* venue + name card */
+put($('varr'),ARRIVE);put($('vpk'),PARKING);put($('nbl'),NAME_BLESS);
+$('fam').onclick=function(){var d={title:"A.P. Amira's Baptism",text:SHARE_TEXT+' Please arrive by 9:15 AM.',url:MAPS};
+ if(navigator.share)navigator.share(d).catch(nop);else copy(d.text+' '+MAPS,$('faml'))};
+
+/* share this invite (+ QR card image where supported). The image is prefetched so share() stays inside the tap gesture. */
+var cardFile=null;
+try{fetch(CARD_PNG).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){cardFile=new File([b],'amira-baptism-invite.png',{type:'image/png'})}).catch(nop)}catch(e){}
+$('share').onclick=function(){var u=location.href.split('#')[0],t=SHARE_TEXT,d={title:"A.P. Amira's Baptism",text:t,url:u};
+ if(!navigator.share)return copy(t+' '+u,$('shl'));
+ if(cardFile&&navigator.canShare&&navigator.canShare({files:[cardFile]}))return navigator.share({title:d.title,text:t+' '+u,files:[cardFile]}).catch(function(e){if(!e||e.name!=='AbortError')navigator.share(d).catch(nop)});
+ navigator.share(d).catch(nop)};
+
+/* sleeps countdown, with Chikku waving */
+$('slchk').innerHTML=(window.__chkArt||{}).sit||'';
+function sl(){var now=Date.now(),ist=new Date(now+19800000),today=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate()),n=Math.round((Date.UTC(2026,11,20)-today)/864e5),d=EV-now,t;
+ if(now>EV+4*36e5)t=L('Thank you for celebrating with us ❤','எங்களுடன் கொண்டாடியதற்கு நன்றி ❤');
+ else if(d<=0)t=L('The Baptism is happening now. Welcome!','ஞானஸ்நான விழா இப்போது நடைபெறுகிறது. வரவேற்கிறோம்!');
+ else if(n<=0){var h=Math.floor(d/36e5),m=Math.ceil(d%36e5/6e4);t=L('Today is the day! '+(h?h+' h '+m+' min':m+' min')+' to go','இன்றுதான் அந்த நாள்! இன்னும் '+(h?h+' மணி '+m+' நிமி':m+' நிமி'))}
+ else if(n===1)t=L('1 sleep until the Baptism','இன்னும் 1 இரவு தூங்கினால் ஞானஸ்நான விழா!');
+ else t=L(n+' sleeps until the Baptism',  'இன்னும் '+n+' இரவுகள் தூங்கினால் ஞானஸ்நான விழா!');
+ if($('sltx').textContent!==t)$('sltx').textContent=t}
+sl();setInterval(sl,15000);
+
+/* dress-up */
+$('drchk').innerHTML=(window.__chkArt||{}).sit||'';
+PALS.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.style.setProperty('--c1',q[2]);b.style.setProperty('--c2',q[4]);b.onclick=function(){dress(i)};$('sw').appendChild(b)});
+dress(window.__pal.i);
+
+/* wishes wall */
+var wl=$('wl'),KEY='wishes',remote=[];
+function clean(v,n){return String(v==null?'':v).replace(/<[^>]*>/g,'').replace(/[<>\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)}
+function mine(){try{var a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[]}catch(e){return[]}}
+function draw(){var seen={},all=mine().concat(remote).filter(function(w){var k=w.n+'|'+w.w;return seen[k]?0:(seen[k]=1)}).slice(0,30);wl.textContent='';
+ all.forEach(function(w){var li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('span');b.textContent=w.n;p.textContent=w.w;li.appendChild(b);li.appendChild(p);wl.appendChild(li)});wl.hidden=!all.length}
+function pull(){if(!WISH_ENDPOINT)return;try{fetch(WISH_ENDPOINT).then(function(r){return r.json()}).then(function(a){if(!Array.isArray(a))return;remote=a.map(function(x){return{n:clean(x&&x.n,40),w:clean(x&&x.w,200)}}).filter(function(x){return x.n&&x.w});draw()}).catch(nop)}catch(e){}}
+function lab(){$('wn').placeholder=L('Your name','உங்கள் பெயர்');$('wn').setAttribute('aria-label',$('wn').placeholder);$('ww').placeholder=L('Write your blessing (max 200 characters)','உங்கள் ஆசீர்வாதத்தை எழுதுங்கள் (அதிகபட்சம் 200 எழுத்துகள்)');$('ww').setAttribute('aria-label',$('ww').placeholder);
+ put($('wsend'),{en:'Send blessing',ta:'ஆசீர்வாதம் அனுப்பு'});
+ put($('wnote'),WISH_ENDPOINT?{en:'Your wish will be shown to the family and guests.',ta:'உங்கள் வாழ்த்து குடும்பத்தினருக்கும் விருந்தினருக்கும் காட்டப்படும்.'}:{en:'Your wish is saved on this device.',ta:'உங்கள் வாழ்த்து இந்த சாதனத்தில் சேமிக்கப்படும்.'});
+ $('sw').setAttribute('aria-label',L('Choose a colour for Chikku','சிக்குவுக்கு நிறம் தேர்வு'));[].forEach.call($('sw').children,function(b,i){b.setAttribute('aria-label',L(PALS[i][0],PALS[i][1]))});
+ $('dsub').textContent=L('Tap a colour to dress Chikku.','நிறத்தைத் தொட்டு சிக்குவுக்கு உடை அணிவியுங்கள்.')}
+lab();new MutationObserver(function(){lab();sl()}).observe(root,{attributes:true,attributeFilter:['lang']});
+$('wf').onsubmit=function(e){e.preventDefault();var st=$('wst');
+ if($('whp').value){st.textContent=L('Thank you!','நன்றி!');return}          // honeypot: bots only
+ var n=clean($('wn').value,40),w=clean($('ww').value,200),last=+(localStorage.getItem('wishT')||0);
+ if(!n||!w){st.textContent=L('Please add your name and a blessing.','பெயரையும் ஆசீர்வாதத்தையும் சேருங்கள்.');return}
+ if(flip()-last<20000){st.textContent=L('Please wait a few seconds before sending another.','இன்னொன்றை அனுப்ப சில வினாடிகள் காத்திருங்கள்.');return}
+ try{localStorage.setItem('wishT',String(flip()));var a=mine();a.unshift({n:n,w:w});localStorage.setItem(KEY,JSON.stringify(a.slice(0,30)))}catch(x){}
+ if(WISH_ENDPOINT)try{fetch(WISH_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:n,wish:w})}).then(function(){setTimeout(pull,2500)}).catch(nop)}catch(x){}
+ $('ww').value='';st.textContent=L('Thank you! Your blessing is on the wall. ❤','நன்றி! உங்கள் ஆசீர்வாதம் சுவரில் உள்ளது. ❤');draw()};
+draw();pull();
+
+/* easter egg: tap the twinkling star 5 times */
+var eg=$('egg'),en=0,et,toast;
+function say(t){if(toast)toast.remove();toast=document.createElement('div');toast.className='etoast';toast.textContent=t;document.body.appendChild(toast);setTimeout(function(){toast&&toast.remove()},1800)}
+function egg(){en++;clearTimeout(et);et=setTimeout(function(){en=0},4000);
+ if(en===2)say(L('A secret star... keep tapping ✨','ரகசிய நட்சத்திரம்... தொடர்ந்து தட்டுங்கள் ✨'));
+ if(en<5)return;en=0;if(toast)toast.remove();
+ var o=document.createElement('div');o.className='egg-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ o.innerHTML='<div class="gm-card"><div class="big" aria-hidden="true">🎅🎁</div><h3></h3><p></p><button type="button" class="btn pri"></button></div>';
+ o.querySelector('h3').textContent=L('Santa found you!','சாண்டா உங்களைக் கண்டுபிடித்தார்!');
+ o.querySelector('p').textContent=L('You found the secret star. May God bless little Amira and every one of you with joy, peace and love this Christmas.','நீங்கள் ரகசிய நட்சத்திரத்தைக் கண்டுபிடித்தீர்கள். இந்த கிறிஸ்துமஸில் குட்டி அமிராவையும் உங்கள் அனைவரையும் இறைவன் மகிழ்ச்சி, அமைதி, அன்புடன் ஆசீர்வதிப்பாராக.');
+ var b=o.querySelector('button');b.textContent=L('Merry Christmas!','கிறிஸ்துமஸ் வாழ்த்துகள்!');b.onclick=function(){o.remove();eg.focus()};
+ o.addEventListener('keydown',function(e){if(e.key==='Escape')b.onclick()});document.body.appendChild(o);b.focus();
+ burst(innerWidth/2,innerHeight/3,150);release(12)}
+eg.onclick=egg;eg.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();egg()}};
+eg.setAttribute('aria-label','A little star');
+
+/* install hint + offline */
+var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;$('inst').hidden=true})};
+addEventListener('appinstalled',function(){$('inst').hidden=true});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(nop);
+})();
 </script>
 </body>
 </html>
