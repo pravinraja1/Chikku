@@ -465,6 +465,8 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .skyst.open .wscroll{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition-delay:0s}
 .wbt{display:flex;gap:8px}.wbt .btn{flex:1;justify-content:center}.wbt #wclose{flex:0 0 48px;padding:0;font-size:22px}
 .skyc.point svg{transform:rotate(-7deg);transform-origin:50% 100%}.skyc.point .bb-armR{transform-box:view-box;transform-origin:49px 53px;transform:rotate(-30deg)}
+.skysh{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;gap:4px}.skysh button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,167,94,.55);background:rgba(7,26,21,.6);color:#f1dfae;font:600 15px/1 var(--serif);cursor:pointer;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.skysh button[aria-pressed=true]{background:#c9a75e;color:#0a241c}
+.skyb.long{white-space:normal;width:max-content;max-width:190px;text-align:left;font-weight:500}.skycnt{white-space:normal;max-width:calc(100% - 20px);line-height:1.45}
 .skyc{z-index:3}.skyc.jmp{animation:skj .75s cubic-bezier(.3,.7,.4,1)}@keyframes skj{35%{transform:translateY(-34px)}70%{transform:translateY(0) scaleY(.92)}}
 /* opening film (only while playing; removed afterwards) */
 .film{position:fixed;inset:0;z-index:65;overflow:hidden;background:linear-gradient(#050d1c,#0a2838 55%,#10392f);opacity:1;transition:opacity .6s}.film.out{opacity:0;pointer-events:none}
@@ -638,11 +640,11 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       </section>
       <section class="wish sky" aria-labelledby="wh"><h3 id="wh"><span class="en">Wish Sky</span><span class="ta">வாழ்த்து வானம்</span></h3>
         <p class="skysub" id="skysub"></p>
-        <div class="skyst" id="skyst"><canvas id="wcv" aria-hidden="true"></canvas><div class="skycnt" id="skycnt"></div><div class="skyh" id="skyh"></div>
+        <div class="skyst" id="skyst"><canvas id="wcv" aria-hidden="true"></canvas><div class="skycnt" id="skycnt"></div><div class="skyh" id="skyh"></div><div class="skysh" id="skysh" role="group" aria-label="Constellation shape"><button type="button" data-s="heart" aria-pressed="true" aria-label="Heart">&#9829;</button><button type="button" data-s="A" aria-pressed="false" aria-label="Letter A">A</button><button type="button" data-s="star" aria-pressed="false" aria-label="Star">&#9733;</button></div>
           <button type="button" class="wlan" id="wlan"><span class="wlg"></span><span class="wlb"></span><span class="wlt" id="wlt"></span></button>
           <form id="wf" class="wscroll" autocomplete="off" novalidate><label class="hp" aria-hidden="true">Website<input type="text" id="whp" name="website" tabindex="-1" autocomplete="off"></label>
             <input id="wn" maxlength="40" required><textarea id="ww" maxlength="200" required></textarea>
-            <div class="wbt"><button type="submit" class="btn pri" id="wsend"></button><button type="button" class="btn" id="wclose">&times;</button></div><small id="wst" role="status" aria-live="polite"></small><small id="wnote"></small></form>
+            <div class="wbt"><button type="submit" class="btn pri" id="wsend"></button><button type="button" class="btn" id="wmic" hidden>&#127908;</button><button type="button" class="btn" id="wclose">&times;</button></div><small id="wst" role="status" aria-live="polite"></small><small id="wnote"></small></form>
           <div class="skyc" id="skyc"><div class="skyb" id="skyb" aria-live="polite"></div><span id="skychk" aria-hidden="true"></span></div><div class="skyrd" id="skyrd" role="status"></div></div>
         <details class="wall" id="wall"><summary id="wsum"></summary><ul class="wl" id="wl"></ul></details></section>
       <section class="dress" aria-labelledby="dh"><h3 id="dh"><span class="en">Dress Chikku</span><span class="ta">சிக்குவுக்கு உடை</span></h3>
@@ -1330,16 +1332,18 @@ function draw(isNew){var seen={},all=mine().concat(remote).filter(function(w){va
  $('skyh').hidden=!!all.length;setStars(all,isNew)}
 function pull(){if(!WISH_ENDPOINT)return;try{fetch(WISH_ENDPOINT).then(function(r){return r.json()}).then(function(a){if(!Array.isArray(a))return;remote=a.map(function(x){return{n:clean(x&&x.n,40),w:clean(x&&x.w,200)}}).filter(function(x){return x.n&&x.w});draw()}).catch(nop)}catch(e){}}
 function lab(){$('wn').placeholder=L('Your name','உங்கள் பெயர்');$('wn').setAttribute('aria-label',$('wn').placeholder);$('ww').placeholder=L('Write your blessing (max 200 characters)','உங்கள் ஆசீர்வாதத்தை எழுதுங்கள் (அதிகபட்சம் 200 எழுத்துகள்)');$('ww').setAttribute('aria-label',$('ww').placeholder);
- put($('wsend'),{en:'Release \uD83C\uDFEE',ta:'விடு \uD83C\uDFEE'});put($('wlt'),{en:'Make a wish',ta:'ஒரு வாழ்த்து சொல்'});$('wclose').setAttribute('aria-label',L('Close','மூடு'));wlan.setAttribute('aria-label',isOpen?L('Release the lantern','விளக்கை விடு'):L('Make a wish','ஒரு வாழ்த்து சொல்'));
+ put($('wsend'),{en:'Release \uD83C\uDFEE',ta:'விடு \uD83C\uDFEE'});put($('wlt'),{en:'Make a wish',ta:'ஒரு வாழ்த்து சொல்'});$('wclose').setAttribute('aria-label',L('Close','மூடு'));mic.setAttribute('aria-label',L('Speak your blessing','பேசி எழுதுங்கள்'));if(cnt>=0)cc(cnt);wlan.setAttribute('aria-label',isOpen?L('Release the lantern','விளக்கை விடு'):L('Make a wish','ஒரு வாழ்த்து சொல்'));
  put($('skysub'),{en:'Tap the lantern, write a blessing, then flick it up. It becomes a star in Amira\u2019s sky.',ta:'விளக்கைத் தொட்டு வாழ்த்து எழுதி, மேலே தள்ளுங்கள். அது அமிராவின் வானில் நட்சத்திரமாகும்.'});put($('skyh'),{en:'Be the first to light a star for Amira.',ta:'அமிராவுக்காக முதல் நட்சத்திரத்தை ஏற்றுங்கள்.'});
  put($('wnote'),WISH_ENDPOINT?{en:'Your wish will be shown to the family and guests.',ta:'உங்கள் வாழ்த்து குடும்பத்தினருக்கும் விருந்தினருக்கும் காட்டப்படும்.'}:{en:'Your wish is saved on this device.',ta:'உங்கள் வாழ்த்து இந்த சாதனத்தில் சேமிக்கப்படும்.'});
  $('sw').setAttribute('aria-label',L('Choose a colour for Chikku','சிக்குவுக்கு நிறம் தேர்வு'));[].forEach.call($('sw').children,function(b,i){b.setAttribute('aria-label',L(PALS[i][0],PALS[i][1]))});
  $('dsub').textContent=L('Tap a colour to dress Chikku.','நிறத்தைத் தொட்டு சிக்குவுக்கு உடை அணிவியுங்கள்.')}
 /* ===== Wish Sky: canvas scene (parallax, aurora, Star of Bethlehem, church, snow) + wish stars linked into a heart ===== */
 var ST=$('skyst'),cv=$('wcv'),cx=cv.getContext('2d'),SW=0,SH=0,DP=1,bgS=null,bgL=null,au=null,spr=null,big=null,tilt={x:0,y:0,tx:0,ty:0},
- sm={},stars=[],idx={},nextI=0,M=24,HP=[],flakes=[],parts=[],shoot=null,nextShoot=0,pulse=null,lastAct=Date.now(),raf=0,live=false,cnt=-1,newPos=null,rdT,fr0=0,
+ sm={},stars=[],idx={},nextI=0,M=24,HP=[],shape='heart',BRK=[],wave=null,dawn=null,flakes=[],parts=[],shoot=null,nextShoot=0,pulse=null,lastAct=Date.now(),raf=0,live=false,cnt=-1,newPos=null,rdT,fr0=0,
  SWEET=[['Little Amira is wrapped in your love.','குட்டி அமிரா உங்கள் அன்பில் சூழப்பட்டிருக்கிறாள்.'],['May every star light her way.','ஒவ்வொரு நட்சத்திரமும் அவள் வழியை ஒளிரச் செய்யட்டும்.'],['Joy, peace and a little giggle for you!','உங்களுக்கு மகிழ்ச்சி, அமைதி, ஒரு சிறு சிரிப்பு!'],['God bless you and your family.','இறைவன் உங்களையும் உங்கள் குடும்பத்தையும் ஆசீர்வதிப்பாராக.'],['A wish upon a star, a blessing from above.','நட்சத்திரத்தில் ஒரு வாழ்த்து, மேலிருந்து ஒரு ஆசீர்வாதம்.'],['Merry Christmas from Chikku!','சிக்குவின் கிறிஸ்துமஸ் வாழ்த்துகள்!'],['May your Christmas shine bright.','உங்கள் கிறிஸ்துமஸ் பிரகாசிக்கட்டும்.'],['Peace on earth, love in every home.','பூமியில் சமாதானம், ஒவ்வொரு இல்லத்திலும் அன்பு.']];
 function R(a,b){return a+Math.random()*(b-a)}
+function ta2(){return root.lang==='ta'}
+function cc(n){$('skycnt').textContent='✦ '+(ta2()?n+' ஆசீர்வாதங்கள் - குடும்பம் & நண்பர்களிடமிருந்து':n+' '+(n===1?'blessing':'blessings')+' from family & friends')}
 function mk(w,h){var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
 function skey(w){return w.n+'|'+w.w}
@@ -1361,11 +1365,16 @@ function buildBg(){
  var a=au=mk(Math.ceil(SW/5),Math.ceil(SH*.5/5)),q=a.getContext('2d'),W=a.width,H2=a.height;
  for(var x2=0;x2<W;x2++){var yc=H2*.4+Math.sin(x2*.13)*H2*.14+Math.sin(x2*.045+1)*H2*.1,ht=H2*(.34+.12*Math.sin(x2*.09+2)),gg=q.createLinearGradient(0,yc-ht,0,yc+ht*.4),mx=Math.max(0,(x2/W-.6)/.4),cl=(80+140*mx|0)+','+(230-16*mx|0)+','+(190-70*mx|0),pk=(.55*(1-.5*mx)).toFixed(2);gg.addColorStop(0,'rgba('+cl+',0)');gg.addColorStop(.55,'rgba('+cl+','+pk+')');gg.addColorStop(1,'rgba('+cl+',0)');q.fillStyle=gg;q.fillRect(x2,yc-ht,1.2,ht*1.4)}
  spr=spr||spark();big=bethlehem(Math.round(Math.max(90,SW*.3)))}
-function layout(){HP=[];var sc=Math.min(SW/52,SH*.42/29),cX=SW/2,cY=SH*.33;
- for(var k=0;k<M;k++){var t=k/M*Math.PI*2;HP.push([cX+16*Math.pow(Math.sin(t),3)*sc,cY-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sc])}
- stars.forEach(place)}
-function place(s){if(s.i<M){var p=HP[(s.i*7)%M];s.x=p[0];s.y=p[1]}else{var r=rnd(s.i*977+13);s.x=SW*(.07+r()*.86);s.y=SH*(.05+r()*.52)}}
-function size(){var r=ST.getBoundingClientRect();if(!r.width)return;SW=r.width;SH=r.height;DP=Math.min(2,devicePixelRatio||1);cv.width=Math.round(SW*DP);cv.height=Math.round(SH*DP);cx.setTransform(DP,0,0,DP,0,0);buildBg();layout();
+function layout(snap){HP=[];BRK=[];var cX=SW/2,cY=SH*.33,k;
+ if(shape==='A'){var h=Math.min(SH*.42,SW*.85),w=h*.8,lg=function(t,sd){return[cX+sd*w/2*t,cY-h/2+h*t]};
+  for(k=0;k<9;k++)HP.push(lg(1-k/8,-1));for(k=1;k<=9;k++)HP.push(lg(k/9,1));
+  for(k=0;k<6;k++){var xx=w/2*.62;HP.push([cX-xx+2*xx*k/5,cY-h/2+h*.62])}BRK=[17]}
+ else if(shape==='star'){var R0=Math.min(SH*.24,SW*.42),V=[];for(k=0;k<10;k++){var an=-Math.PI/2+k*Math.PI/5,rr=k%2?R0*.42:R0;V.push([cX+Math.cos(an)*rr,cY+R0*.05+Math.sin(an)*rr])}
+  for(k=0;k<M;k++){var u=k/M*10,i0=u|0,fr=u-i0,a0=V[i0%10],b0=V[(i0+1)%10];HP.push([a0[0]+(b0[0]-a0[0])*fr,a0[1]+(b0[1]-a0[1])*fr])}}
+ else{var sc=Math.min(SW/52,SH*.42/29);for(k=0;k<M;k++){var t=k/M*Math.PI*2;HP.push([cX+16*Math.pow(Math.sin(t),3)*sc,cY-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sc])}}
+ stars.forEach(function(s){place(s,snap)})}
+function place(s,snap){var x,y;if(s.i<M){var p=HP[(s.i*7)%M];x=p[0];y=p[1]}else{var r=rnd(s.i*977+13);x=SW*(.07+r()*.86);y=SH*(.05+r()*.52)}s.tx=x;s.ty=y;if(snap||s.x==null||reduce){s.x=x;s.y=y}}
+function size(){var r=ST.getBoundingClientRect();if(!r.width)return;SW=r.width;SH=r.height;DP=Math.min(2,devicePixelRatio||1);cv.width=Math.round(SW*DP);cv.height=Math.round(SH*DP);cx.setTransform(DP,0,0,DP,0,0);buildBg();layout(true);
  flakes=[];for(var i=0;i<(reduce?0:34);i++)flakes.push({x:Math.random()*SW,y:Math.random()*SH,r:.7+Math.random()*1.6,v:12+Math.random()*20,p:Math.random()*6});if(!live||reduce)frame(performance.now())}
 function burstAt(x,y,n,cols){cols=cols||['#ffd876','#fff1c9','#ff9d8a','#a8f0c8'];for(var i=0;i<n;i++){var a=Math.random()*6.283,v=R(40,150);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-20,l:R(.9,1.7),m:1.7,c:cols[i%cols.length],t:'s'})}if(parts.length>150)parts.splice(0,parts.length-150);if(!live)frame(performance.now())}
 function fireworks(){if(reduce)return;for(var i=0;i<3;i++)setTimeout(function(){burstAt(R(SW*.15,SW*.85),R(SH*.12,SH*.4),26)},i*320);
@@ -1379,11 +1388,12 @@ function frame(ts){raf=0;var now=ts/1000,dt=Math.min(.05,now-(fr0||now));fr0=now
  cx.globalAlpha=1;cx.drawImage(bgS,-SW*.025+tx*7,-SH*.025+ty*7,SW*1.05,SH*1.05);
  var bs=big.width*(.92+.08*Math.sin(t*1.6)),bxp=SW*.8+tx*10,byp=SH*.15+ty*10;cx.globalAlpha=.95;cx.drawImage(big,bxp-bs/2,byp-bs/2,bs,bs);
  cx.globalAlpha=.55+.15*Math.sin(t*.4);cx.globalCompositeOperation='lighter';cx.drawImage(au,-SW*.18+Math.sin(t*.07)*SW*.06+tx*14,SH*.02+ty*12,SW*1.36,SH*.5);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
- var ox=tx*18,oy=ty*14,i,s;
+ if(dawn){var dq=(Date.now()-dawn.t0)/4200;if(dq>1)dawn=null;else if(dq>0){var da=Math.sin(dq*Math.PI),dgr=cx.createLinearGradient(0,SH,0,SH*.05);dgr.addColorStop(0,'rgba(255,196,96,'+(.6*da).toFixed(3)+')');dgr.addColorStop(.5,'rgba(255,140,110,'+(.24*da).toFixed(3)+')');dgr.addColorStop(1,'rgba(255,200,120,0)');cx.fillStyle=dgr;cx.fillRect(0,0,SW,SH)}}
+ var ox=tx*18,oy=ty*14,i,s,wv=wave?(Date.now()-wave.t0)/1000:9;if(wv>3)wave=null;
  cx.fillStyle='rgba(255,226,150,.2)';for(i=0;i<M;i++){cx.beginPath();cx.arc(HP[i][0]+ox,HP[i][1]+oy,1.4,0,6.3);cx.fill()}
  var occ=stars.filter(function(q){return q.i<M}).sort(function(a,b){return(a.i*7%M)-(b.i*7%M)});cx.lineWidth=1;
- for(i=0;i<occ.length;i++){var a=occ[i],b=occ[i+1]||(occ.length>=M?occ[0]:null);if(!b)break;var al=Math.min(a.a,b.a);if(al<=0)continue;cx.strokeStyle='rgba(240,200,100,'+(.5*al).toFixed(2)+')';cx.beginPath();cx.moveTo(a.x+ox,a.y+oy);cx.lineTo(b.x+ox,b.y+oy);cx.stroke()}
- for(i=0;i<stars.length;i++){s=stars[i];var age=Date.now()-s.born;if(age<0){s.a=0;continue}s.a=Math.min(1,age/1200);var z=(s.mine?26:20)*(1+.14*Math.sin(t*2+s.i))*(.4+.6*s.a);cx.globalAlpha=s.a;cx.drawImage(spr,s.x+ox-z/2,s.y+oy-z/2,z,z);
+ for(i=0;i<occ.length;i++){var a=occ[i],b=occ[i+1]||(occ.length>=M&&!BRK.length?occ[0]:null);if(!b)break;var sa=a.i*7%M,sb=b.i*7%M;if(BRK.some(function(q){return sa<=q&&sb>q}))continue;var al=Math.min(a.a,b.a);if(al<=0)continue;cx.strokeStyle='rgba(240,200,100,'+(.5*al).toFixed(2)+')';cx.beginPath();cx.moveTo(a.x+ox,a.y+oy);cx.lineTo(b.x+ox,b.y+oy);cx.stroke()}
+ for(i=0;i<stars.length;i++){s=stars[i];var age=Date.now()-s.born;if(age<0){s.a=0;continue}s.a=Math.min(1,age/1200);if(s.tx!=null){var mk3=Math.min(1,dt*6);s.x+=(s.tx-s.x)*mk3;s.y+=(s.ty-s.y)*mk3}var q2=wv-(s.x/SW)*1.1,bo=q2>0&&q2<.8?Math.sin(q2/.8*Math.PI):0,z=(s.mine?26:20)*(1+.14*Math.sin(t*2+s.i)+bo*1.1)*(.4+.6*s.a);cx.globalAlpha=s.a;cx.drawImage(spr,s.x+ox-z/2,s.y+oy-z/2,z,z);
   if(age<900){cx.strokeStyle='rgba(255,226,140,'+(.7*(1-age/900)).toFixed(2)+')';cx.lineWidth=1.5;cx.beginPath();cx.arc(s.x+ox,s.y+oy,6+age/900*34,0,6.3);cx.stroke();cx.lineWidth=1}}
  cx.globalAlpha=1;
  if(pulse){var pa=(Date.now()-pulse.t0)/3000;if(pa>1)pulse=null;else{cx.strokeStyle='rgba(255,236,170,'+(.8*(1-pa)).toFixed(2)+')';cx.lineWidth=2;cx.beginPath();cx.arc(pulse.x+ox,pulse.y+oy,10+pa*40,0,6.3);cx.stroke();cx.lineWidth=1}}
@@ -1418,8 +1428,8 @@ function setStars(all,isNew){var total=all.length,ks=all.map(skey),mk2={};mine()
  all.slice().reverse().forEach(function(w){var k=skey(w);if(idx[k]==null&&nextI<60)idx[k]=nextI++});
  var first=!stars.length,add=0;all.forEach(function(w){var k=skey(w),i=idx[k];if(i==null)return;if(!sm[k]){sm[k]={n:w.n,w:w.w,i:i,born:Date.now()+(reduce?-2000:(isNew&&k===ks[0]?1700:first?add*70:0)),a:0,mine:!!mk2[k]};place(sm[k]);add++;if(isNew&&k===ks[0])newPos=sm[k]}});
  stars=Object.keys(sm).map(function(k){return sm[k]}).filter(function(s){return ks.indexOf(skey(s))>=0});
- $('skycnt').textContent='✦ '+total+' '+L('wishes in the sky','வாழ்த்துகள் வானில்');
- if(cnt>=0&&total>cnt){if(cnt>0&&total%10===0)setTimeout(fireworks,isNew?1900:0);else if(isNew)setTimeout(function(){if(newPos)burstAt(newPos.x+tilt.x*18,newPos.y+tilt.y*14,24)},1800)}
+ cc(total);
+ if(cnt>=0&&total>cnt){if(!reduce)wave={t0:Date.now()+(isNew?1800:0)};if(cnt>0&&total%10===0)setTimeout(fireworks,isNew?1900:0);else if(isNew)setTimeout(function(){if(newPos)burstAt(newPos.x+tilt.x*18,newPos.y+tilt.y*14,24)},1800)}
  cnt=total;if(!live||reduce)frame(performance.now())}
 /* lantern: tap opens the scroll, flick up (or Release button) sends it */
 var wlan=$('wlan'),drag=null,isOpen=false;
@@ -1435,6 +1445,14 @@ wlan.onclick=function(e){if(e.detail!==0)return;isOpen?doSubmit():setOpen(true)}
 $('wclose').onclick=function(){setOpen(false)};
 ST.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)setOpen(false)});
 window.__sky={live:function(){return live+"|"+raf+"|"+SW},stars:function(){return stars},shoot:function(){return shoot},parts:function(){return parts.length},open:function(){return isOpen}};
+function setShape(sh){shape=sh;[].forEach.call($('skysh').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.s===sh))});layout(!live||reduce);if(!reduce)wave={t0:Date.now()};if(!live||reduce)frame(performance.now())}
+$('skysh').onclick=function(e){var b=e.target.closest('button');if(b)setShape(b.dataset.s)};
+function readAloud(w){setTimeout(function(){var b=$('skyb'),c=$('skyc');b.textContent=w.length>110?w.slice(0,107)+'…':w;b.classList.add('on','long');c.classList.add('point');if(!reduce)dawn={t0:Date.now()};if(!live||reduce)frame(performance.now());
+ setTimeout(function(){b.classList.remove('on','long');c.classList.remove('point')},Math.min(9000,2800+w.length*55))},reduce?600:3000)}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('wmic'),rec=null;
+if(SR){mic.hidden=false;mic.onclick=function(){if(rec){try{rec.stop()}catch(e){}return}try{rec=new SR();rec.lang=ta2()?'ta-IN':'en-IN';rec.interimResults=false;mic.classList.add('pri');
+ rec.onresult=function(e){var t=e.results[0]&&e.results[0][0]?e.results[0][0].transcript:'';$('ww').value=clean(($('ww').value+' '+t),200)};
+ rec.onend=rec.onerror=function(){rec=null;mic.classList.remove('pri')};rec.start()}catch(x){rec=null;mic.hidden=true}}}
 size();
 lab();new MutationObserver(function(){lab();sl()}).observe(root,{attributes:true,attributeFilter:['lang']});
 function doSubmit(){var st=$('wst');
@@ -1444,7 +1462,7 @@ function doSubmit(){var st=$('wst');
  if(flip()-last<20000){st.textContent=L('Please wait a few seconds before sending another.','இன்னொன்றை அனுப்ப சில வினாடிகள் காத்திருங்கள்.');return}
  try{localStorage.setItem('wishT',String(flip()));var a=mine();a.unshift({n:n,w:w});localStorage.setItem(KEY,JSON.stringify(a.slice(0,30)))}catch(x){}
  if(WISH_ENDPOINT)try{fetch(WISH_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:n,wish:w})}).then(function(){setTimeout(pull,2500)}).catch(nop)}catch(x){}
- $('ww').value='';st.textContent='';draw(true);fly();setTimeout(function(){setOpen(false)},300)}
+ $('ww').value='';st.textContent='';draw(true);fly();readAloud(w);setTimeout(function(){setOpen(false)},300)}
 $('wf').onsubmit=function(e){e.preventDefault();doSubmit()};
 $('skychk').innerHTML=(window.__chkArt||{}).sit||'';draw();pull();
 
