@@ -440,6 +440,30 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .wbt{display:flex;gap:8px}.wbt .btn{flex:1;justify-content:center}.wbt #wclose{flex:0 0 48px;padding:0;font-size:22px}
 .skyc.point svg{transform:rotate(-7deg);transform-origin:50% 100%}.skyc.point .bb-armR{transform-box:view-box;transform-origin:49px 53px;transform:rotate(-30deg)}
 .skyc{z-index:3}.skyc.jmp{animation:skj .75s cubic-bezier(.3,.7,.4,1)}@keyframes skj{35%{transform:translateY(-34px)}70%{transform:translateY(0) scaleY(.92)}}
+/* opening film (only while playing; removed afterwards) */
+.film{position:fixed;inset:0;z-index:65;overflow:hidden;background:linear-gradient(#050d1c,#0a2838 55%,#10392f);opacity:1;transition:opacity .6s}.film.out{opacity:0;pointer-events:none}
+.fst{position:absolute;inset:0;background:radial-gradient(circle,#fff6d0 0 1px,transparent 1.6px) 0 0/46px 52px,radial-gradient(circle,rgba(255,240,190,.7) 0 .8px,transparent 1.4px) 23px 26px/46px 52px;opacity:.7}
+.fskip{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:max(14px,env(safe-area-inset-top,0px));z-index:3;min-height:44px;padding:0 18px;border:1px solid rgba(201,167,94,.7);border-radius:999px;background:rgba(7,26,21,.55);color:#f1dfae;font:600 13px/1 var(--caps);letter-spacing:.1em;cursor:pointer}[lang=ta] .fskip{font-family:var(--tamil);letter-spacing:0}
+.fsl{position:absolute;top:11%;left:0;width:clamp(120px,32vw,190px);transform:translate(-200px,0);filter:drop-shadow(0 0 10px rgba(255,220,130,.5))}.fsl svg{display:block;width:100%}.fsp{position:absolute;right:100%;top:40%;width:90px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,226,140,.8))}
+.fen{position:absolute;left:50%;top:14%;width:min(70vw,230px);height:calc(min(70vw,230px)*.66);margin-left:calc(min(70vw,230px)/-2);opacity:0}.fei{position:relative;width:100%;height:100%;transform-origin:50% 50%}
+.fenb{position:absolute;inset:0;border-radius:4px;background:linear-gradient(145deg,#fffdf8,#efe3c4);border:1px solid #c9a75e;box-shadow:0 14px 30px -8px rgba(0,0,0,.7)}
+.fflap{position:absolute;left:0;right:0;top:0;height:56%;transform-origin:50% 0;background:linear-gradient(160deg,#f6ecd0,#e2d1a6);clip-path:polygon(0 0,100% 0,50% 100%);border-top:1px solid #c9a75e}
+.fens{position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c23a4a,#8e1b2b 60%,#5e0f1b);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.fcard{position:absolute;left:8%;right:8%;top:6%;bottom:6%;border-radius:3px;background:#fffdf8;border:1px solid #e0d3b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;color:#14352b;text-align:center;padding:6px}
+.fcard small{font:600 10px/1.5 var(--caps);letter-spacing:.22em;text-transform:uppercase;color:#94722f}.fcard b{font:400 clamp(22px,7vw,30px)/1.1 var(--script);color:#94722f}.fcard em{font:600 12px/1.4 var(--caps);letter-spacing:.1em;font-style:normal}
+[lang=ta] .fcard small,[lang=ta] .fcard em{font-family:var(--tamil);letter-spacing:0;text-transform:none}[lang=ta] .fcard b{font:600 15px/1.5 var(--tamil)}
+.fbw{position:absolute;left:50%;top:0;bottom:4%;width:min(84vw,340px);margin-left:calc(min(84vw,340px)/-2);filter:blur(10px);opacity:0;pointer-events:none}.fbm{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,206,92,0),rgba(255,200,80,.42) 16%,rgba(255,196,70,.3) 70%,rgba(255,190,60,.34));clip-path:polygon(0 0,100% 0,64% 100%,36% 100%)}
+.fch{position:absolute;left:50%;bottom:5%;width:clamp(84px,22vw,110px);margin-left:calc(clamp(84px,22vw,110px)/-2);opacity:0}.fchs svg{display:block;width:100%;overflow:visible}
+.fbub{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;background:#fffdf8;border:1px solid #c9a75e;border-radius:14px;padding:10px 18px;font:600 18px/1.3 var(--serif);color:#14352b;box-shadow:0 0 0 3px #fffdf8,0 12px 24px -8px rgba(0,0,0,.7);max-width:86vw}[lang=ta] .fbub{font-family:var(--tamil);font-size:15px}
+.film.play .fst{animation:fstw 2.5s ease-in-out infinite alternate}@keyframes fstw{to{opacity:.4}}
+.film.play .fsl{animation:fsl 3.4s linear .2s both}@keyframes fsl{from{transform:translate(-200px,16px)}50%{transform:translate(48vw,-6px)}to{transform:translate(calc(100vw + 60px),18px)}}
+.film.play .fen{animation:fenin .01s linear 1.3s both}@keyframes fenin{to{opacity:1}}
+.film.play .fei{animation:fei 2.6s cubic-bezier(.4,.1,.3,1) 1.3s both,feo .7s ease 5.5s forwards}@keyframes fei{0%{transform:translateY(0) rotate(-14deg) scale(.35)}55%{transform:translateY(30vh) rotate(7deg) scale(1)}75%{transform:translateY(29vh) rotate(-3deg)}100%{transform:translateY(30vh) rotate(0)}}@keyframes feo{to{opacity:0;transform:translateY(34vh) scale(.9)}}
+.film.play .fflap{animation:ffl .8s ease-in-out 3.9s both}@keyframes ffl{to{transform:rotateX(180deg)}}
+.film.play .fcard{animation:fcd 1s ease-out 4.2s both}@keyframes fcd{from{opacity:0;transform:translateY(0)}to{opacity:1;transform:translateY(-62%) scale(1.12)}}
+.film.play .fbw{animation:fbm 1.4s ease 4.5s both}@keyframes fbm{to{opacity:1}}
+.film.play .fch{animation:fch .9s cubic-bezier(.3,.8,.3,1) 4.7s both}@keyframes fch{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.film.play .fbub{animation:fbb .5s cubic-bezier(.3,1.4,.4,1) 5.5s both}@keyframes fbb{to{opacity:1;transform:translateX(-50%) scale(1)}}
 </style>
 </head>
 <body class="locked">
@@ -1430,6 +1454,29 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  document.addEventListener('visibilitychange',function(){if(document.hidden)flush(true);else pull()});
  setInterval(pull,8000);pull();
  if(window.__chk&&__chk.hpaint)__chk.hpaint();else paint()})();
+})();
+/* ---------- Opening film: sleigh drops the invitation, golden light, Chikku welcomes (skippable, ?to=Name personalises) ---------- */
+(function(){
+var qs=new URLSearchParams(location.search),to=String(qs.get('to')||'').replace(/<[^>]*>/g,'').replace(/[^\p{L}\p{M} .'’-]/gu,'').replace(/\s+/g,' ').trim().slice(0,24),
+ ta=function(){return root.lang==='ta'},L=function(e,t){return ta()?t:e},seen=+(localStorage.getItem('filmSeen')||0),force=qs.get('film')==='1';
+function bi(en,tm){var a=document.createElement('span'),b=document.createElement('span');a.className='en';b.className='ta';a.textContent=en;b.textContent=tm;return[a,b]}
+/* personalised welcome on the gate (textContent only) */
+if(to){var d=document.querySelector('.gate .dear');if(d){d.textContent='';bi('Dear '+to,'அன்புள்ள '+to).forEach(function(n){d.appendChild(n)})}}
+var again=to&&sessionStorage.getItem('toSeen')!==to,go=!reduce&&(force||Date.now()-seen>432e5||again);
+if(!go)return;
+try{localStorage.setItem('filmSeen',String(Date.now()));if(to)sessionStorage.setItem('toSeen',to)}catch(e){}
+var SL='<svg viewBox="0 0 150 70" aria-hidden="true"><g fill="none" stroke="#e8cf8c" stroke-width="2.4" stroke-linecap="round"><path d="M10 58Q8 66 22 64L118 64Q134 64 132 52"/><path d="M26 64V50M60 64V50M96 64V50"/></g><path d="M18 50H124Q122 30 104 28L40 28Q22 28 18 50Z" fill="#b3202e" stroke="#e8cf8c" stroke-width="1.5"/><path d="M18 50H124" stroke="#fff6e6" stroke-width="3"/><circle cx="52" cy="22" r="9" fill="#fde7d6"/><path d="M42 20Q52 4 64 18Z" fill="#c42a39"/><circle cx="64" cy="18" r="2.6" fill="#fff"/><path d="M44 26Q52 38 62 26" fill="#fff"/><g fill="#8a5a2b"><ellipse cx="146" cy="34" rx="11" ry="6"/><circle cx="154" cy="28" r="4.5"/></g><path d="M130 52L142 38" stroke="#e8cf8c" stroke-width="1.5"/></svg>';
+var f=document.createElement('div');f.className='film';f.id='film';f.setAttribute('role','dialog');f.setAttribute('aria-label','Welcome');
+f.innerHTML='<i class="fst"></i><div class="fsl">'+SL+'<span class="fsp"></span></div><div class="fen"><div class="fei"><div class="fcard"><small></small><b></b><em></em></div><div class="fenb"></div><div class="fflap"></div><span class="fens"></span></div></div><div class="fbw"><i class="fbm"></i></div><div class="fch"><div class="fbub"></div><span class="fchs"></span></div><button type="button" class="fskip"></button>';
+var q1=f.querySelector('.fcard small'),q2=f.querySelector('.fcard b'),q3=f.querySelector('.fcard em');
+bi('You are invited','உங்களுக்கு அழைப்பு').forEach(function(n){q1.appendChild(n)});bi("A.P. Amira's Baptism",'A.P. அமிராவின் ஞானஸ்நானம்').forEach(function(n){q2.appendChild(n)});bi('20 December 2026','20 டிசம்பர் 2026').forEach(function(n){q3.appendChild(n)});
+f.querySelector('.fchs').innerHTML=(window.__chkArt||{}).sit||'';
+bi('Welcome'+(to?', '+to:'')+'!','வரவேற்கிறோம்'+(to?', '+to:'')+'!').forEach(function(n){f.querySelector('.fbub').appendChild(n)});
+bi('Skip ›','தவிர் ›').forEach(function(n){f.querySelector('.fskip').appendChild(n)});
+document.body.appendChild(f);var done=false,tm;
+function end(){if(done)return;done=true;clearTimeout(tm);f.classList.add('out');setTimeout(function(){f.remove()},600);if(!document.body.classList.contains('opened'))$('seal').click()}
+f.onclick=end;document.addEventListener('keydown',function k(e){if(done){document.removeEventListener('keydown',k);return}if(e.key==='Escape'||e.key==='Enter')end()});
+requestAnimationFrame(function(){f.classList.add('play')});tm=setTimeout(end,7400);f.querySelector('.fskip').focus({preventScroll:true});
 })();
 </script>
 </body>
